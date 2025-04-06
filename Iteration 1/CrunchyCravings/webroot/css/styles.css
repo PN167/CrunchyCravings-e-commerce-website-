@@ -1,0 +1,23 @@
+.carousel-inner {
+    height: 75vh; /* Fixed height for the carousel */
+    overflow: hidden; /* Prevent potential overflow issues */
+}
+
+.carousel-inner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Fill the carousel space */
+    object-position: center; /* Center the image to minimize cropping */
+}
+
+.carousel-caption {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 5px;
+    border-radius: 5px;
+    bottom: 0;
+    margin-bottom: 10%;
+}
+
+.carousel-caption h3, .carousel-caption p {
+    color: white;
+}
