@@ -26,29 +26,63 @@ $cakeDescription = 'The CrunchyCravings';
         <?= $this->fetch('title') ?>
     </title>
     <?= $this->Html->meta('icon') ?>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.2.2/css/dataTables.dataTables.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.datatables.net/2.2.2/js/dataTables.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+
+
+    <?= $this->Html->css('styles.css'); ?>
+    <?= $this->Html->css('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css'); ?>
+    <?= $this->Html->css('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@100;200;300;400;500;600;700;800;900&amp;display=swap'); ?>
+
+
+    <?= $this->Html->script('scripts'); ?>
+    <?= $this->Html->script('https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js'); ?>
 
     <?= $this->Html->css(['normalize.min', 'milligram.min', 'fonts', 'cake']) ?>
 
     <?= $this->fetch('meta') ?>
     <?= $this->fetch('css') ?>
     <?= $this->fetch('script') ?>
-    <style>
-        .top-nav-title {
-            max-width: 100px;
-            height: auto;
-        }
-    </style>
+
 </head>
 <body>
-<nav class="top-nav">
-    <?php if (!isset($hideLogo) || !$hideLogo): ?>
-        <div class="top-nav-title">
-            <a href="<?= $this->Url->build('/') ?>">
-                <?= $this->Html->image('logo.jpg', ['alt' => 'My Logo', 'class' => 'logo']) ?>
-            </a>
+<nav class="navbar navbar-expand-lg navbar-light bg-white py-1">
+    <div class="container px-5">
+        <?= $this->Html->link(
+            '<span class="fw-bolder text-danger-emphasis fs-1">Crunchy</span><span class="fw-bolder text-black fs-1">Cravings</span>',
+            ['controller' => 'Pages', 'action' => 'display'],
+            [
+                'class' => 'navbar-brand',
+                'escape' => false
+            ]
+        ); ?>
+        <!--            --><?php //= $this->Html->link('Home', ['controller' => 'Pages', 'action' => 'display'], ['class' => 'default-title']); ?>
+
+
+        <!--            <a class="navbar-brand" href="index.html"><span class="fw-bolder text-primary">Start Bootstrap</span></a>-->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 small fw-bolder">
+
+
+                <?php if ($this->Identity->isLoggedIn()): ?>
+                    <li class="nav-item"><?= $this->Html->link('<i class="fas fa-envelope"></i> Go to Dashboard',['controller' => 'ContactForms', 'action' => 'index'], ['class' => 'nav-link','escape'=>false]);?></li>
+                    <li class="nav-item"><?= $this->Html->link('<i class="fas fa-sign-out-alt"></i> Logout',['controller' => 'Auth', 'action' => 'logout'], ['class' => 'nav-link','escape'=>false]);?></li>
+                <?php else: ?>
+                     <li class="nav-item"><?= $this->Html->link('<i class="fas fa-sign-in-alt"></i> Login',['controller' => 'Auth', 'action' => 'Login'], ['class' => 'nav-link','escape'=>false]);?></li>
+                <?php endif ?>
+            </ul>
         </div>
-    <?php endif; ?>
+
+    </div>
 </nav>
+
     <main class="main">
         <div class="container">
             <?= $this->Flash->render() ?>

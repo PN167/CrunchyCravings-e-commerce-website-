@@ -52,7 +52,7 @@ class PagesController extends AppController
 
     public function display(string ...$path): ?Response
     {
-        $this->viewBuilder()->disableAutoLayout();
+
         if (!$path) {
             return $this->redirect('/');
         }
