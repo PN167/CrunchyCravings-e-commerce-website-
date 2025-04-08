@@ -57,7 +57,7 @@
                 </li>
 
             </ul>
-            <a href="<?= $this->Url->build(['controller' => 'Contactus', 'action' => 'add']) ?>" class="btn contact-us btn-lg">Contact Us</a>
+            <a href="<?= $this->Url->build(['controller' => 'Contactus', 'action' => 'add']) ?>" class="btn contact-us btn-lg">Please Contact Us Now</a>
         </div>
     </div>
 
