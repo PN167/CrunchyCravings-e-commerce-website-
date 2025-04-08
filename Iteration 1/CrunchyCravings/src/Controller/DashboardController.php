@@ -9,6 +9,7 @@ class DashboardController extends AppController
     {
         parent::initialize();
         $this->loadComponent('Authentication.Authentication');
+        $this->viewBuilder()->setLayout('admin');
     }
 
     public function index()

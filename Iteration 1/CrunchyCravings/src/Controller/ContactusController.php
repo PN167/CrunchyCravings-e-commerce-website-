@@ -47,9 +47,14 @@ class ContactusController extends AppController
         // Allow unauthenticated users to access the 'display' action
         $this->Authentication->allowUnauthenticated(['add']);
         $this->set('hideLogo', true);
+        if ($this->request->getParam('action') !== 'add') {
+            // Apply the 'admin' layout to all actions except 'add'
+            $this->viewBuilder()->setLayout('admin');
+        }
     }
     public function add()
     {
+        $this->viewBuilder()->setLayout('default');
         $contactus = $this->Contactus->newEmptyEntity();
 
         if ($this->request->is('post')) {
