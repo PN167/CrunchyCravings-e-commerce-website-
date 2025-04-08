@@ -12,7 +12,7 @@ use Cake\ORM\Entity;
  * @property int $label_id
  *
  * @property \App\Model\Entity\Product $product
- * @property \App\Model\Entity\ProductLabel $label
+ * @property \App\Model\Entity\ProductLabel $product_label
  */
 class ProductLabelAssociation extends Entity
 {
@@ -27,6 +27,6 @@ class ProductLabelAssociation extends Entity
      */
     protected array $_accessible = [
         'product' => true,
-        'label' => true,
+        'product_label' => true,
     ];
 }

@@ -18,15 +18,12 @@ use Cake\ORM\Entity;
  * @property \Cake\I18n\DateTime|null $modified
  *
  * @property \App\Model\Entity\ProductLabelAssociation[] $product_label_associations
+ * @property \App\Model\Entity\ProductLabel[] $product_labels
  */
 class Product extends Entity
 {
     /**
      * Fields that can be mass assigned using newEntity() or patchEntity().
-     *
-     * Note that when '*' is set to true, this allows all unspecified fields to
-     * be mass assigned. For security purposes, it is advised to set '*' to false
-     * (or remove it), and explicitly make individual fields accessible as needed.
      *
      * @var array<string, bool>
      */
@@ -39,5 +36,21 @@ class Product extends Entity
         'created' => true,
         'modified' => true,
         'product_label_associations' => true,
+        'product_labels' => true, // Allow mass-assignment of associated labels
+    ];
+
+    /**
+     * Define the many-to-many relationship with ProductLabels.
+     *
+     * @var array<string, string>
+     */
+    protected $_associations = [
+        'ProductLabels' => [
+            'type' => 'belongsToMany',
+            'target' => 'App\Model\Table\ProductLabelsTable',
+            'joinTable' => 'product_label_associations',
+            'foreignKey' => 'product_id',
+            'through' => 'App\Model\Table\ProductLabelAssociationsTable'
+        ]
     ];
 }

@@ -12,7 +12,6 @@ use Cake\Validation\Validator;
  * ProductLabelAssociations Model
  *
  * @property \App\Model\Table\ProductsTable&\Cake\ORM\Association\BelongsTo $Products
- * @property \App\Model\Table\ProductLabelsTable&\Cake\ORM\Association\BelongsTo $Labels
  *
  * @method \App\Model\Entity\ProductLabelAssociation newEmptyEntity()
  * @method \App\Model\Entity\ProductLabelAssociation newEntity(array $data, array $options = [])

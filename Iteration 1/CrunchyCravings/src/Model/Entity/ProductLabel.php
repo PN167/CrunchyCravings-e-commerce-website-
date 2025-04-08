@@ -13,6 +13,8 @@ use Cake\ORM\Entity;
  * @property string|null $label_description
  * @property \Cake\I18n\DateTime|null $created
  * @property \Cake\I18n\DateTime|null $modified
+ * @property \App\Model\Entity\ProductLabelAssociation[] $product_label_associations
+ * /
  */
 class ProductLabel extends Entity
 {

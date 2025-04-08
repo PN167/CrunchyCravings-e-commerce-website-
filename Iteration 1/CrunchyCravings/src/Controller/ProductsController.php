@@ -44,17 +44,53 @@ class ProductsController extends AppController
     public function add()
     {
         $product = $this->Products->newEmptyEntity();
+        $productLabels = $this->Products->ProductLabels->find('list')->toArray();
         if ($this->request->is('post')) {
-            $product = $this->Products->patchEntity($product, $this->request->getData());
-            if ($this->Products->save($product)) {
-                $this->Flash->success(__('The product has been saved.'));
+            $data = $this->request->getData();
 
+            $imageFile = $data['image_url'];
+
+            // Temporarily remove the file from $data
+            unset($data['image_url']);
+            $product = $this->Products->patchEntity($product, $data);
+
+            if ($this->Products->save($product)) {
+                $productId = $product->id;
+
+                // Check if file was uploaded
+                if (
+                    $imageFile &&
+                    $imageFile->getError() === UPLOAD_ERR_OK
+                ) {
+                    $uploadDir = WWW_ROOT . 'img' . DS . 'Products' . DS;
+
+                    if (!file_exists($uploadDir)) {
+                        mkdir($uploadDir, 0755, true);
+                    }
+
+                    $originalFilename = $imageFile->getClientFilename();
+                    $extension = strtolower(pathinfo($originalFilename, PATHINFO_EXTENSION));
+                    $newFileName = $productId . '.' . $extension;
+                    $destination = $uploadDir . $newFileName;
+
+                    // Move the uploaded file
+                    $imageFile->moveTo($destination);
+
+                    // Save the relative path to DB
+                    $product->image_url = 'img/Products/' . $newFileName;
+                    $this->Products->save($product);
+                }
+
+                $this->Flash->success(__('The product has been saved.'));
                 return $this->redirect(['action' => 'index']);
             }
+
             $this->Flash->error(__('The product could not be saved. Please, try again.'));
         }
-        $this->set(compact('product'));
+
+        $this->set(compact('product', 'productLabels'));
     }
+
 
     /**
      * Edit method

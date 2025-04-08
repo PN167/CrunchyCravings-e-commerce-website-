@@ -46,7 +46,10 @@ class ProductsTable extends Table
         $this->setPrimaryKey('id');
 
         $this->addBehavior('Timestamp');
-
+        $this->belongsToMany('ProductLabels', [
+            'foreignKey' => 'product_id',
+            'targetForeignKey' => 'label_id'
+        ]);
         $this->hasMany('ProductLabelAssociations', [
             'foreignKey' => 'product_id',
         ]);

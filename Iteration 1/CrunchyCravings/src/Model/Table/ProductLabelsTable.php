@@ -42,7 +42,10 @@ class ProductLabelsTable extends Table
         $this->setTable('product_labels');
         $this->setDisplayField('label_name');
         $this->setPrimaryKey('id');
-
+        $this->belongsToMany('Products', [
+            'foreignKey' => 'label_id',
+            'targetForeignKey' => 'product_id'
+        ]);
         $this->addBehavior('Timestamp');
     }
 

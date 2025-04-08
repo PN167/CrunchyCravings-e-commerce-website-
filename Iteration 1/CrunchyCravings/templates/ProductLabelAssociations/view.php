@@ -23,8 +23,8 @@
                     <td><?= $productLabelAssociation->hasValue('product') ? $this->Html->link($productLabelAssociation->product->name, ['controller' => 'Products', 'action' => 'view', $productLabelAssociation->product->id]) : '' ?></td>
                 </tr>
                 <tr>
-                    <th><?= __('Label') ?></th>
-                    <td><?= $productLabelAssociation->hasValue('label') ? $this->Html->link($productLabelAssociation->label->label_name, ['controller' => 'ProductLabels', 'action' => 'view', $productLabelAssociation->label->id]) : '' ?></td>
+                    <th><?= __('Product Label') ?></th>
+                    <td><?= $productLabelAssociation->hasValue('product_label') ? $this->Html->link($productLabelAssociation->product_label->label_name, ['controller' => 'ProductLabels', 'action' => 'view', $productLabelAssociation->product_label->id]) : '' ?></td>
                 </tr>
             </table>
         </div>

@@ -20,7 +20,7 @@
                 <?php foreach ($productLabelAssociations as $productLabelAssociation): ?>
                 <tr>
                     <td><?= $productLabelAssociation->hasValue('product') ? $this->Html->link($productLabelAssociation->product->name, ['controller' => 'Products', 'action' => 'view', $productLabelAssociation->product->id]) : '' ?></td>
-                    <td><?= $productLabelAssociation->hasValue('label') ? $this->Html->link($productLabelAssociation->label->label_name, ['controller' => 'ProductLabels', 'action' => 'view', $productLabelAssociation->label->id]) : '' ?></td>
+                    <td><?= $productLabelAssociation->hasValue('product_label') ? $this->Html->link($productLabelAssociation->product_label->label_name, ['controller' => 'ProductLabels', 'action' => 'view', $productLabelAssociation->product_label->id]) : '' ?></td>
                     <td class="actions">
                         <?= $this->Html->link(__('View'), ['action' => 'view', $productLabelAssociation->product_id]) ?>
                         <?= $this->Html->link(__('Edit'), ['action' => 'edit', $productLabelAssociation->product_id]) ?>

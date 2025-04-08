@@ -3,7 +3,7 @@
  * @var \App\View\AppView $this
  * @var \App\Model\Entity\ProductLabelAssociation $productLabelAssociation
  * @var \Cake\Collection\CollectionInterface|string[] $products
- * @var \Cake\Collection\CollectionInterface|string[] $labels
+ * @var \Cake\Collection\CollectionInterface|string[] $productLabels
  */
 ?>
 <div class="row">

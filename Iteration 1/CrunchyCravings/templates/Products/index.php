@@ -28,7 +28,18 @@
                     <td><?= h($product->name) ?></td>
                     <td><?= $this->Number->format($product->price) ?></td>
                     <td><?= $product->stock_quantity === null ? '' : $this->Number->format($product->stock_quantity) ?></td>
-                    <td><?= h($product->image_url) ?></td>
+                    <td>
+                        <?php if (!empty($product->image_url)): ?>
+                            <?= $this->Html->image(str_replace('img/', '', $product->image_url), [
+                                'alt' => $product->name,
+                                'style' => 'max-width: 100px; max-height: 100px;'
+                            ]) ?>
+                        <?php else: ?>
+                            <em>No image</em>
+                        <?php endif; ?>
+                    </td>
+
+
                     <td><?= h($product->created) ?></td>
                     <td><?= h($product->modified) ?></td>
                     <td class="actions">

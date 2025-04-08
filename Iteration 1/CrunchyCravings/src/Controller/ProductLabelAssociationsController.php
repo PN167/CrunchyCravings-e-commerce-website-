@@ -18,7 +18,7 @@ class ProductLabelAssociationsController extends AppController
     public function index()
     {
         $query = $this->ProductLabelAssociations->find()
-            ->contain(['Products', 'Labels']);
+            ->contain(['Products', 'ProductLabels']);
         $productLabelAssociations = $this->paginate($query);
 
         $this->set(compact('productLabelAssociations'));
@@ -33,7 +33,7 @@ class ProductLabelAssociationsController extends AppController
      */
     public function view($id = null)
     {
-        $productLabelAssociation = $this->ProductLabelAssociations->get($id, contain: ['Products', 'Labels']);
+        $productLabelAssociation = $this->ProductLabelAssociations->get($id, contain: ['Products', 'ProductLabels']);
         $this->set(compact('productLabelAssociation'));
     }
 
@@ -55,8 +55,8 @@ class ProductLabelAssociationsController extends AppController
             $this->Flash->error(__('The product label association could not be saved. Please, try again.'));
         }
         $products = $this->ProductLabelAssociations->Products->find('list', limit: 200)->all();
-        $labels = $this->ProductLabelAssociations->Labels->find('list', limit: 200)->all();
-        $this->set(compact('productLabelAssociation', 'products', 'labels'));
+        $productLabels = $this->ProductLabelAssociations->ProductLabels->find('list', limit: 200)->all();
+        $this->set(compact('productLabelAssociation', 'products', 'productLabels'));
     }
 
     /**
@@ -79,8 +79,8 @@ class ProductLabelAssociationsController extends AppController
             $this->Flash->error(__('The product label association could not be saved. Please, try again.'));
         }
         $products = $this->ProductLabelAssociations->Products->find('list', limit: 200)->all();
-        $labels = $this->ProductLabelAssociations->Labels->find('list', limit: 200)->all();
-        $this->set(compact('productLabelAssociation', 'products', 'labels'));
+        $productLabels = $this->ProductLabelAssociations->ProductLabels->find('list', limit: 200)->all();
+        $this->set(compact('productLabelAssociation', 'products', 'productLabels'));
     }
 
     /**

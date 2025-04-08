@@ -26,7 +26,7 @@ class ProductLabelAssociationsTableTest extends TestCase
     protected array $fixtures = [
         'app.ProductLabelAssociations',
         'app.Products',
-        'app.Labels',
+        'app.ProductLabels',
     ];
 
     /**
