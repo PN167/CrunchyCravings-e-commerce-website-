@@ -45,10 +45,10 @@ class ProductsTable extends Table
         $this->setDisplayField('name');
         $this->setPrimaryKey('id');
 
-        $this->addBehavior('Timestamp');
         $this->belongsToMany('ProductLabels', [
             'foreignKey' => 'product_id',
-            'targetForeignKey' => 'label_id'
+            'targetForeignKey' => 'label_id',
+            'joinTable' => 'product_label_associations',
         ]);
         $this->hasMany('ProductLabelAssociations', [
             'foreignKey' => 'product_id',
