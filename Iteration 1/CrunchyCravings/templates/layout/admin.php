@@ -89,7 +89,7 @@ $cakeDescription = 'The CrunchyCravings';
 
         <?= $this->Html->link(__('Contact Us'), ['controller' => 'Contactus', 'action' => 'index']) ?>
         <?= $this->Html->link(__('Products'), ['controller' => 'Products', 'action' => 'index']) ?>
-
+        <?= $this->Html->link(__('Product Labels'), ['controller' => 'ProductLabels', 'action' => 'index']) ?>
 
 
     </div>
