@@ -72,7 +72,11 @@ $cakeDescription = 'The CrunchyCravings';
 
 
                 <?php if ($this->Identity->isLoggedIn()): ?>
-                    <li class="nav-item"><?= $this->Html->link('<i class="fas fa-envelope"></i> Go to Dashboard',['controller' => 'ContactForms', 'action' => 'index'], ['class' => 'nav-link','escape'=>false]);?></li>
+                    <li class="nav-item">
+                        <?= $this->Html->link('<i class="fas fa-tachometer-alt"></i> Go to Dashboard',
+                            ['controller' => 'Dashboard', 'action' => 'index'],
+                            ['class' => 'nav-link','escape'=>false]);?>
+                    </li>
                     <li class="nav-item"><?= $this->Html->link('<i class="fas fa-sign-out-alt"></i> Logout',['controller' => 'Auth', 'action' => 'logout'], ['class' => 'nav-link','escape'=>false]);?></li>
                 <?php else: ?>
                      <li class="nav-item"><?= $this->Html->link('<i class="fas fa-sign-in-alt"></i> Login',['controller' => 'Auth', 'action' => 'Login'], ['class' => 'nav-link','escape'=>false]);?></li>
