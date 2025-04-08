@@ -30,18 +30,8 @@
     </style>
 </head>
 <div class="contactus index content">
-    <?php
-    if ($this->Identity->isLoggedIn()) {
-        echo $this->Html->link(
-            'Logout',
-            ['controller' => 'Auth', 'action' => 'logout'],
-            ['class' => 'button']
-        );
-    }
-    ?>
-
 <!--    --><?php //= $this->Html->link(__('New Contactus'), ['action' => 'add'], ['class' => 'button float-right']) ?>
-    <h3><?= __('Welcome to Dashboard! You can see all messages here') ?></h3>
+    <h3><?= __('Messages') ?></h3>
     <div class="table-responsive">
         <table>
             <thead>
