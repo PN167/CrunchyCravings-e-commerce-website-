@@ -7,14 +7,12 @@ use Cake\Core\Configure;
 
 $debug = Configure::read('debug');
 
-$this->layout = 'login';
+$this->layout = 'default';
 $this->assign('title', 'Login');
 ?>
 <head>
     <style>
-        body{
-            padding: 70px 0;
-        }
+
         .button-primary{
             background-color: #F59648; border-color:#F59648
         }
@@ -39,12 +37,12 @@ $this->assign('title', 'Login');
         }
         </style>
 </head>
-<div class="d-flex justify-content-center align-items-center vh-100">
+<div class="d-flex justify-content-center align-items-start vh-100" style="margin-top: 100px">
 <div class="container login">
     <div class="row">
         <div class="column column-50 column-offset-25">
             <div class="users form content">
-
+<h2>Login</h2>
                 <?= $this->Form->create() ?>
 
                 <fieldset>

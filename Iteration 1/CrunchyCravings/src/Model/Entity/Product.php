@@ -1,0 +1,56 @@
+<?php
+declare(strict_types=1);
+
+namespace App\Model\Entity;
+
+use Cake\ORM\Entity;
+
+/**
+ * Product Entity
+ *
+ * @property int $id
+ * @property string $name
+ * @property string|null $description
+ * @property string $price
+ * @property int|null $stock_quantity
+ * @property string|null $image_url
+ * @property \Cake\I18n\DateTime|null $created
+ * @property \Cake\I18n\DateTime|null $modified
+ *
+ * @property \App\Model\Entity\ProductLabelAssociation[] $product_label_associations
+ * @property \App\Model\Entity\ProductLabel[] $product_labels
+ */
+class Product extends Entity
+{
+    /**
+     * Fields that can be mass assigned using newEntity() or patchEntity().
+     *
+     * @var array<string, bool>
+     */
+    protected array $_accessible = [
+        'name' => true,
+        'description' => true,
+        'price' => true,
+        'stock_quantity' => true,
+        'image_url' => true,
+        'created' => true,
+        'modified' => true,
+        'product_label_associations' => true,
+        'product_labels' => true, // Allow mass-assignment of associated labels
+    ];
+
+    /**
+     * Define the many-to-many relationship with ProductLabels.
+     *
+     * @var array<string, string>
+     */
+    protected $_associations = [
+        'ProductLabels' => [
+            'type' => 'belongsToMany',
+            'target' => 'App\Model\Table\ProductLabelsTable',
+            'joinTable' => 'product_label_associations',
+            'foreignKey' => 'product_id',
+            'through' => 'App\Model\Table\ProductLabelAssociationsTable'
+        ]
+    ];
+}
