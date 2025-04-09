@@ -32,12 +32,9 @@ class ProductsController extends AppController
      */
     public function view($id = null)
     {
-//        $product = $this->Products->get($id, contain: ['ProductLabelAssociations']);
-//        $this->set(compact('product'));
-        $query = $this->Products->find();
-        $products = $this->paginate($query);
+        $product = $this->Products->get($id, contain: ['ProductLabelAssociations']);
+        $this->set(compact('product'));
 
-        $this->set(compact('products'));
     }
 
     /**
@@ -142,4 +139,10 @@ class ProductsController extends AppController
         parent::initialize();
         // Allow unauthenticated users to access the 'display' action
         $this->Authentication->allowUnauthenticated(['view']);}
+    public function display(){
+        $query = $this->Products->find();
+        $products = $this->paginate($query);
+
+        $this->set(compact('products'));
+    }
 }
