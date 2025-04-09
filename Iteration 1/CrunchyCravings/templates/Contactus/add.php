@@ -3,16 +3,12 @@
  * @var \App\View\AppView $this
  * @var \App\Model\Entity\Contactus $contactus
  */
-$this->layout = 'login';
+$this->layout = 'default';
 ?>
 
 <head>
     <style>
-        body{
-            padding: 70px 0;
-            margin-left: 20%;
-            margin-right: 20%;
-        }
+
         .button-primary{
             background-color: #F59648; border-color:#F59648
         }
@@ -31,7 +27,7 @@ $this->layout = 'login';
 </head>
 
         <?= $this->Flash->render() ?>
-        <div class="contactus form content">
+        <div class="contactus form content" style="margin-top: 50px">
             <?= $this->Form->create($contactus) ?>
             <fieldset>
                 <legend><?= __('Please leave your enquiry/message and we will get in touch with you soon.') ?></legend>
