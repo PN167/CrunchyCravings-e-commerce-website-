@@ -78,4 +78,31 @@ class PagesController extends AppController
             throw new NotFoundException();
         }
     }
+    public function index(){
+            $productsTable = $this->getTableLocator()->get('Products');
+            $productLabelsTable = $this->getTableLocator()->get('ProductLabels');
+
+            // Get the 'Best Seller' label
+            $bestSellerLabel = $productLabelsTable->find()
+                ->where(['label_name' => 'Best Seller'])
+                ->first();
+
+            $products = [];
+
+            // If the 'Best Seller' label exists, get products associated with it
+            if ($bestSellerLabel) {
+                $products = $productsTable->find()
+                    // Use the 'matching' method for the association
+                    ->matching('ProductLabels', function ($q) use ($bestSellerLabel) {
+                        return $q->where(['ProductLabels.id' => $bestSellerLabel->id]);
+                    })
+                    // Order by random and limit to 4 products
+                    ->order(['RAND()'])
+                    ->limit(4)
+                    ->all();
+            }
+
+            // Pass products to the view
+            $this->set(compact('products'));
+        }
 }

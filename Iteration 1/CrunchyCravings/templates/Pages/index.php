@@ -115,6 +115,34 @@
     </div>
 
 </div>
+<div class="d-flex justify-content-center align-items-start" style="">
+    <div class="text-center">
+        <h1 style="font-size: 8rem; font-weight: bold;">Our Best Seller!</h1>
+       </div>
+</div>
+<div class="container">
+    <div class="row">
+        <?php foreach ($products as $product): ?>
+            <div class="col-md-3 mb-4"> <!-- Adjusted the column size for cards -->
+                <div class="card">
+                    <?php if ($product->image_url): ?>
+                        <img src="<?= h($product->image_url) ?>" alt="<?= h($product->name) ?>" class="card-img-top" />
+                    <?php else: ?>
+                        <img src="path/to/default-image.jpg" alt="Default Image" class="card-img-top" />
+                    <?php endif; ?>
 
+                    <div class="card-body">
+                        <h5 class="card-title" style="text-align:  center"><strong><?= h($product->name) ?></strong></h5>
+                        <p class="card-text"><?= h($product->description) ?></p>
+                        <p class="card-text"><strong>Price:</strong> $<?= h($product->price) ?></p>
+                         </div>
+<!--                    <div class="card-footer text-center">-->
+<!--                        <button class="btn btn-primary">Add to Cart</button>
+                 </div>-->
+                </div>
+            </div>
+        <?php endforeach; ?>
+    </div>
+</div>
 </body>
 </html>
