@@ -47,7 +47,7 @@ class PagesController extends AppController
     {
         parent::initialize();
         // Allow unauthenticated users to access the 'display' action
-        $this->Authentication->allowUnauthenticated(['display']);
+        $this->Authentication->allowUnauthenticated(['index']);
     }
 
     public function display(string ...$path): ?Response

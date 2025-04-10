@@ -53,7 +53,7 @@
                     <a class="nav-link active" aria-current="page" href="<?= $this->Url->build(['controller' => 'Pages', 'action' => 'index']) ?>">Home</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" aria-current="page" href="<?= $this->Url->build(['controller' => 'Products', 'action' => 'display']) ?>">View Products</a>
+                    <a class="nav-link" aria-current="page" href="<?= $this->Url->build(['controller' => 'Products', 'action' => 'displayProducts']) ?>">View Products</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" aria-current="page" href="<?= $this->Url->build(['controller' => 'Pages', 'action' => 'about_us']) ?>">About Us</a>
