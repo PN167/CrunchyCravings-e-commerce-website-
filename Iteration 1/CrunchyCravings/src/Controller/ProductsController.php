@@ -138,7 +138,10 @@ class ProductsController extends AppController
     {
         parent::initialize();
         // Allow unauthenticated users to access the 'display' action
-        $this->Authentication->allowUnauthenticated(['displayProducts']);}
+        $this->Authentication->allowUnauthenticated(['displayProducts']);
+        $this->viewBuilder()->setLayout('admin');
+    }
+
     public function displayProducts(){
         $this->viewBuilder()->setLayout('default');
         $query = $this->Products->find();

@@ -1,6 +1,12 @@
+body{
+    background-color: #EADDCA;
+}
 .nav-link:hover{
     text-decoration: underline;
 }
-body {
-    background-color: pink;
+.nav-custom-bg{
+    background-color: #D2B48C;
+}
+.nav-link{
+    color: black;
 }

@@ -9,26 +9,6 @@
 
     <!-- Bootstrap CSS -->
 
-
-<style>
-
-    .btn.contact-us {
-        background-color: #FFBE0F;
-    }
-    .btn.contact-us:hover{
-        background-color: brown;
-        color: white;
-    }
-
-    .navbar {
-        width: 100vw;
-        max-width: 100%;
-        margin: 0;
-        padding-left: 0;
-        padding-right: 0;
-    }
-</style>
-
 </head>
 
 <body>

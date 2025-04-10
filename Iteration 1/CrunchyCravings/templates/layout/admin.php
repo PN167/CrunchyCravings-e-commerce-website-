@@ -46,14 +46,28 @@ $cakeDescription = 'The CrunchyCravings';
     <?= $this->fetch('meta') ?>
     <?= $this->fetch('css') ?>
     <?= $this->fetch('script') ?>
+    <style>
+        body{
+            background-color: #EADDCA;
+        }
+        .nav-link:hover{
+            text-decoration: underline;
+        }
+        .nav-custom-bg{
+            background-color: #D2B48C;
+        }
+        .top-nav-links a:hover{
+            text-decoration: underline;
+        }
 
+    </style>
 </head>
 <body>
-<nav class="navbar navbar-expand-lg navbar-light bg-white py-1">
+<nav class="navbar navbar-expand-lg navbar-light nav-custom-bg py-1">
     <div class="container px-5">
         <?= $this->Html->link(
             '<span class="fw-bolder text-danger-emphasis fs-1">Crunchy</span><span class="fw-bolder text-black fs-1">Cravings</span>',
-            ['controller' => 'Pages', 'action' => 'display'],
+            ['controller' => 'Pages', 'action' => 'index'],
             [
                 'class' => 'navbar-brand',
                 'escape' => false
@@ -68,7 +82,7 @@ $cakeDescription = 'The CrunchyCravings';
                 aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 small fw-bolder">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 small fw-bolder" style="font-size: small; padding-top: 5px">
                     <li class="nav-item">
                         <?= $this->Html->link('<i class="fas fa-tachometer-alt"></i> Go to Dashboard',
                             ['controller' => 'Dashboard', 'action' => 'index'],
@@ -83,9 +97,9 @@ $cakeDescription = 'The CrunchyCravings';
 </nav>
 <nav class="top-nav">
     <div class="top-nav-title">
-        <a>Test</a>
+<!--        <a>Test</a>-->
     </div>
-    <div class="top-nav-links">
+    <div class="top-nav-links" style="color: black;">
 
         <?= $this->Html->link(__('Contact Us'), ['controller' => 'Contactus', 'action' => 'index']) ?>
         <?= $this->Html->link(__('Products'), ['controller' => 'Products', 'action' => 'index']) ?>
