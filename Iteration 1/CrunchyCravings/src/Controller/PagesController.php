@@ -47,7 +47,7 @@ class PagesController extends AppController
     {
         parent::initialize();
         // Allow unauthenticated users to access the 'display' action
-        $this->Authentication->allowUnauthenticated(['index']);
+        $this->Authentication->allowUnauthenticated(['display','index']);
     }
 
     public function display(string ...$path): ?Response
@@ -104,5 +104,8 @@ class PagesController extends AppController
 
             // Pass products to the view
             $this->set(compact('products'));
+        }
+        public function aboutUs(){
+
         }
 }

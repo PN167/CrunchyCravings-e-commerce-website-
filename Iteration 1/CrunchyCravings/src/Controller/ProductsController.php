@@ -140,6 +140,7 @@ class ProductsController extends AppController
         // Allow unauthenticated users to access the 'display' action
         $this->Authentication->allowUnauthenticated(['displayProducts']);}
     public function displayProducts(){
+        $this->viewBuilder()->setLayout('default');
         $query = $this->Products->find();
         $products = $this->paginate($query);
 

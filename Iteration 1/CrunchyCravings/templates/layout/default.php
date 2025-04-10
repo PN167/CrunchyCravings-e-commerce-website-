@@ -33,7 +33,8 @@ $cakeDescription = 'The CrunchyCravings';
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
 
 
-    <?= $this->Html->css('styles.css'); ?>
+
+
     <?= $this->Html->css('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css'); ?>
     <?= $this->Html->css('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@100;200;300;400;500;600;700;800;900&amp;display=swap'); ?>
 
@@ -41,7 +42,7 @@ $cakeDescription = 'The CrunchyCravings';
     <?= $this->Html->script('scripts'); ?>
 
     <?= $this->Html->css(['normalize.min', 'milligram.min', 'fonts', 'cake']) ?>
-
+    <?= $this->Html->css('styles') ?>
     <?= $this->fetch('meta') ?>
     <?= $this->fetch('css') ?>
     <?= $this->fetch('script') ?>
@@ -52,17 +53,28 @@ $cakeDescription = 'The CrunchyCravings';
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     <style>
-    @import url('https://fonts.googleapis.com/css2?family=Borel&family=Caveat:wght@400..700&family=Jacquard+24&display=swap');
+        body{
+            background-color: #EADDCA;
+        }
+        .nav-link:hover{
+            text-decoration: underline;
+        }
+        .nav-custom-bg{
+            background-color: #D2B48C;
+        }
+        .nav-link{
+            color: black;
+        }
 </style>
 
 
 </head>
 <body>
-<nav class="navbar navbar-expand-lg navbar-light bg-light py-1">
+<nav class="navbar navbar-expand-lg navbar-light nav-custom-bg py-1">
     <div class="container px-5">
         <?= $this->Html->link(
             '<span class="fw-bolder text-danger-emphasis fs-1">Crunchy</span><span class="fw-bolder text-black fs-1">Cravings</span>',
-            ['controller' => 'Pages', 'action' => 'display'],
+            ['controller' => 'Pages', 'action' => 'index'],
             [
                 'class' => 'navbar-brand',
                 'escape' => false
@@ -78,30 +90,32 @@ $cakeDescription = 'The CrunchyCravings';
         </button>
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
 
-            <ul class="navbar-nav ms-auto mb-3 mb-lg-0 larger fw-bolder" style="font-size: small">
+            <ul class="navbar-nav ms-auto mb-3 mb-lg-0 larger fw-bolder" style="font-size: small; padding-top: 10px">
                 <li class="nav-item">
                     <a class="nav-link" aria-current="page" href="<?= $this->Url->build(['controller' => 'Products', 'action' => 'displayProducts']) ?>">View Products</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" aria-current="page" href="<?= $this->Url->build(['controller' => 'Pages', 'action' => 'about_us']) ?>">About Us</a>
+                    <a class="nav-link" aria-current="page" href="<?= $this->Url->build(['controller' => 'Pages', 'action' => 'aboutUs']) ?>">About Us</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" aria-current="page" href="<?= $this->Url->build(['controller' => 'Contactus', 'action' => 'add']) ?>">Contact Us</a>
                 </li>
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                        Dropdown
+                        <i class="bi bi-person-fill"></i>
                     </a>
                     <ul class="dropdown-menu dropdown-menu-bright mx-auto">
                         <?php if ($this->Identity->isLoggedIn()): ?>
                             <li class="nav-item">
                                 <?= $this->Html->link('<i class="fas fa-tachometer-alt"></i> Go to Dashboard',
                                     ['controller' => 'Dashboard', 'action' => 'index'],
-                                    ['class' => 'nav-link','escape'=>false]);?>
+                                    ['class' => 'nav-link',
+                                        'style' => 'font-size:small; margin: 0 auto; padding-left: 10px',
+                                        'escape'=>false]);?>
                             </li>
-                            <li class="nav-item"><?= $this->Html->link('<i class="fas fa-sign-out-alt"></i> Logout',['controller' => 'Auth', 'action' => 'logout'], ['class' => 'nav-link','escape'=>false]);?></li>
+                            <li class="nav-item" style="font-size:small; margin: 0 auto; padding-left: 5px"><?= $this->Html->link('<i class="fas fa-sign-out-alt"></i> Logout',['controller' => 'Auth', 'action' => 'logout'], ['class' => 'nav-link','escape'=>false]);?></li>
                         <?php else: ?>
-                            <li class="nav-item"><?= $this->Html->link('<i class="fas fa-sign-in-alt"></i> Login',['controller' => 'Auth', 'action' => 'Login'], ['class' => 'nav-link','escape'=>false]);?></li>
+                            <li class="nav-item" style="font-size:small; margin: 0 auto; padding-left: 10px"><?= $this->Html->link('<i class="fas fa-sign-in-alt"></i> Login',['controller' => 'Auth', 'action' => 'Login'], ['class' => 'nav-link','escape'=>false]);?></li>
                         <?php endif ?>
                     </ul>
                 </li>

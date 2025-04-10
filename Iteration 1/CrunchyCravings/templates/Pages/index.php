@@ -19,9 +19,7 @@
         background-color: brown;
         color: white;
     }
-    .custom-bg{
-        background-color: lightgoldenrodyellow;
-    }
+
     .navbar {
         width: 100vw;
         max-width: 100%;

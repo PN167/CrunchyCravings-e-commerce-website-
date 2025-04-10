@@ -1,4 +1,6 @@
-
-.custom-bg{
-    background-color: yellow;
+.nav-link:hover{
+    text-decoration: underline;
+}
+body {
+    background-color: pink;
 }
