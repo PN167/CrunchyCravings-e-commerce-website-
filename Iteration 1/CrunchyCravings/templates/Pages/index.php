@@ -9,11 +9,7 @@
 
     <!-- Bootstrap CSS -->
 
-    <!-- jQuery Library -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 
-    <!-- Bootstrap Bundle with Popper -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
 <style>
 
     .btn.contact-us {
@@ -38,34 +34,6 @@
 </head>
 
 <body>
-<!-- Header Section -->
-<nav class="navbar navbar-expand-lg custom-bg w-100" >
-    <div class="container-fluid">
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo01" aria-controls="navbarTogglerDemo01" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarTogglerDemo01">
-            <a class="navbar-brand" href="<?= $this->Url->build(['controller' => 'Pages', 'action' => 'index']) ?>">
-                <img src="img/logo.jpg" alt="CrunchyCravings Logo" class="img-fluid" style="height: 50px;">
-            </a>
-            <ul class="navbar-nav mx-auto mb-2 mb-lg-0"> <!-- mx-auto centers the navbar items -->
-                <li class="nav-item">
-                    <a class="nav-link active" aria-current="page" href="<?= $this->Url->build(['controller' => 'Pages', 'action' => 'index']) ?>">Home</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" aria-current="page" href="<?= $this->Url->build(['controller' => 'Products', 'action' => 'displayProducts']) ?>">View Products</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" aria-current="page" href="<?= $this->Url->build(['controller' => 'Pages', 'action' => 'about_us']) ?>">About Us</a>
-                </li>
-
-            </ul>
-            <a href="<?= $this->Url->build(['controller' => 'Contactus', 'action' => 'add']) ?>" class="btn contact-us btn-lg">Contact Us</a>
-        </div>
-    </div>
-
-</nav>
-
 
 <div class="container mt-3">
     <div id="myCarousel" class="carousel slide" data-bs-ride="carousel">
