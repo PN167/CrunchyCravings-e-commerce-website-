@@ -46,16 +46,19 @@ $cakeDescription = 'The CrunchyCravings';
     <?= $this->fetch('css') ?>
     <?= $this->fetch('script') ?>
     <!-- Bootstrap CSS -->
-
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<style>
+
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <style>
     @import url('https://fonts.googleapis.com/css2?family=Borel&family=Caveat:wght@400..700&family=Jacquard+24&display=swap');
 </style>
 
 
 </head>
 <body>
-<nav class="navbar navbar-expand-lg navbar-light bg-white py-1">
+<nav class="navbar navbar-expand-lg navbar-light bg-light py-1">
     <div class="container px-5">
         <?= $this->Html->link(
             '<span class="fw-bolder text-danger-emphasis fs-1">Crunchy</span><span class="fw-bolder text-black fs-1">Cravings</span>',
@@ -75,7 +78,7 @@ $cakeDescription = 'The CrunchyCravings';
         </button>
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
 
-            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 small fw-bolder">
+            <ul class="navbar-nav ms-auto mb-3 mb-lg-0 larger fw-bolder" style="font-size: small">
                 <li class="nav-item">
                     <a class="nav-link" aria-current="page" href="<?= $this->Url->build(['controller' => 'Products', 'action' => 'displayProducts']) ?>">View Products</a>
                 </li>
@@ -86,10 +89,10 @@ $cakeDescription = 'The CrunchyCravings';
                     <a class="nav-link" aria-current="page" href="<?= $this->Url->build(['controller' => 'Contactus', 'action' => 'add']) ?>">Contact Us</a>
                 </li>
                 <li class="nav-item dropdown">
-                    <button class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                         Dropdown
-                    </button>
-                    <ul class="dropdown-menu dropdown-menu-dark">
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-bright mx-auto">
                         <?php if ($this->Identity->isLoggedIn()): ?>
                             <li class="nav-item">
                                 <?= $this->Html->link('<i class="fas fa-tachometer-alt"></i> Go to Dashboard',
