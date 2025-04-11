@@ -39,13 +39,26 @@
                     <td><?= $product->stock_quantity === null ? '' : $this->Number->format($product->stock_quantity) ?></td>
                 </tr>
                 <tr>
-                    <th><?= __('Created') ?></th>
-                    <td><?= h($product->created) ?></td>
+                    <th><?= __('Engery') ?></th>
+                    <td><?= !empty($product->energy) ? $this->Number->format($product->energy) : 'N/A' ?></td>
                 </tr>
                 <tr>
-                    <th><?= __('Modified') ?></th>
-                    <td><?= h($product->modified) ?></td>
+                    <th><?= __('Protein') ?></th>
+                    <td><?= !empty($product->protetin) ? $this->Number->format($product->protein) : 'N/A' ?></td>
                 </tr>
+                <tr>
+                    <th><?= __('Fat') ?></th>
+                    <td><?= !empty($product->fat) ? $this->Number->format($product->fat) : 'N/A' ?></td>
+                </tr>
+                <tr>
+                    <th><?= __('Sugars') ?></th>
+                    <td><?= !empty($product->sugars) ? $this->Number->format($product->sugars) : 'N/A' ?></td>
+                </tr>
+                <tr>
+                    <th><?= __('Ingredients') ?></th>
+                    <td><?= !empty($product->ingredients) ? $this->Number->format($product->ingredients) : 'N/A' ?></td>
+                </tr>
+
             </table>
             <div class="text">
                 <strong><?= __('Description') ?></strong>

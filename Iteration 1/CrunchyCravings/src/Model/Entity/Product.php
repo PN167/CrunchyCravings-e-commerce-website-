@@ -14,8 +14,12 @@ use Cake\ORM\Entity;
  * @property string $price
  * @property int|null $stock_quantity
  * @property string|null $image_url
- * @property \Cake\I18n\DateTime|null $created
- * @property \Cake\I18n\DateTime|null $modified
+ * @property string|null $energy
+ * @property string|null $protein
+ * @property string|null $fat
+ * @property string|null $sugars
+ * @property string|null $ingredients
+ *
  *
  * @property \App\Model\Entity\ProductLabelAssociation[] $product_label_associations
  * @property \App\Model\Entity\ProductLabel[] $product_labels
@@ -33,8 +37,11 @@ class Product extends Entity
         'price' => true,
         'stock_quantity' => true,
         'image_url' => true,
-        'created' => true,
-        'modified' => true,
+        'energy' => true,
+        'protein' => true,
+        'fat' => true,
+        'sugars' => true,
+        'ingredients' => true,
         'product_label_associations' => true,
         'product_labels' => true, // Allow mass-assignment of associated labels
     ];
