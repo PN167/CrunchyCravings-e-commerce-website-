@@ -21,6 +21,11 @@
                     echo $this->Form->control('description');
                     echo $this->Form->control('price');
                     echo $this->Form->control('stock_quantity');
+                echo $this->Form->control('energy');
+                echo $this->Form->control('protein');
+                echo $this->Form->control('fat');
+                echo $this->Form->control('sugars');
+                echo $this->Form->control('ingredients');
                 echo $this->Form->control('image_url', ['type' => 'file']);
                 echo $this->Form->control('product_labels._ids', [
                     'type' => 'select',

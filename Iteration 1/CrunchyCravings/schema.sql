@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost
--- Generation Time: Apr 08, 2025 at 08:56 AM
+-- Generation Time: Apr 11, 2025 at 09:17 AM
 -- Server version: 11.7.2-MariaDB
 -- PHP Version: 8.4.4
 
@@ -57,19 +57,26 @@ CREATE TABLE `products` (
   `price` decimal(10,2) NOT NULL,
   `stock_quantity` int(11) DEFAULT 0,
   `image_url` varchar(255) DEFAULT NULL,
-  `created` datetime DEFAULT current_timestamp(),
-  `modified` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp()
+  `energy` decimal(8,2) DEFAULT NULL,
+  `protein` decimal(8,2) DEFAULT NULL,
+  `fat` decimal(8,2) DEFAULT NULL,
+  `sugars` decimal(8,2) DEFAULT NULL,
+  `ingredients` text DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `products`
 --
 
-INSERT INTO `products` (`id`, `name`, `description`, `price`, `stock_quantity`, `image_url`, `created`, `modified`) VALUES
-(13, 't', 'tr', 1.00, 2, NULL, '2025-04-08 07:45:19', '2025-04-08 07:45:19'),
-(14, 'fdsa', 'fdsa', 1.00, 2, NULL, '2025-04-08 07:47:56', '2025-04-08 07:47:56'),
-(15, 'fdsa', 'fdsa', 1.00, 2, 'img/Products/15.jpg', '2025-04-08 07:48:58', '2025-04-08 07:48:58'),
-(16, 'asre', 'errw', 1.00, 2, 'img/Products/16.jpg', '2025-04-08 07:54:12', '2025-04-08 07:54:12');
+INSERT INTO `products` (`id`, `name`, `description`, `price`, `stock_quantity`, `image_url`, `energy`, `protein`, `fat`, `sugars`, `ingredients`) VALUES
+(13, 't', 'tr', 1.00, 2, NULL, NULL, NULL, NULL, NULL, NULL),
+(14, 'fdsa', 'fdsa', 1.00, 2, NULL, NULL, NULL, NULL, NULL, NULL),
+(15, 'fdsa', 'fdsa', 1.00, 2, 'img/Products/15.jpg', NULL, NULL, NULL, NULL, NULL),
+(16, 'asre', 'errw', 1.00, 2, 'img/Products/16.jpg', NULL, NULL, NULL, NULL, NULL),
+(17, '32131', '321321', 2.00, 1, 'img/Products/17.jpg', NULL, NULL, NULL, NULL, NULL),
+(22, 'd', 'ewq', 132.00, 2, 'img/Products/22.jpg', NULL, NULL, NULL, NULL, NULL),
+(23, 'few', 'f', 2.00, 2, 'img/Products/23.jpg', NULL, NULL, NULL, NULL, NULL),
+(24, 'e2', 'e2', 1.00, 2, 'img/Products/24.jpg', NULL, NULL, NULL, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -103,6 +110,15 @@ CREATE TABLE `product_label_associations` (
   `product_id` int(11) NOT NULL,
   `label_id` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `product_label_associations`
+--
+
+INSERT INTO `product_label_associations` (`product_id`, `label_id`) VALUES
+(22, 1),
+(23, 2),
+(24, 2);
 
 -- --------------------------------------------------------
 
@@ -177,7 +193,7 @@ ALTER TABLE `contactus`
 -- AUTO_INCREMENT for table `products`
 --
 ALTER TABLE `products`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=25;
 
 --
 -- AUTO_INCREMENT for table `product_labels`

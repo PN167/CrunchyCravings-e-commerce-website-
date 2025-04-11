@@ -86,6 +86,25 @@ class ProductsTable extends Table
             ->scalar('image_url')
             ->maxLength('image_url', 255)
             ->allowEmptyString('image_url');
+        $validator
+            ->decimal('energy')
+            ->allowEmptyString('energy');
+
+        $validator
+            ->decimal('protein')
+            ->allowEmptyString('protein');
+
+        $validator
+            ->decimal('fat')
+            ->allowEmptyString('fat');
+
+        $validator
+            ->decimal('sugars')
+            ->allowEmptyString('sugars');
+
+        $validator
+            ->scalar('ingredients')
+            ->allowEmptyString('ingredients');
 
         return $validator;
     }
