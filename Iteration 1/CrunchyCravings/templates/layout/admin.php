@@ -115,7 +115,11 @@ $cakeDescription = 'The CrunchyCravings';
         <?= $this->fetch('content') ?>
     </div>
 </main>
-<footer>
+<footer class="bg-dark text-white py-3" style="font-size: medium">
+    <div class="container d-flex justify-content-between">
+        <span>© 2025 CrunchyCravings - By Team 17</span>
+
+    </div>
 </footer>
 </body>
 </html>

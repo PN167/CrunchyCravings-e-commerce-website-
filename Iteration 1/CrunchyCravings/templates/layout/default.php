@@ -132,7 +132,22 @@ $cakeDescription = 'The CrunchyCravings';
             <?= $this->fetch('content') ?>
         </div>
     </main>
-    <footer>
-    </footer>
+<footer class="bg-dark text-white py-3" style="font-size: medium">
+    <div class="container d-flex justify-content-between">
+        <span>© 2025 CrunchyCravings - By Team 17</span>
+        <div>
+            <a href="https://instagram.com" class="text-white me-4">
+                <i class="bi bi-instagram"></i>
+            </a>
+            <a href="https://facebook.com"  class="text-white me-4">
+                <i class="bi bi-facebook"></i>
+            </a>
+            <a href="https://whatsapp.com"  class="text-white me-4">
+                <i class="bi bi-whatsapp"></i>
+            </a>
+        </div>
+    </div>
+</footer>
+
 </body>
 </html>
