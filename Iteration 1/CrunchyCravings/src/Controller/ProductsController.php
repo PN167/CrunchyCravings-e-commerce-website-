@@ -142,9 +142,20 @@ class ProductsController extends AppController
         $this->viewBuilder()->setLayout('admin');
     }
 
-    public function displayProducts(){
+    public function displayProducts() {
         $this->viewBuilder()->setLayout('default');
         $query = $this->Products->find();
+
+        $search = $this->request->getQuery('search');
+        if (!empty($search)) {
+            $query->where([
+                'OR' => [
+                    'Products.name LIKE' => '%' . $search . '%',
+                    'Products.description LIKE' => '%' . $search . '%',
+                ]
+            ]);
+        }
+
         $products = $this->paginate($query);
 
         $this->set(compact('products'));

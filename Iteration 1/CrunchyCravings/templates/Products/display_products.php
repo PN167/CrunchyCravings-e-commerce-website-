@@ -7,6 +7,21 @@ $this->layout = 'default';?>
 
 <div class="products view-products content">
     <h3><?= __('Products') ?></h3>
+    <div class="mb-4">
+        <?= $this->Form->create(null, ['type' => 'get', 'class' => 'form-inline']) ?>
+        <div class="input-group">
+            <?= $this->Form->control('search', [
+                'label' => false,
+                'value' => $this->request->getQuery('search'),
+                'class' => 'form-control',
+                'placeholder' => 'Search products...'
+            ]) ?>
+            <div class="input-group-append">
+                <?= $this->Form->button(__('Search'), ['class' => 'btn btn-outline-secondary']) ?>
+            </div>
+        </div>
+        <?= $this->Form->end() ?>
+    </div>
     <div class="row">
         <?php foreach ($products as $product): ?>
             <div class="col-md-3 mb-4">
