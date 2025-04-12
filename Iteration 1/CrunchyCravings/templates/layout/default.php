@@ -95,9 +95,9 @@ $cakeDescription = 'The CrunchyCravings';
         </div>
     </main>
 
-<footer class="bg-dark text-white py-3" style="font-size: medium">
+<footer class="site-footer bg-dark text-white py-3" style="font-size: medium">
     <div class="container d-flex justify-content-between">
-        <span>© 2025 CrunchyCravings - By Team 17</span>
+        <span>© <?= date('Y') ?> CrunchyCravings - By Team 17</span>
         <div>
             <a href="https://instagram.com" class="text-white me-4">
                 <i class="fa-brands fa-instagram"></i>
