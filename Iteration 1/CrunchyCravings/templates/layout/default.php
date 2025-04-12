@@ -100,13 +100,13 @@ $cakeDescription = 'The CrunchyCravings';
         <span>© 2025 CrunchyCravings - By Team 17</span>
         <div>
             <a href="https://instagram.com" class="text-white me-4">
-                <i class="bi bi-instagram"></i>
+                <i class="fa-brands fa-instagram"></i>
             </a>
             <a href="https://facebook.com"  class="text-white me-4">
-                <i class="bi bi-facebook"></i>
+                <i class="fa-brands fa-facebook"></i>
             </a>
             <a href="https://whatsapp.com"  class="text-white me-4">
-                <i class="bi bi-whatsapp"></i>
+                <i class="fa-brands fa-whatsapp"></i>
             </a>
         </div>
     </div>
