@@ -52,65 +52,6 @@ $cakeDescription = 'The CrunchyCravings';
     <!-- Bootstrap Bundle with Popper -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-    <style>
-
-        .navbar-brand:hover {
-            transform: translateY(-2px);
-        }
-        .nav-link:hover{
-            transform: translateY(-2.5px);
-        }
-
-        .nav-custom-bg{
-            background-color: #D2B48C;
-        }
-        .nav-link{
-            color: black;
-        }
-
-        .btn {
-            border-radius: 6px;
-            padding: 0.6rem 1.5rem;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-        }
-
-        .btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
-        }
-        .footer {
-            background-color: #2D2D2D;
-            color: #FFFFFF;
-        }
-
-        .footer a {
-            color: #FFFFFF;
-
-        }
-        .footer .social-icon {
-            font-size: 1.5rem;
-            margin: 0 0.7rem;
-            display: inline-block;
-        }
-
-        .footer .social-icon:hover {
-            transform: scale(1.2);
-        }
-
-        .card {
-            border-radius: 10px;
-            border: none;
-            box-shadow: 0 5px 15px lightgray;
-
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 20px grey;
-        }
-</style>
-
-
 </head>
 <body>
 <nav class="navbar navbar-expand-lg navbar-light nav-custom-bg py-1">
@@ -123,10 +64,6 @@ $cakeDescription = 'The CrunchyCravings';
                 'escape' => false
             ]
         ); ?>
-        <!--            --><?php //= $this->Html->link('Home', ['controller' => 'Pages', 'action' => 'display'], ['class' => 'default-title']); ?>
-
-
-        <!--            <a class="navbar-brand" href="index.html"><span class="fw-bolder text-primary">Start Bootstrap</span></a>-->
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                 data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
                 aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span>
@@ -175,12 +112,13 @@ $cakeDescription = 'The CrunchyCravings';
     </div>
 </nav>
 
-    <main class="main">
-        <div class="container">
+<main class="main">
+    <div class="container">
             <?= $this->Flash->render() ?>
             <?= $this->fetch('content') ?>
-        </div>
-    </main>
+    </div>
+</main>
+
 <footer class="footer bg-dark text-white py-4">
     <div class="container">
         <div class="row align-items-center">
