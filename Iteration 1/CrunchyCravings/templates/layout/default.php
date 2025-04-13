@@ -53,17 +53,60 @@ $cakeDescription = 'The CrunchyCravings';
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     <style>
-        body{
-            background-color: #EADDCA;
+
+        .navbar-brand:hover {
+            transform: translateY(-2px);
         }
         .nav-link:hover{
-            text-decoration: underline;
+            transform: translateY(-2.5px);
         }
+
         .nav-custom-bg{
             background-color: #D2B48C;
         }
         .nav-link{
             color: black;
+        }
+
+        .btn {
+            border-radius: 6px;
+            padding: 0.6rem 1.5rem;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
+        }
+        .footer {
+            background-color: #2D2D2D;
+            color: #FFFFFF;
+        }
+
+        .footer a {
+            color: #FFFFFF;
+
+        }
+        .footer .social-icon {
+            font-size: 1.5rem;
+            margin: 0 0.7rem;
+            display: inline-block;
+        }
+
+        .footer .social-icon:hover {
+            transform: scale(1.2);
+        }
+
+        .card {
+            border-radius: 10px;
+            border: none;
+            box-shadow: 0 5px 15px lightgray;
+
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px grey;
         }
 </style>
 
@@ -92,22 +135,28 @@ $cakeDescription = 'The CrunchyCravings';
 
             <ul class="navbar-nav ms-auto mb-3 mb-lg-0 larger fw-bolder" style="font-size: small; padding-top: 10px">
                 <li class="nav-item">
-                    <a class="nav-link" aria-current="page" href="<?= $this->Url->build(['controller' => 'Products', 'action' => 'displayProducts']) ?>">View Products</a>
+                    <a class="nav-link" aria-current="page" href="<?= $this->Url->build(['controller' => 'Products', 'action' => 'displayProducts']) ?>">
+                        <i class="fas fa-cookie-bite me-1"></i> Products
+                    </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" aria-current="page" href="<?= $this->Url->build(['controller' => 'Pages', 'action' => 'aboutUs']) ?>">About Us</a>
+                    <a class="nav-link" aria-current="page" href="<?= $this->Url->build(['controller' => 'Pages', 'action' => 'aboutUs']) ?>">
+                        <i class="fas fa-info-circle me-1"></i> About Us
+                    </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" aria-current="page" href="<?= $this->Url->build(['controller' => 'Contactus', 'action' => 'add']) ?>">Contact Us</a>
+                    <a class="nav-link" aria-current="page" href="<?= $this->Url->build(['controller' => 'Contactus', 'action' => 'add']) ?>">
+                        <i class="fas fa-envelope me-1"></i> Contact Us
+                    </a>
                 </li>
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                        <i class="bi bi-person-fill"></i>
+                        <i class="fas fa-user-circle fa-lg"></i>
                     </a>
                     <ul class="dropdown-menu dropdown-menu-bright mx-auto">
                         <?php if ($this->Identity->isLoggedIn()): ?>
                             <li class="nav-item">
-                                <?= $this->Html->link('<i class="fas fa-tachometer-alt"></i> Go to Dashboard',
+                                <?= $this->Html->link('<i class="fas fa-tachometer-alt"></i>Dashboard',
                                     ['controller' => 'Dashboard', 'action' => 'index'],
                                     ['class' => 'nav-link',
                                         'style' => 'font-size:small; margin: 0 auto; padding-left: 10px',
@@ -132,19 +181,27 @@ $cakeDescription = 'The CrunchyCravings';
             <?= $this->fetch('content') ?>
         </div>
     </main>
-<footer class="bg-dark text-white py-3" style="font-size: medium">
-    <div class="container d-flex justify-content-between">
-        <span>© 2025 CrunchyCravings - By Team 17</span>
-        <div>
-            <a href="https://instagram.com" class="text-white me-4">
-                <i class="bi bi-instagram"></i>
-            </a>
-            <a href="https://facebook.com"  class="text-white me-4">
-                <i class="bi bi-facebook"></i>
-            </a>
-            <a href="https://whatsapp.com"  class="text-white me-4">
-                <i class="bi bi-whatsapp"></i>
-            </a>
+<footer class="footer bg-dark text-white py-4">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-4 mb-3 mb-md-0">
+                <h5 class="mb-3">CrunchyCravings</h5>
+                <p class="mb-0">Middle-eastern lavosh</p>
+            </div>
+            <div class="col-md-4 mb-3 mb-md-0 text-center">
+                <p class="mb-0">&copy; 2025 CrunchyCravings - By Team 17</p>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <a href="https://instagram.com" class="social-icon" title="Instagram">
+                    <i class="bi bi-instagram"></i>
+                </a>
+                <a href="https://facebook.com" class="social-icon" title="Facebook">
+                    <i class="bi bi-facebook"></i>
+                </a>
+                <a href="https://whatsapp.com" class="social-icon" title="WhatsApp">
+                    <i class="bi bi-whatsapp"></i>
+                </a>
+            </div>
         </div>
     </div>
 </footer>

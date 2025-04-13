@@ -3,7 +3,6 @@
 <head>
     <title></title>
 
-    <link rel="stylesheet" <?= $this->Html->css('styles') ?>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -69,25 +68,41 @@
 <div class="container">
     <div class="row">
         <?php foreach ($products as $product): ?>
-            <div class="col-md-3 mb-4"> <!-- Adjusted the column size for cards -->
+            <div class="col-md-3 mb-4">
                 <div class="card">
-                    <?php if ($product->image_url): ?>
-                        <img src="<?= h($product->image_url) ?>" alt="<?= h($product->name) ?>" class="card-img-top" />
+                    <?php if (!empty($product->image_url)): ?>
+                        <img src="<?= $this->Url->build('/' . $product->image_url) ?>"
+                             class="card-img-top"
+                             alt="<?= h($product->name) ?>"
+                             style="height: 200px; width: 100%; object-fit: cover;">
                     <?php else: ?>
-                        <img src="path/to/default-image.jpg" alt="Default Image" class="card-img-top" />
+                        <div class="card-img-top d-flex justify-content-center align-items-center text-muted"
+                             style="height: 200px; width: 100%; background-color: #f8f9fa;">
+                            <em>No image</em>
+                        </div>
                     <?php endif; ?>
 
                     <div class="card-body">
-                        <h5 class="card-title" style="text-align:  center"><strong><?= h($product->name) ?></strong></h5>
-                        <p class="card-text"><?= h($product->description) ?></p>
-                        <p class="card-text"><strong>Price:</strong> $<?= h($product->price) ?></p>
-                         </div>
-<!--                    <div class="card-footer text-center">-->
-<!--                        <button class="btn btn-primary">Add to Cart</button>
-                 </div>-->
+                        <h5 class="card-title text-center fw-bolder fs-1"><?= h($product->name) ?></h5>
+                        <p class="card-text text-center fs-5"><?= h($product->description) ?></p>
+                        <p class="card-text text-center fs-2 text-danger"><strong>$<?= $this->Number->format($product->price) ?></strong></p>
+                    </div>
+                    <div class="card-footer text-center">
+                        <?= $this->Html->link(
+                            '<i class="bi bi-eye me-1"></i>' . __('View Details'),
+                            ['action' => 'view', $product->id],
+                            ['class' => 'btn btn-warning fw-bold', 'escape' => false]
+                        ) ?> </div>
                 </div>
+
             </div>
+
         <?php endforeach; ?>
+    </div>
+    <div class="text-center mt-5">
+        <a href="<?= $this->Url->build(['controller' => 'Products', 'action' => 'displayProducts']) ?>" class="btn btn-warning fw-bolder fs-1 mb-5 rounded-4">
+            View More Products
+        </a>
     </div>
 </div>
 </body>

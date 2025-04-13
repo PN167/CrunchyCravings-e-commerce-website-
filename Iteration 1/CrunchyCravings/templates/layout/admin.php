@@ -33,7 +33,6 @@ $cakeDescription = 'The CrunchyCravings';
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
 
 
-    <?= $this->Html->css('styles.css'); ?>
     <?= $this->Html->css('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css'); ?>
     <?= $this->Html->css('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@100;200;300;400;500;600;700;800;900&amp;display=swap'); ?>
 
@@ -42,22 +41,28 @@ $cakeDescription = 'The CrunchyCravings';
     <?= $this->Html->script('https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js'); ?>
 
     <?= $this->Html->css(['normalize.min', 'milligram.min', 'fonts', 'cake']) ?>
+    <?= $this->Html->css('styles.css'); ?>
 
     <?= $this->fetch('meta') ?>
     <?= $this->fetch('css') ?>
     <?= $this->fetch('script') ?>
     <style>
-        body{
-            background-color: #EADDCA;
+        .navbar-brand:hover {
+            transform: translateY(-2px);
         }
         .nav-link:hover{
-            text-decoration: underline;
+            transform: translateY(-2.5px);
         }
+
         .nav-custom-bg{
             background-color: #D2B48C;
         }
-        .top-nav-links a:hover{
-            text-decoration: underline;
+        .nav-link{
+            color: black;
+        }
+
+        .top-nav-links:hover{
+            transform: translateY(-2.5px);
         }
 
     </style>
@@ -84,7 +89,7 @@ $cakeDescription = 'The CrunchyCravings';
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
             <ul class="navbar-nav ms-auto mb-2 mb-lg-0 small fw-bolder" style="font-size: small; padding-top: 5px">
                     <li class="nav-item">
-                        <?= $this->Html->link('<i class="fas fa-tachometer-alt"></i> Go to Dashboard',
+                        <?= $this->Html->link('<i class="fas fa-tachometer-alt"></i> Dashboard',
                             ['controller' => 'Dashboard', 'action' => 'index'],
                             ['class' => 'nav-link','escape'=>false]);?>
                     </li>
