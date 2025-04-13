@@ -1,13 +1,26 @@
 <?php
 $this->layout = 'default';?>
-
 <body>
 <!-- Header Section -->
 
+<div class="product-header-container text-center my-4 py-4">
+    <h2 class="text-center display-6 fw-bold mb-0"><?= __('Our Products') ?></h2>
+</div>
 
 <div class="products view-products content">
-    <h3><?= __('Products') ?></h3>
-    <div class="mb-4">
+
+    <div class="mb-4 d-flex justify-content-end">
+        <div class="dropdown me-3">
+        <button class="btn btn-outline-secondary dropdown-toggle fw-bolder" type="button" id="sortDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+            Sort By
+        </button>
+        <ul class="dropdown-menu" aria-labelledby="sortDropdown">
+            <li><a class="dropdown-item" href="?sort=name&direction=asc">Name (A-Z)</a></li>
+            <li><a class="dropdown-item" href="?sort=name&direction=desc">Name (Z-A)</a></li>
+            <li><a class="dropdown-item" href="?sort=price&direction=asc">Price (Low to High)</a></li>
+            <li><a class="dropdown-item" href="?sort=price&direction=desc">Price (High to Low)</a></li>
+        </ul>
+    </div>
         <?= $this->Form->create(null, ['type' => 'get', 'class' => 'form-inline']) ?>
         <div class="input-group">
             <?= $this->Form->control('search', [
@@ -17,7 +30,7 @@ $this->layout = 'default';?>
                 'placeholder' => 'Search products...'
             ]) ?>
             <div class="input-group-append">
-                <?= $this->Form->button(__('Search'), ['class' => 'btn btn-outline-secondary']) ?>
+                <?= $this->Form->button(__('Search'), ['class' => 'btn btn-outline-secondary fw-bolder']) ?>
             </div>
         </div>
         <?= $this->Form->end() ?>
@@ -27,20 +40,28 @@ $this->layout = 'default';?>
             <div class="col-md-3 mb-4">
                 <div class="card">
                     <?php if (!empty($product->image_url)): ?>
-                        <img src="<?= $this->Url->build('/' . $product->image_url) ?>" class="card-img-top" alt="<?= h($product->name) ?>" style="max-height: 200px; object-fit: cover;">
+                        <img src="<?= $this->Url->build('/' . $product->image_url) ?>"
+                             class="card-img-top"
+                             alt="<?= h($product->name) ?>"
+                             style="height: 200px; width: 100%; object-fit: cover;">
                     <?php else: ?>
-                        <div class="card-img-top" style="height: 200px; background-color: #f8f9fa; display: flex; justify-content: center; align-items: center;">
+                        <div class="card-img-top d-flex justify-content-center align-items-center text-muted"
+                             style="height: 200px; width: 100%; background-color: #f8f9fa;">
                             <em>No image</em>
                         </div>
                     <?php endif; ?>
+
                     <div class="card-body">
-                        <h5 class="card-title"><?= h($product->name) ?></h5>
-                        <p class="card-text"><?= h($product->description) ?></p>
-                        <p class="card-text"><strong>A$<?= $this->Number->format($product->price) ?></strong></p>
+                        <h5 class="card-title text-center fw-bolder fs-1"><?= h($product->name) ?></h5>
+                        <p class="card-text text-center fs-5"><?= h($product->description) ?></p>
+                        <p class="card-text text-center fs-2 text-danger"><strong>$<?= $this->Number->format($product->price) ?></strong></p>
                     </div>
-                    <!--                    <div class="card-footer text-center">-->
-                    <!--                        --><?php //= $this->Html->link(__('View Details'), ['action' => 'view', $product->id], ['class' => 'btn btn-primary']) ?>
-                    <!--                    </div>-->
+                                        <div class="card-footer text-center">
+                                            <?= $this->Html->link(
+                                                '<i class="bi bi-eye me-1"></i>' . __('View Details'),
+                                                ['action' => 'view', $product->id],
+                                                ['class' => 'btn btn-warning fw-bold', 'escape' => false]
+                                            ) ?> </div>
                 </div>
             </div>
         <?php endforeach; ?>

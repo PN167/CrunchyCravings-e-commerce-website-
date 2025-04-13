@@ -1,31 +1,3 @@
-html {
-    height: 100%;
-}
-
 body{
-    background-color: #EADDCA;
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-    margin: 0;
-}
-
-.nav-link:hover{
-    text-decoration: underline;
-}
-
-.nav-custom-bg{
-    background-color: #D2B48C;
-}
-
-.nav-link{
-    color: black;
-}
-
-.main {
-    flex-grow: 1;
-}
-
-.site-footer {
-    flex-shrink: 0;
+    background-color: white;
 }
