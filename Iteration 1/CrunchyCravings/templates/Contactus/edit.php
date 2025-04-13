@@ -4,6 +4,7 @@
  * @var \App\Model\Entity\Contactus $contactus
  */
 ?>
+
 <head>
     <style>
         .button{
@@ -13,7 +14,9 @@
             background-color: brown;
         }
     </style>
+    <title></title>
 </head>
+
 <div class="row">
     <aside class="column">
         <div class="side-nav">
@@ -21,14 +24,13 @@
             <?= $this->Form->postLink(
                 __('Delete'),
                 ['action' => 'delete', $contactus->id],
-                ['confirm' => __('Are you sure you want to delete # {0}?', $contactus->id), 'class' => 'side-nav-item']
+                ['confirm' => __('Are you sure you want to delete this message?')]
             ) ?>
             <?= $this->Html->link(__('Back'), ['action' => 'index'], ['class' => 'side-nav-item']) ?>
         </div>
     </aside>
     <div class="column column-80">
-        <div class="contactus form content">
-            <h3><?= h($contactus->name) ?></h3>
+        <div class="contactus view content">
             <table>
                 <tr>
                     <th><?= __('Name') ?></th>
@@ -39,7 +41,7 @@
                     <td><?= h($contactus->email) ?></td>
                 </tr>
                 <tr>
-                    <th><?= __('Id') ?></th>
+                    <th><?= __('ID') ?></th>
                     <td><?= $this->Number->format($contactus->id) ?></td>
                 </tr>
                 <tr>
@@ -47,20 +49,27 @@
                     <td><?= h($contactus->created) ?></td>
                 </tr>
                 <tr>
-                    <th><?= __('Message') ?></th>
-                    <td><?= h($contactus->message) ?></td>
+                    <th><?= __('Is Read?') ?></th>
+                    <td><?= $contactus->is_read ? __('Yes') : __('No') ?></td>
                 </tr>
-            <?= $this->Form->create($contactus) ?>
+                <tr>
+                    <th><?= __('Message') ?></th>
+                    <td><?= nl2br(h($contactus->message)) ?></td>
+                </tr>
+            </table>
+            <?php
+            echo $this->Form->create($contactus);
+            ?>
             <fieldset>
-                <legend><?= __('Do you want to mark this message as read?') ?></legend>
                 <?php
-//                    echo $this->Form->control('name');
-//                    echo $this->Form->control('email');
-//                    echo $this->Form->control('message');
-                    echo $this->Form->control('is_read',['label'=>'Yes']);
+                echo $this->Form->control('is_read', [
+                    'label' => 'Mark as Read',
+                    'type' => 'checkbox',
+                    'checked' => $contactus->is_read
+                ]);
                 ?>
             </fieldset>
-            <?= $this->Form->button(__('Submit'),['class'=>'button']) ?>
+            <?= $this->Form->button(__('Update Status'), ['class' => 'button']) ?>
             <?= $this->Form->end() ?>
         </div>
     </div>
