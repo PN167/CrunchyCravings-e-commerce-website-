@@ -3,103 +3,97 @@
  * @var \App\View\AppView $this
  * @var \App\Model\Entity\Product $product
  */
+$this->setLayout('default')
 ?>
-<div class="row">
-    <aside class="column">
-        <div class="side-nav">
-            <h4 class="heading"><?= __('Actions') ?></h4>
-            <?= $this->Html->link(__('Edit Product'), ['action' => 'edit', $product->id], ['class' => 'side-nav-item']) ?>
-            <?= $this->Form->postLink(__('Delete Product'), ['action' => 'delete', $product->id], ['confirm' => __('Are you sure you want to delete # {0}?', $product->id), 'class' => 'side-nav-item']) ?>
-            <?= $this->Html->link(__('List Products'), ['action' => 'index'], ['class' => 'side-nav-item']) ?>
-            <?= $this->Html->link(__('New Product'), ['action' => 'add'], ['class' => 'side-nav-item']) ?>
-        </div>
-    </aside>
-    <div class="column column-80">
-        <div class="products view content">
-            <h3><?= h($product->name) ?></h3>
-            <table>
-                <tr>
-                    <th><?= __('Name') ?></th>
-                    <td><?= h($product->name) ?></td>
-                </tr>
-                <tr>
-                    <th><?= __('Image Url') ?></th>
-                    <td><?= h($product->image_url) ?></td>
-                </tr>
-                <tr>
-                    <th><?= __('Id') ?></th>
-                    <td><?= $this->Number->format($product->id) ?></td>
-                </tr>
-                <tr>
-                    <th><?= __('Price') ?></th>
-                    <td><?= $this->Number->format($product->price) ?></td>
-                </tr>
-                <tr>
-                    <th><?= __('Stock Quantity') ?></th>
-                    <td><?= $product->stock_quantity === null ? '' : $this->Number->format($product->stock_quantity) ?></td>
-                </tr>
-                <tr>
-                    <th><?= __('Engery') ?></th>
-                    <td><?= !empty($product->energy) ? $this->Number->format($product->energy) : 'N/A' ?></td>
-                </tr>
-                <tr>
-                    <th><?= __('Protein') ?></th>
-                    <td><?= !empty($product->protetin) ? $this->Number->format($product->protein) : 'N/A' ?></td>
-                </tr>
-                <tr>
-                    <th><?= __('Fat') ?></th>
-                    <td><?= !empty($product->fat) ? $this->Number->format($product->fat) : 'N/A' ?></td>
-                </tr>
-                <tr>
-                    <th><?= __('Sugars') ?></th>
-                    <td><?= !empty($product->sugars) ? $this->Number->format($product->sugars) : 'N/A' ?></td>
-                </tr>
-                <tr>
-                    <th><?= __('Ingredients') ?></th>
-                    <td><?= !empty($product->ingredients) ? $this->Number->format($product->ingredients) : 'N/A' ?></td>
-                </tr>
+<div class="container my-5">
+    <div class="card shadow border-0">
+        <div class="card-body p-4">
+            <div class="product-header mb-4">
+                <h2 class="card-title text-center fw-bold mb-4" style="color: #8B4513; font-size: 3.5rem"><?= h($product->name) ?></h2>
 
-            </table>
-            <div class="text">
-                <strong><?= __('Description') ?></strong>
-                <blockquote>
-                    <?= $this->Text->autoParagraph(h($product->description)); ?>
-                </blockquote>
-            </div>
-            <div class="related">
-                <h4><?= __('Related Product Label Associations') ?></h4>
-                <?php if (!empty($product->product_label_associations)) : ?>
-                <div class="table-responsive">
-                    <table>
-                        <tr>
-                            <th><?= __('Product Id') ?></th>
-                            <th><?= __('Label Id') ?></th>
-                            <th class="actions"><?= __('Actions') ?></th>
-                        </tr>
-                        <?php foreach ($product->product_label_associations as $productLabelAssociation) : ?>
-                        <tr>
-                            <td><?= h($productLabelAssociation->product_id) ?></td>
-                            <td><?= h($productLabelAssociation->label_id) ?></td>
-                            <td class="actions">
-                                <?= $this->Html->link(__('View'), ['controller' => 'ProductLabelAssociations', 'action' => 'view', $productLabelAssociation->product_id]) ?>
-                                <?= $this->Html->link(__('Edit'), ['controller' => 'ProductLabelAssociations', 'action' => 'edit', $productLabelAssociation->product_id]) ?>
-                                <?= $this->Form->postLink(
-                                    __('Delete'),
-                                    ['controller' => 'ProductLabelAssociations', 'action' => 'delete', $productLabelAssociation->product_id],
-                                    [
-                                        'method' => 'delete',
-                                        'confirm' => __('Are you sure you want to delete # {0}?', $productLabelAssociation->product_id),
-                                    ]
-                                ) ?>
-                            </td>
-                        </tr>
-                        <?php endforeach; ?>
-                    </table>
+                <div class="row">
+                    <!-- Image Column -->
+                    <div class="col-lg-5 mb-4 mb-lg-0">
+                        <div class="product-image-container text-center position-relative overflow-hidden rounded" style="height: 350px;">
+                            <?php if (!empty($product->image_url)) : ?>
+                                <img src="<?= $this->Url->build('/' . $product->image_url) ?>"
+                                     alt="<?= h($product->name) ?>"
+                                     class="img-fluid rounded shadow-sm"
+                                     style="object-fit: cover; width: 100%; height: 100%;">
+                            <?php else : ?>
+                                <div class="d-flex align-items-center justify-content-center bg-light border rounded h-100">
+                                    <i class="fas fa-image fa-3x text-muted"></i>
+                                    <span class="ms-2">No image available</span>
+                                </div>
+                            <?php endif; ?>
+                        </div>
+                    </div>
+
+                    <!-- Info Column -->
+                    <div class="col-md-7">
+                        <table class="table">
+                            <tbody>
+                            <tr>
+                                <th class="bg-light fs-4 text-center align-middle" style="width: 30%;">
+                                    <i class="fas fa-tag me-2"></i><?= __('Price') ?>
+                                </th>
+                                <td><span class="fw-bold text-danger fs-1">$<?= $this->Number->format($product->price) ?></span></td>
+                            </tr>
+                            <tr>
+                                <th class="bg-light fs-4 text-center align-middle">
+                                    <i class="fas fa-bolt me-2"></i><?= __('Energy') ?>
+                                </th>
+                                <td class="fs-2"><?= $product->energy ? $this->Number->format($product->energy) . ' kJ' : 'N/A' ?></td>
+                            </tr>
+                            <tr>
+                                <th class="bg-light fs-4 text-center align-middle">
+                                    <i class="fas fa-dumbbell me-2"></i><?= __('Protein') ?>
+                                </th>
+                                <td class="fs-2"><?= $product->protein ? $this->Number->format($product->protein) . ' g' : 'N/A' ?></td>
+                            </tr>
+                            <tr>
+                                <th class="bg-light fs-4 text-center align-middle">
+                                    <i class="fas fa-oil-can me-2"></i><?= __('Fat') ?>
+                                </th>
+                                <td class="fs-2"><?= $product->fat ? $this->Number->format($product->fat) . ' g' : 'N/A' ?></td>
+                            </tr>
+                            <tr>
+                                <th class="bg-light fs-4 text-center align-middle">
+                                    <i class="fas fa-candy-cane me-2"></i><?= __('Sugars') ?>
+                                </th>
+                                <td class="fs-2"><?= $product->sugars ? $this->Number->format($product->sugars) . ' g' : 'N/A' ?></td>
+                            </tr>
+                            <tr>
+                                <th class="bg-light fs-4 text-center align-middle">
+                                    <i class="fas fa-mortar-pestle me-2"></i><?= __('Ingredients') ?>
+                                </th>
+                                <td class="fs-2"><?= !empty($product->ingredients) ? h($product->ingredients) : 'N/A' ?></td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
-                <?php endif; ?>
-            </div>
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                    <a href="<?= $this->Url->build(['controller' => 'Products', 'action' => 'displayProducts']) ?>" class="btn btn-outline-secondary fs-4">
+                        <i class="fas fa-arrow-left me-1"></i> Back to Products
+                    </a>
+                </div>
+
+                <!-- Description -->
+                <div class="mt-5">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-header bg-secondary text-white py-3">
+                            <h4 class="mb-0"><i class="fas fa-align-left me-2"></i><?= __('Description') ?></h4>
+                        </div>
+                        <div class="card-body bg-light">
+                            <div class="product-description fs-3">
+                                <?= $this->Text->autoParagraph(h($product->description)); ?>
+                            </div>
+                        </div>
+                    </div>
+                </div>
         </div>
     </div>
-</div>
+
 
 

@@ -1,13 +1,27 @@
 <?php
 $this->layout = 'default';?>
-
+<head>
+    <style>
+        .product-header-container {
+            background-color: #f8f9fa; /* Light gray background */
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e0e0e0;
+            max-width: 100%;
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+    </style>
+</head>
 <body>
 <!-- Header Section -->
 
-
+<div class="product-header-container text-center my-4 py-4">
+    <h2 class="text-center display-6 fw-bold mb-0"><?= __('Our Products') ?></h2>
+</div>
 <div class="products view-products content">
-    <h3><?= __('Products') ?></h3>
-    <div class="mb-4">
+
+    <div class="mb-4 d-flex justify-content-end">
         <?= $this->Form->create(null, ['type' => 'get', 'class' => 'form-inline']) ?>
         <div class="input-group">
             <?= $this->Form->control('search', [
@@ -38,9 +52,9 @@ $this->layout = 'default';?>
                         <p class="card-text"><?= h($product->description) ?></p>
                         <p class="card-text"><strong>A$<?= $this->Number->format($product->price) ?></strong></p>
                     </div>
-                    <!--                    <div class="card-footer text-center">-->
-                    <!--                        --><?php //= $this->Html->link(__('View Details'), ['action' => 'view', $product->id], ['class' => 'btn btn-primary']) ?>
-                    <!--                    </div>-->
+                                        <div class="card-footer text-center">
+                                            <?= $this->Html->link(__('View Details'), ['action' => 'view', $product->id], ['class' => 'btn btn-primary']) ?>
+                                        </div>
                 </div>
             </div>
         <?php endforeach; ?>
