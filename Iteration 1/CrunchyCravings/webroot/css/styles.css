@@ -71,3 +71,23 @@ body {
     transform: translateY(-5px);
     box-shadow: 0 8px 20px grey;
 }
+.button{
+    background-color: #F59648; border-color:#F59648
+}
+.button:hover{
+    background-color: brown;}
+
+.button.button-clear.view-details{
+    color: black;
+}
+
+.button.button-clear:hover{
+    color:#F59648
+}
+.button.button-clear.delete{
+    color: red;
+}
+
+.button.button-clear.delete:hover{
+    color:#F59648;
+}

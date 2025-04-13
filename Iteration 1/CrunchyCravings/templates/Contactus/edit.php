@@ -5,18 +5,6 @@
  */
 ?>
 
-<head>
-    <style>
-        .button{
-            background-color: #F59648; border-color:#F59648
-        }
-        .button:hover{
-            background-color: brown;
-        }
-    </style>
-    <title></title>
-</head>
-
 <div class="row">
     <aside class="column">
         <div class="side-nav">
