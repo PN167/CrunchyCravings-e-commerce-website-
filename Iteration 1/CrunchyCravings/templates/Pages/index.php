@@ -42,8 +42,8 @@
             <div class="carousel-item">
                 <img src="img/slider3.jpg" class="d-block w-100" alt="Lavosh Hampers">
                 <div class="carousel-caption">
-                    <h3>Suggestions spread</h3>
-                    <p>Better when come with hummus, garlic sauce</p>
+                    <h3>Spread Suggestions</h3>
+                    <p>Better with hummus & garlic sauce!</p>
                 </div>
             </div>
         </div>
@@ -62,7 +62,7 @@
 </div>
 <div class="d-flex justify-content-center align-items-start" style="">
     <div class="text-center">
-        <h1 style="font-size: 8rem; font-weight: bold;">Our Best Seller!</h1>
+        <h1 style="font-size: 8rem; font-weight: bold;">Our Best Sellers!</h1>
        </div>
 </div>
 <div class="container">
