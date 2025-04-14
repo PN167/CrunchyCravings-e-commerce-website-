@@ -111,12 +111,12 @@ $cakeDescription = 'The CrunchyCravings';
     </div>
 </main>
 
-<footer class="footer bg-dark text-white py-4">
+<footer class="footer bg-dark text-white py-2">
     <div class="container">
         <div class="row align-items-center">
             <div class="col-md-4 mb-3 mb-md-0">
-                <h5 class="mb-3">CrunchyCravings</h5>
-                <p class="mb-0">Middle-eastern lavosh</p>
+                <h5>CrunchyCravings</h5>
+                <p>Middle-eastern lavosh</p>
             </div>
             <div class="col-md-4 mb-3 mb-md-0 text-center">
                 <span>© <?= date('Y') ?> CrunchyCravings - By Team 17</span>
