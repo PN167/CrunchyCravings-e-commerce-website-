@@ -90,7 +90,7 @@
                     <div class="card-footer text-center">
                         <?= $this->Html->link(
                             '<i class="bi bi-eye me-1"></i>' . __('View Details'),
-                            ['action' => 'view', $product->id],
+                            ['controller'=>'Products','action' => 'view', $product->id],
                             ['class' => 'btn btn-warning fw-bold', 'escape' => false]
                         ) ?> </div>
                 </div>
