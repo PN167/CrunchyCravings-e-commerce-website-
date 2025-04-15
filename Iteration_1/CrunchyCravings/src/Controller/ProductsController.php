@@ -32,9 +32,10 @@ class ProductsController extends AppController
      */
     public function view($id = null)
     {
-        $product = $this->Products->get($id, contain: ['ProductLabelAssociations']);
+        $product = $this->Products->get($id,
+            contain: ['ProductLabels', 'ProductLabelAssociations'
+        ]);
         $this->set(compact('product'));
-
     }
 
     /**
@@ -182,7 +183,9 @@ class ProductsController extends AppController
         // Get labels for checkboxes
         $labels = $this->Products->ProductLabels->find('list', limit: 200)->all();
 
-        $products = $this->paginate($query);
+        $products = $this->paginate($query, [
+            'limit' => 8
+        ]);
 
         $this->set(compact('products', 'labels', 'selectedLabels'));
     }

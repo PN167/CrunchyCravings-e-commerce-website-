@@ -10,9 +10,22 @@ $this->layout = 'default';?>
 <div class="products view-products content">
 
     <div class="mb-4 d-flex justify-content-end">
-        <div class="dropdown me-3">
+        <?= $this->Form->create(null, ['type' => 'get', 'class' => 'form-inline']) ?>
+        <div class="input-group">
+            <?= $this->Form->control('search', [
+                'label' => false,
+                'value' => $this->request->getQuery('search'),
+                'class' => 'form-control',
+                'placeholder' => 'Search products...'
+            ]) ?>
+            <div class="input-group-append">
+                <?= $this->Form->button(__('Search'), ['class' => 'btn btn-outline-secondary fw-bolder']) ?>
+            </div>
+        </div>
+        <?= $this->Form->end() ?>
+        <div class="dropdown me-3 ms-3">
             <button class="btn btn-outline-secondary dropdown-toggle fw-bolder" type="button" id="labelDropdown" data-bs-toggle="dropdown" aria-expanded="false">
-                Filter by Label
+                <i class="fa-solid fa-filter"></i>
             </button>
             <div class="dropdown-menu p-2" style="min-width: 250px;" aria-labelledby="labelDropdown">
                 <?= $this->Form->create(null, ['type' => 'get', 'class' => 'label-filter-form']) ?>
@@ -48,9 +61,9 @@ $this->layout = 'default';?>
                 <?= $this->Form->end() ?>
             </div>
         </div>
-        <div class="dropdown me-3">
+        <div class="dropdown">
         <button class="btn btn-outline-secondary dropdown-toggle fw-bolder" type="button" id="sortDropdown" data-bs-toggle="dropdown" aria-expanded="false">
-            Sort By
+            <i class="fa-solid fa-sort"></i>
         </button>
         <ul class="dropdown-menu" aria-labelledby="sortDropdown">
             <li><a class="dropdown-item" href="?sort=name&direction=asc">Name (A-Z)</a></li>
@@ -59,24 +72,12 @@ $this->layout = 'default';?>
             <li><a class="dropdown-item" href="?sort=price&direction=desc">Price (High to Low)</a></li>
         </ul>
     </div>
-        <?= $this->Form->create(null, ['type' => 'get', 'class' => 'form-inline']) ?>
-        <div class="input-group">
-            <?= $this->Form->control('search', [
-                'label' => false,
-                'value' => $this->request->getQuery('search'),
-                'class' => 'form-control',
-                'placeholder' => 'Search products...'
-            ]) ?>
-            <div class="input-group-append">
-                <?= $this->Form->button(__('Search'), ['class' => 'btn btn-outline-secondary fw-bolder']) ?>
-            </div>
-        </div>
-        <?= $this->Form->end() ?>
+
     </div>
-    <div class="row">
+    <div class="row row-cols-1 row-cols-md-4 g-4">
         <?php foreach ($products as $product): ?>
-            <div class="col-md-3 mb-4">
-                <div class="card">
+            <div class="col">
+                <div class="card h-100">
                     <?php if (!empty($product->image_url)): ?>
                         <img src="<?= $this->Url->build('/' . $product->image_url) ?>"
                              class="card-img-top"
@@ -93,13 +94,21 @@ $this->layout = 'default';?>
                         <h5 class="card-title text-center fw-bolder fs-1"><?= h($product->name) ?></h5>
                         <p class="card-text text-center fs-5"><?= h($product->description) ?></p>
                         <p class="card-text text-center fs-2 text-danger"><strong>$<?= $this->Number->format($product->price) ?></strong></p>
+                        <?php if (!empty($product->product_labels)): ?>
+                            <div class="product-labels text-center mt-2">
+                                <?php foreach ($product->product_labels as $label): ?>
+                                    <span class="badge bg-primary rounded-pill px-3 py-2 m-1 fs-6"><?= h($label->label_name) ?></span>
+                                <?php endforeach; ?>
+                            </div>
+                        <?php endif; ?>
                     </div>
-                                        <div class="card-footer text-center">
-                                            <?= $this->Html->link(
-                                                '<i class="bi bi-eye me-1"></i>' . __('View Details'),
-                                                ['action' => 'view', $product->id],
-                                                ['class' => 'btn btn-warning fw-bold', 'escape' => false]
-                                            ) ?> </div>
+                    <div class="card-footer text-center">
+                        <?= $this->Html->link(
+                            '<i class="bi bi-eye me-1"></i>' . __('View Details'),
+                            ['action' => 'view', $product->id],
+                            ['class' => 'btn btn-warning fw-bold', 'escape' => false]
+                        ) ?>
+                    </div>
                 </div>
             </div>
         <?php endforeach; ?>

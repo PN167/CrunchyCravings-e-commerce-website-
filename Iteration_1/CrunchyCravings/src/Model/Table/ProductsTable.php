@@ -49,6 +49,7 @@ class ProductsTable extends Table
             'foreignKey' => 'product_id',
             'targetForeignKey' => 'label_id',
             'joinTable' => 'product_label_associations',
+            'className' => 'ProductLabels',
         ]);
         $this->hasMany('ProductLabelAssociations', [
             'foreignKey' => 'product_id',
