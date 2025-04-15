@@ -10,22 +10,32 @@ $this->layout = 'default';?>
 <div class="products view-products content">
 
     <div class="mb-4 d-flex justify-content-end">
-        <?= $this->Form->create(null, ['type' => 'get', 'class' => 'form-inline']) ?>
-        <div class="input-group">
+        <?= $this->Form->create(null, ['type' => 'get', 'class' => 'form-inline d-flex align-items-center']) ?>
+        <div class="input-group position-relative">
             <?= $this->Form->control('search', [
                 'label' => false,
                 'value' => $this->request->getQuery('search'),
-                'class' => 'form-control',
-                'placeholder' => 'Search products...'
+                'class' => 'form-control pe-5',
+                'placeholder' => 'Search products...',
+                'id' => 'search-input'
             ]) ?>
             <div class="input-group-append">
                 <?= $this->Form->button(__('Search'), ['class' => 'btn btn-outline-secondary fw-bolder']) ?>
             </div>
+            <?php if (!empty($this->request->getQuery('search'))): ?>
+                <a href="<?= $this->Url->build(['action' => 'displayProducts'] + array_diff_key($this->request->getQueryParams(), ['search' => ''])) ?>"
+                   class="position-absolute text-danger"
+                   style="right: 75px; top: 50%; transform: translateY(-50%); text-decoration: none; font-size: 1.2rem;"
+                   title="Clear Search">
+                    <i class="fas fa-times-circle"></i>
+                </a>
+            <?php endif; ?>
         </div>
         <?= $this->Form->end() ?>
+
         <div class="dropdown me-3 ms-3">
             <button class="btn btn-outline-secondary dropdown-toggle fw-bolder" type="button" id="labelDropdown" data-bs-toggle="dropdown" aria-expanded="false">
-                <i class="fa-solid fa-filter"></i>
+                <i class="fa-solid fa-filter"></i> Filter
             </button>
             <div class="dropdown-menu p-2" style="min-width: 250px;" aria-labelledby="labelDropdown">
                 <?= $this->Form->create(null, ['type' => 'get', 'class' => 'label-filter-form']) ?>
@@ -56,14 +66,14 @@ $this->layout = 'default';?>
 
                 <div class="d-flex justify-content-between">
                     <?= $this->Form->button(__('Apply Filters'), ['class' => 'btn btn-sm btn-primary']) ?>
-                    <a href="<?= $this->Url->build(['action' => 'index', '?' => array_diff_key($existingParams, ['labels' => '', 'page' => ''])]) ?>" class="btn btn-sm btn-outline-secondary">Clear</a>
+                    <a href="<?= $this->Url->build(['action' => 'displayProducts'] + ['?' => array_diff_key($existingParams, array_flip(['labels', 'page']))]) ?>" class="btn btn-sm btn-outline-secondary">Clear</a>
                 </div>
                 <?= $this->Form->end() ?>
             </div>
         </div>
         <div class="dropdown">
         <button class="btn btn-outline-secondary dropdown-toggle fw-bolder" type="button" id="sortDropdown" data-bs-toggle="dropdown" aria-expanded="false">
-            <i class="fa-solid fa-sort"></i>
+            <i class="fa-solid fa-sort"></i> Sort by
         </button>
         <ul class="dropdown-menu" aria-labelledby="sortDropdown">
             <li><a class="dropdown-item" href="?sort=name&direction=asc">Name (A-Z)</a></li>
