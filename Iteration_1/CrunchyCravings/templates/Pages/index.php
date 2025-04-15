@@ -27,7 +27,7 @@
                 <img src="img/slider1.jpg" class="d-block w-100" alt="Lavosh Crackers">
                 <div class="carousel-caption">
                     <h3>Lavosh Crackers</h3>
-                    <p>Crispy crackers Middle-Eastern style</p>
+                    <p>Crispy Middle-Eastern crackers</p>
                 </div>
             </div>
 
@@ -35,7 +35,7 @@
                 <img src="img/slider2.jpg" class="d-block w-100" alt="Lavosh Hampers">
                 <div class="carousel-caption">
                     <h3>Lavosh Hampers</h3>
-                    <p>A beautifully gourmet hamper with Lavosh crackers</p>
+                    <p>Grab some crackers to perfect your gift hampers</p>
                 </div>
             </div>
 
