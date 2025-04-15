@@ -11,6 +11,44 @@ $this->layout = 'default';?>
 
     <div class="mb-4 d-flex justify-content-end">
         <div class="dropdown me-3">
+            <button class="btn btn-outline-secondary dropdown-toggle fw-bolder" type="button" id="labelDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                Filter by Label
+            </button>
+            <div class="dropdown-menu p-2" style="min-width: 250px;" aria-labelledby="labelDropdown">
+                <?= $this->Form->create(null, ['type' => 'get', 'class' => 'label-filter-form']) ?>
+
+                <?php
+                // Preserve existing query params
+                $existingParams = $this->request->getQueryParams();
+                foreach ($existingParams as $key => $value) {
+                    if ($key !== 'labels' && $key !== 'page') {
+                        echo $this->Form->hidden($key, ['value' => $value]);
+                    }
+                }
+                ?>
+
+                <div class="mb-2">
+                    <?php foreach ($labels as $id => $labelName): ?>
+                        <div class="form-check">
+                            <?= $this->Form->checkbox('labels[]', [
+                                'value' => $id,
+                                'id' => 'label-' . $id,
+                                'checked' => in_array($id, (array)$this->request->getQuery('labels')),
+                                'class' => 'form-check-input'
+                            ]) ?>
+                            <label class="form-check-label" for="label-<?= $id ?>"><?= h($labelName) ?></label>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <?= $this->Form->button(__('Apply Filters'), ['class' => 'btn btn-sm btn-primary']) ?>
+                    <a href="<?= $this->Url->build(['action' => 'index', '?' => array_diff_key($existingParams, ['labels' => '', 'page' => ''])]) ?>" class="btn btn-sm btn-outline-secondary">Clear</a>
+                </div>
+                <?= $this->Form->end() ?>
+            </div>
+        </div>
+        <div class="dropdown me-3">
         <button class="btn btn-outline-secondary dropdown-toggle fw-bolder" type="button" id="sortDropdown" data-bs-toggle="dropdown" aria-expanded="false">
             Sort By
         </button>

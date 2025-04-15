@@ -144,8 +144,11 @@ class ProductsController extends AppController
 
     public function displayProducts() {
         $this->viewBuilder()->setLayout('default');
-        $query = $this->Products->find();
 
+        // Base query with containment
+        $query = $this->Products->find()->contain(['ProductLabels'])->distinct(['Products.id']);
+
+        // Search filter
         $search = $this->request->getQuery('search');
         if (!empty($search)) {
             $query->where([
@@ -156,8 +159,32 @@ class ProductsController extends AppController
             ]);
         }
 
+        // Label filter - support multiple checkboxes
+        $selectedLabels = $this->request->getQuery('labels');
+        if (!empty($selectedLabels)) {
+            if (!is_array($selectedLabels)) {
+                $selectedLabels = [$selectedLabels];
+            }
+
+            // Match products with any of the selected labels
+            $query->matching('ProductLabels', function ($q) use ($selectedLabels) {
+                return $q->where(['ProductLabels.id IN' => $selectedLabels]);
+            })->distinct(['Products.id']); // Ensures no duplicates
+        }
+
+        // Sort
+        $sort = $this->request->getQuery('sort');
+        $direction = $this->request->getQuery('direction');
+        if ($sort && $direction) {
+            $query->order(["Products.$sort" => $direction]);
+        }
+
+        // Get labels for checkboxes
+        $labels = $this->Products->ProductLabels->find('list', limit: 200)->all();
+
         $products = $this->paginate($query);
 
-        $this->set(compact('products'));
+        $this->set(compact('products', 'labels', 'selectedLabels'));
     }
+
 }
