@@ -10,6 +10,13 @@ $this->setLayout('default')
         <div class="card-body p-4">
             <div class="product-header mb-4">
                 <h2 class="card-title text-center fw-bold mb-4" style="color: #8B4513; font-size: 3.5rem"><?= h($product->name) ?></h2>
+                <?php if (!empty($product->product_labels)): ?>
+                    <div class="product-labels text-center mb-3">
+                        <?php foreach ($product->product_labels as $label): ?>
+                            <span class="badge bg-primary rounded-pill px-3 py-2 m-1 fs-5"><?= h($label->label_name) ?></span>
+                        <?php endforeach; ?>
+                    </div>
+                <?php endif; ?>
 
                 <div class="row">
                     <!-- Image Column -->
