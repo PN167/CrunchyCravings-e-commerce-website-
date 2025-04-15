@@ -30,8 +30,7 @@ $cakeDescription = 'The CrunchyCravings';
     <link rel="stylesheet" href="https://cdn.datatables.net/2.2.2/css/dataTables.dataTables.min.css">
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.datatables.net/2.2.2/js/dataTables.min.js"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
-
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
     <?= $this->Html->css('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css'); ?>
     <?= $this->Html->css('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@100;200;300;400;500;600;700;800;900&amp;display=swap'); ?>
@@ -46,26 +45,6 @@ $cakeDescription = 'The CrunchyCravings';
     <?= $this->fetch('meta') ?>
     <?= $this->fetch('css') ?>
     <?= $this->fetch('script') ?>
-    <style>
-        .navbar-brand:hover {
-            transform: translateY(-2px);
-        }
-        .nav-link:hover{
-            transform: translateY(-2.5px);
-        }
-
-        .nav-custom-bg{
-            background-color: #D2B48C;
-        }
-        .nav-link{
-            color: black;
-        }
-
-        .top-nav-links:hover{
-            transform: translateY(-2.5px);
-        }
-
-    </style>
 </head>
 <body>
 <nav class="navbar navbar-expand-lg navbar-light nav-custom-bg py-1">
@@ -87,7 +66,7 @@ $cakeDescription = 'The CrunchyCravings';
                 aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 small fw-bolder" style="font-size: small; padding-top: 5px">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 small fw-bolder" style="font-size: medium; padding-top: 5px">
                     <li class="nav-item">
                         <?= $this->Html->link('<i class="fas fa-tachometer-alt"></i> Dashboard',
                             ['controller' => 'Dashboard', 'action' => 'index'],
@@ -104,7 +83,7 @@ $cakeDescription = 'The CrunchyCravings';
     <div class="top-nav-title">
 <!--        <a>Test</a>-->
     </div>
-    <div class="top-nav-links" style="color: black;">
+    <div class="top-nav-links" >
 
         <?= $this->Html->link(__('Contact Us'), ['controller' => 'Contactus', 'action' => 'index']) ?>
         <?= $this->Html->link(__('Products'), ['controller' => 'Products', 'action' => 'index']) ?>
