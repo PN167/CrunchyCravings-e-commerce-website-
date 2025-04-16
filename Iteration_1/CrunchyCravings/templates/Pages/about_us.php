@@ -8,7 +8,7 @@
         <div class="row justify-content-center">
             <div class="col-lg-8">
                 <p class="lead fs-3">
-                    At CrunchyCravings, we believe that the simplest moments can be made extraordinary — and it starts with a satisfying crunch. Please find our history and values below!
+                    At CrunchyCravings, we believe that the simplest moments can be made extraordinary — and it starts with a satisfying crunch. Please find our Story, History Timeline and Values section below!
                 </p>
             </div>
         </div>
