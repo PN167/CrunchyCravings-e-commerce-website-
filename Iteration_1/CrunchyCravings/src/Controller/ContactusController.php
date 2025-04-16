@@ -62,7 +62,7 @@ class ContactusController extends AppController
 
                 if ($this->Contactus->save($contactus)) {
                     $this->Flash->success(__('Your message has been successfully sent. We will contact you soon.'));
-                    return $this->redirect(['action' => 'add']);
+                    return $this->redirect(['controller'=>'Pages','action' => 'index']);
                 } else {
                     $this->Flash->error(__('Unable to send your message. Please try again.'));
                 }
