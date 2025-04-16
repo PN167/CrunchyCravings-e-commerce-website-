@@ -90,6 +90,15 @@
                     <p>Continuing to innovate and expand while staying true to our values of quality, sustainability, and community.</p>
                 </div>
             </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content fs-3 ms-5">
+                    <span class="timeline-date">Aspirations</span>
+                    <h4>Expanding our Cuisine WorldWide</h4>
+                    <p>Serving the local, state and communities in Australia has been life changing for us, we aim in the next ten years to expand to at least twenty more countries!</p>
+                </div>
+            </div>
         </div>
     </div>
 </section>
