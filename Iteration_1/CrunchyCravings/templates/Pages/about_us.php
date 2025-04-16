@@ -136,7 +136,6 @@
 </div>
 
 
-<!-- Timeline Section -->
 <section class="py-5">
     <div class="container hero-section">
         <div class="row justify-content-center mb-5">
