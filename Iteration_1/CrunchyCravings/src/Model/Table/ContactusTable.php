@@ -68,7 +68,19 @@ class ContactusTable extends Table
         $validator
             ->scalar('message')
             ->requirePresence('message', 'create')
-            ->notEmptyString('message');
+            ->notEmptyString('message')
+            ->add('message', 'wordCount', [
+                'rule' => function ($value, $context) {
+                    // Trim and normalize whitespace
+                    $cleanValue = preg_replace('/\s+/', ' ', trim($value));
+                    $words = explode(' ', $cleanValue);
+                    $wordCount = count(array_filter($words, function($word) {
+                        return $word !== '';
+                    }));
+                    return $wordCount <= 500;
+                },
+                'message' => 'Your message must be 500 words or fewer.'
+            ]);
 
         $validator
             ->boolean('is_read')
