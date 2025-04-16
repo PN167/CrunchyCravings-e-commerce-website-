@@ -90,7 +90,7 @@
                     <p>Continuing to innovate and expand while staying true to our values of quality, sustainability, and community.</p>
                 </div>
             </div>
-
+<!-- Used format of above sections of the timeline to make the aspirations section -->
             <div class="timeline-item">
                 <div class="timeline-dot"></div>
                 <div class="timeline-content fs-3 ms-5">
