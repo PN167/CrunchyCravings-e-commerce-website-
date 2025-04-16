@@ -3,10 +3,16 @@
  * @var \App\View\AppView $this
  */
 
-$this->layout = 'login';
+$this->layout = 'default';
 $this->assign('title', 'Forget Password');
 ?>
-
+<head>
+    <style>
+        .login{
+            padding-top: 200px;
+        }
+    </style>
+</head>
 <div class="container login">
     <div class="row">
         <div class="column column-50 column-offset-25">
@@ -34,7 +40,7 @@ $this->assign('title', 'Forget Password');
 
                 </fieldset>
 
-                <?= $this->Form->button('Send verification email') ?>
+                <?= $this->Form->button('Send verification email',['class'=>'button-primary', 'style'=>'margin-top: 20px' ]) ?>
                 <?= $this->Form->end() ?>
 
                 <hr class="hr-between-buttons">
