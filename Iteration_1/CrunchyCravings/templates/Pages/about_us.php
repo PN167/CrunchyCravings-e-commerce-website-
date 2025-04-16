@@ -103,6 +103,7 @@
     </div>
 </section>
 
+<!-- Used format of above sections on the about us page to make the values statement -->
 <div class="hero-section">
     <div class="container text-center">
         <h1 class="display-4 fw-bolder mb-5" style="font-size: xx-large"> Our Values </h1>
