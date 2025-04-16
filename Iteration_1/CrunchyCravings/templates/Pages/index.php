@@ -60,53 +60,5 @@
     </div>
 
 </div>
-<<<<<<< HEAD:Iteration 1/CrunchyCravings/templates/Pages/index.php
-<div class="d-flex justify-content-center align-items-start" style="">
-    <div class="text-center">
-        <h1 style="font-size: 8rem; font-weight: bold;">Our Best Sellers!</h1>
-       </div>
-</div>
-<div class="container">
-    <div class="row">
-        <?php foreach ($products as $product): ?>
-            <div class="col-md-3 mb-4">
-                <div class="card">
-                    <?php if (!empty($product->image_url)): ?>
-                        <img src="<?= $this->Url->build('/' . $product->image_url) ?>"
-                             class="card-img-top"
-                             alt="<?= h($product->name) ?>"
-                             style="height: 200px; width: 100%; object-fit: cover;">
-                    <?php else: ?>
-                        <div class="card-img-top d-flex justify-content-center align-items-center text-muted"
-                             style="height: 200px; width: 100%; background-color: #f8f9fa;">
-                            <em>No image</em>
-                        </div>
-                    <?php endif; ?>
-
-                    <div class="card-body">
-                        <h5 class="card-title text-center fw-bolder fs-1"><?= h($product->name) ?></h5>
-                        <p class="card-text text-center fs-5"><?= h($product->description) ?></p>
-                        <p class="card-text text-center fs-2 text-danger"><strong>$<?= $this->Number->format($product->price) ?></strong></p>
-                    </div>
-                    <div class="card-footer text-center">
-                        <?= $this->Html->link(
-                            '<i class="bi bi-eye me-1"></i>' . __('View Details'),
-                            ['controller'=>'Products','action' => 'view', $product->id],
-                            ['class' => 'btn btn-warning fw-bold', 'escape' => false]
-                        ) ?> </div>
-                </div>
-
-            </div>
-
-        <?php endforeach; ?>
-    </div>
-    <div class="text-center mt-5">
-        <a href="<?= $this->Url->build(['controller' => 'Products', 'action' => 'displayProducts']) ?>" class="btn btn-warning fw-bolder fs-1 mb-5 rounded-4">
-            View More Products
-        </a>
-    </div>
-</div>
-=======
->>>>>>> 1bed95439048bb154fa722d9ef38545b1e94b329:Iteration_1/CrunchyCravings/templates/Pages/index.php
 </body>
 </html>

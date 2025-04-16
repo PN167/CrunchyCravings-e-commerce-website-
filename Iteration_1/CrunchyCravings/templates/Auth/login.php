@@ -73,7 +73,7 @@ $this->assign('title', 'Login');
                     ?>
                 </fieldset>
 
-                <?= $this->Form->button('Login', ['class'=>'button-primary' ]) ?>
+                <?= $this->Form->button('Login', ['class'=>'button-primary', 'style'=>'margin-top: 20px' ]) ?>
                 <?= $this->Html->link('Forgot password?', ['controller' => 'Auth', 'action' => 'forgetPassword'], ['class' => 'button button-outline']) ?>
                 <?= $this->Form->end() ?>
 
