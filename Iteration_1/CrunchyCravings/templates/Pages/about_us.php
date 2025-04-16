@@ -109,8 +109,9 @@
         <div class="row justify-content-center">
             <div class="col-lg-8">
                 <p class="lead fs-3">
-                    Sustainability: We aim for all of our products, packaging and processes to be as sustainable as can be. We are consantly involved in numerous environmental conservative initiatives, and understand the impact  our actions can have as a business on the carbon footprint.<br>
-                    Passion: We strongly believe that food is better when the people making it love it too! That is why all of our chefs and cooks have had extensive training and experience in the Middle Eastern types of crackers!
+                    <b>Sustainability: We aim for all of our products, packaging and processes to be as sustainable as can be. We are consantly involved in numerous environmental conservative initiatives, and understand the impact  our actions can have as a business on the carbon footprint.<br>
+                    <br>
+                    <b>Passion: We strongly believe that food is better when the people making it love it too! That is why all of our chefs and cooks have had extensive training and experience in the Middle Eastern types of crackers!
 
                 </p>
             </div>
