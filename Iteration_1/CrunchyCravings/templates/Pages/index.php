@@ -7,7 +7,37 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- Bootstrap CSS -->
+<style>
+    .carousel-control-prev,
+    .carousel-control-next {
+        top: 50%;
+        transform: translateY(-50%);
+        bottom: auto;
+        width: auto;
+        padding: 0 15px;
+    }
 
+    /* Optional: Make the buttons more visible */
+    .carousel-control-prev-icon,
+    .carousel-control-next-icon {
+        background-color: rgba(0, 0, 0, 0.5);
+        border-radius: 50%;
+        padding: 10px;
+    }
+
+    /* Optional: Make buttons larger */
+    .carousel-control-prev-icon,
+    .carousel-control-next-icon {
+        width: 30px;
+        height: 30px;
+    }
+    .carousel-caption {
+        background-color: rgba(0, 0, 0, 0.5); /* semi-transparent black */
+        padding: 15px 20px;
+        border-radius: 10px;
+        display: inline-block;
+    }
+</style>
 </head>
 
 <body>
