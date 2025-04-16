@@ -85,7 +85,7 @@ $cakeDescription = 'The CrunchyCravings';
                     <ul class="dropdown-menu dropdown-menu-bright mx-4" style="min-width: 120px">
                         <?php if ($this->Identity->isLoggedIn()): ?>
                             <li class="nav-item">
-                                <?= $this->Html->link('<i class="fa-solid fa-table-columns">Dashboard</i>',
+                                <?= $this->Html->link('<i class="fa-solid fa-table-columns"></i> Dashboard',
                                     ['controller' => 'Dashboard', 'action' => 'index'],
                                     ['class' => 'nav-link',
                                         'style' => 'font-size:small; margin: 0 auto; padding-left: 10px',
