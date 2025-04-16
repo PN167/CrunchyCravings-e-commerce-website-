@@ -14,7 +14,7 @@ $this->layout = 'default';
                 <?php
                     echo $this->Form->control('name');
                     echo $this->Form->control('email');
-                    echo $this->Form->control('message', ['type' => 'textarea', 'style' => 'width: 100%; min-height: 150px;']);
+                    echo $this->Form->control('message', ['type' => 'textarea', 'style' => 'width: 100%; min-height: 150px;','maxlength' => '800', 'label' => 'Message (Maximum 800 characters)']);
                     ?>
     </fieldset>
     <?= $this->Recaptcha->display() ?>
