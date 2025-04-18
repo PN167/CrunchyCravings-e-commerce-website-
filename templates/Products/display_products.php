@@ -65,7 +65,7 @@ $this->layout = 'default';?>
                 </div>
 
                 <div class="d-flex justify-content-between">
-                    <?= $this->Form->button(__('Apply Filters'), ['class' => 'btn btn-sm btn-primary']) ?>
+                    <?= $this->Form->button(__('Apply Filters'), ['class' => 'btn btn-sm btn-primary', 'id' => 'applyFilters']) ?>
                     <a href="<?= $this->Url->build(['action' => 'displayProducts'] + ['?' => array_diff_key($existingParams, array_flip(['labels', 'page']))]) ?>" class="btn btn-sm btn-outline-secondary">Clear</a>
                 </div>
                 <?= $this->Form->end() ?>
@@ -87,55 +87,72 @@ $this->layout = 'default';?>
     <div class="row row-cols-1 row-cols-md-4 g-4">
         <?php foreach ($products as $product): ?>
             <div class="col">
-                <div class="card h-100">
-                    <?php if (!empty($product->image_url)): ?>
-                        <img src="<?= $this->Url->build('/' . $product->image_url) ?>"
-                             class="card-img-top"
-                             alt="<?= h($product->name) ?>"
-                             style="height: 200px; width: 100%; object-fit: cover;">
-                    <?php else: ?>
-                        <div class="card-img-top d-flex justify-content-center align-items-center text-muted"
-                             style="height: 200px; width: 100%; background-color: #f8f9fa;">
-                            <em>No image</em>
-                        </div>
-                    <?php endif; ?>
-
-                    <div class="card-body">
-                        <h5 class="card-title text-center fw-bolder fs-1"><?= h($product->name) ?></h5>
-                        <p class="card-text text-center fs-5"><?= h($product->description) ?></p>
-                        <p class="card-text text-center fs-2 text-danger"><strong>$<?= $this->Number->format($product->price) ?></strong></p>
-                        <?php if (!empty($product->product_labels)): ?>
-                            <div class="product-labels text-center mt-2">
-                                <?php foreach ($product->product_labels as $label): ?>
-                                    <span class="badge bg-primary rounded-pill px-3 py-2 m-1 fs-6"><?= h($label->label_name) ?></span>
-                                <?php endforeach; ?>
+                <a href="<?= $this->Url->build(['action' => 'view', $product->id]) ?>" class="text-decoration-none text-dark">
+                    <div class="card h-100 product-card">
+                        <?php if (!empty($product->image_url)): ?>
+                            <img src="<?= $this->Url->build('/' . $product->image_url) ?>"
+                                 class="card-img-top"
+                                 alt="<?= h($product->name) ?>"
+                                 style="height: 200px; width: 100%; object-fit: cover;">
+                        <?php else: ?>
+                            <div class="card-img-top d-flex justify-content-center align-items-center text-muted"
+                                 style="height: 200px; width: 100%; background-color: #f8f9fa;">
+                                <em>No image</em>
                             </div>
                         <?php endif; ?>
+
+                        <div class="card-body">
+                            <h5 class="card-title text-center fw-bolder fs-1"><?= h($product->name) ?></h5>
+                            <p class="card-text text-center fs-5"><?= h($product->description) ?></p>
+                            <p class="card-text text-center fs-2 text-danger"><strong>$<?= $this->Number->format($product->price) ?></strong></p>
+                            <?php if (!empty($product->product_labels)): ?>
+                                <div class="product-labels text-center mt-2">
+                                    <?php foreach ($product->product_labels as $label): ?>
+                                        <span class="text-muted rounded px-2 py-1 m-1 large fs-4 fst-italic text-dark" style="background-color: lightgray"><?= h($label->label_name) ?></span>
+                                    <?php endforeach; ?>
+                                </div>
+                            <?php endif; ?>
+                        </div>
+                        <div class="card-footer text-center">
+                            <span class="btn btn-warning fw-bold">
+                                <i class="bi bi-eye me-1"></i><?= __('View Details') ?>
+                            </span>
+                        </div>
                     </div>
-                    <div class="card-footer text-center">
-                        <?= $this->Html->link(
-                            '<i class="bi bi-eye me-1"></i>' . __('View Details'),
-                            ['action' => 'view', $product->id],
-                            ['class' => 'btn btn-warning fw-bold', 'escape' => false]
-                        ) ?>
-                    </div>
-                </div>
+                </a>
             </div>
         <?php endforeach; ?>
     </div>
 
-    <div class="paginator">
-        <ul class="pagination">
-            <?= $this->Paginator->first('<< ' . __('first')) ?>
-            <?= $this->Paginator->prev('< ' . __('previous')) ?>
-            <?= $this->Paginator->numbers() ?>
-            <?= $this->Paginator->next(__('next') . ' >') ?>
-            <?= $this->Paginator->last(__('last') . ' >>') ?>
-        </ul>
-        <p><?= $this->Paginator->counter(__('Page {{page}} of {{pages}}, showing {{current}} record(s) out of {{count}} total')) ?></p>
-    </div>
-</div>
+    <?php if ($this->Paginator->total() > 1): ?>
+        <div class="paginator">
+            <ul class="pagination">
+                <?= $this->Paginator->first('<< ' . __('first')) ?>
+                <?= $this->Paginator->prev('< ' . __('previous')) ?>
+                <?= $this->Paginator->numbers() ?>
+                <?= $this->Paginator->next(__('next') . ' >') ?>
+                <?= $this->Paginator->last(__('last') . ' >>') ?>
+            </ul>
+
+        </div>
+    <?php endif; ?>
 
 
 </body>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const form = document.querySelector('.label-filter-form');
+        const applyBtn = document.getElementById('applyFilters');
+
+        applyBtn.addEventListener('click', function (e) {
+            const checkboxes = form.querySelectorAll('input[type="checkbox"][name="labels[]"]');
+            const isChecked = Array.from(checkboxes).some(cb => cb.checked);
+
+            if (!isChecked) {
+                e.preventDefault(); // Stop the form from submitting
+                alert('Please select at least one label to filter.');
+            }
+        });
+    });
+</script>
 </html>
