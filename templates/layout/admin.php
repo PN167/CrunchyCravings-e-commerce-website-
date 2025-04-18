@@ -72,7 +72,9 @@ $cakeDescription = 'The CrunchyCravings';
                             ['controller' => 'Dashboard', 'action' => 'index'],
                             ['class' => 'nav-link','escape'=>false]);?>
                     </li>
-                    <li class="nav-item"><?= $this->Html->link('<i class="fas fa-sign-out-alt"></i> Logout',['controller' => 'Auth', 'action' => 'logout'], ['class' => 'nav-link','escape'=>false]);?></li>
+                <li class="nav-item"><?= $this->Html->link('<i class="fa-solid fa-message"></i> Messages',['controller' => 'Contactus', 'action' => 'index'], ['class' => 'nav-link','escape'=>false]);?></li>
+
+                <li class="nav-item"><?= $this->Html->link('<i class="fas fa-sign-out-alt"></i> Logout',['controller' => 'Auth', 'action' => 'logout'], ['class' => 'nav-link','escape'=>false]);?></li>
 
             </ul>
         </div>
@@ -85,7 +87,7 @@ $cakeDescription = 'The CrunchyCravings';
     </div>
     <div class="top-nav-links" >
 
-        <?= $this->Html->link(__('Messages'), ['controller' => 'Contactus', 'action' => 'index']) ?>
+<!--        --><?php //= $this->Html->link(__('Messages'), ['controller' => 'Contactus', 'action' => 'index']) ?>
 <!--        --><?php //= $this->Html->link(__('Products'), ['controller' => 'Products', 'action' => 'index']) ?>
 <!--        --><?php //= $this->Html->link(__('Product Labels'), ['controller' => 'ProductLabels', 'action' => 'index']) ?>
 

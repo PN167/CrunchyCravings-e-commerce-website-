@@ -78,12 +78,13 @@ $cakeDescription = 'The CrunchyCravings';
                         <i class="fa-solid fa-envelope"></i> Contact Us
                     </a>
                 </li>
+                <?php if ($this->Identity->isLoggedIn()): ?>
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                         <i class="fa-solid fa-circle-user"></i>
                     </a>
                     <ul class="dropdown-menu dropdown-menu-bright mx-4" style="min-width: 120px">
-                        <?php if ($this->Identity->isLoggedIn()): ?>
+
                             <li class="nav-item">
                                 <?= $this->Html->link('<i class="fa-solid fa-table-columns"></i> Dashboard',
                                     ['controller' => 'Dashboard', 'action' => 'index'],
@@ -93,8 +94,12 @@ $cakeDescription = 'The CrunchyCravings';
                             </li>
                             <li class="nav-item" style="font-size:small; margin: 0 auto; padding-left: 5px"><?= $this->Html->link('<i class="fa-solid fa-right-from-bracket"></i> Logout',['controller' => 'Auth', 'action' => 'logout'], ['class' => 'nav-link','escape'=>false]);?></li>
                         <?php else: ?>
-                            <li class="nav-item" style="font-size:small; margin: 0 auto; padding-left: 10px"><?= $this->Html->link('<i class="fa-solid fa-right-to-bracket"></i> Login',['controller' => 'Auth', 'action' => 'Login'], ['class' => 'nav-link','escape'=>false]);?></li>
-                        <?php endif ?>
+
+                            <li class="nav-item">
+                                <a class="nav-link" aria-current="page" href="<?= $this->Url->build(['controller' => 'Auth', 'action' => 'Login']) ?>">
+                                    <i class="fa-solid fa-right-to-bracket"></i> Login
+                                </a>
+                            </li> <?php endif ?>
                     </ul>
                 </li>
 
