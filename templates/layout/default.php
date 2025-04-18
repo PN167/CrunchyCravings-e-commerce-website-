@@ -25,7 +25,7 @@ $cakeDescription = 'The CrunchyCravings';
         <?= $cakeDescription ?>:
         <?= $this->fetch('title') ?>
     </title>
-    <?= $this->Html->meta('icon', $this->Url->build('../img/icon.png')) ?>
+    <?= $this->Html->meta('icon') ?>
 
     <?= $this->Html->script('scripts'); ?>
     <?= $this->Html->css(['normalize.min', 'milligram.min', 'fonts', 'cake']) ?>
