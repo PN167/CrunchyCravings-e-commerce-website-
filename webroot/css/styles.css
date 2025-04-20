@@ -1,3 +1,4 @@
+/* Base structure */
 html {
     height: 100%;
 }
@@ -13,22 +14,18 @@ body {
     flex-grow: 1;
 }
 
-.navbar-brand:hover {
-    transform: translateY(-2px);
-}
-
-.nav-link:hover{
-    transform: translateY(-2.5px);
-}
-
-.nav-custom-bg{
+/* Navigation */
+.nav-custom-bg {
     background-color: #D2B48C;
 }
 
-.top-nav-links:hover{
+.navbar-brand:hover,
+.nav-link:hover,
+.top-nav-links:hover {
     transform: translateY(-2.5px);
 }
 
+/* Buttons */
 .btn {
     border-radius: 6px;
     padding: 0.6rem 1.5rem;
@@ -40,6 +37,70 @@ body {
     box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
 }
 
+/* Button styles */
+.button {
+    background-color: #F59648;
+    border-color: #F59648;
+    text-transform: capitalize;
+}
+
+.button:hover {
+    background-color: brown;
+}
+
+.button-primary {
+    background-color: #F59648;
+    border-color: #F59648;
+}
+
+.button-primary:hover {
+    background-color: brown;
+}
+
+.button.button-outline {
+    color: brown;
+    border-color: #F59648;
+}
+
+.button.button-outline:hover {
+    background-color: brown;
+    color: white;
+}
+
+.button.button-clear {
+    color: brown;
+}
+
+.button.button-clear:hover {
+    color: #F59648;
+}
+
+.button.button-clear.view-details {
+    color: black;
+}
+
+.button.button-clear.delete {
+    color: red;
+}
+
+.button.button-clear.delete:hover {
+    color: #F59648;
+}
+
+/* Cards */
+.card {
+    border-radius: 10px;
+    border: none;
+    box-shadow: 0 5px 15px lightgray;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px grey;
+}
+
+/* Footer */
 .footer {
     background-color: #2D2D2D;
     color: #FFFFFF;
@@ -47,51 +108,20 @@ body {
 
 .footer a {
     color: #FFFFFF;
-
 }
 
 .footer .social-icon {
     font-size: 1.5rem;
     margin: 0 0.7rem;
     display: inline-block;
+    transition: transform 0.3s;
 }
 
 .footer .social-icon:hover {
     transform: scale(1.2);
 }
 
-.card {
-    border-radius: 10px;
-    border: none;
-    box-shadow: 0 5px 15px lightgray;
-
-}
-
-.card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 20px grey;
-}
-.button{
-    background-color: #F59648; border-color:#F59648
-}
-.button:hover{
-    background-color: brown;}
-
-.button.button-clear.view-details{
-    color: black;
-}
-
-.button.button-clear:hover{
-    color:#F59648
-}
-.button.button-clear.delete{
-    color: red;
-}
-
-.button.button-clear.delete:hover{
-    color:#F59648;
-}
-/* Center carousel control buttons vertically */
+/* Carousel controls */
 .carousel-control-prev,
 .carousel-control-next {
     top: 50%;
@@ -101,20 +131,16 @@ body {
     padding: 0 15px;
 }
 
-/* Optional: Make the buttons more visible */
 .carousel-control-prev-icon,
 .carousel-control-next-icon {
     background-color: rgba(0, 0, 0, 0.5);
     border-radius: 50%;
     padding: 10px;
-}
-
-/* Optional: Make buttons larger */
-.carousel-control-prev-icon,
-.carousel-control-next-icon {
     width: 30px;
     height: 30px;
 }
+
+/* Timeline */
 .timeline {
     position: relative;
     padding: 20px 0;
@@ -177,6 +203,22 @@ body {
     color: #ff6b6b;
 }
 
+/* Sections */
+.hero-section {
+    background-color: #f8f7f2;
+    padding: 60px 0;
+}
+
+.about-section {
+    padding: 50px 0;
+}
+
+.values-section {
+    background-color: #f8f7f2;
+    padding: 50px 0;
+}
+
+/* Responsive timeline */
 @media (max-width: 767px) {
     .timeline::before {
         left: 40px;
@@ -190,18 +232,4 @@ body {
     .timeline-dot {
         left: 40px;
     }
-}
-
-.hero-section {
-    background-color: #f8f7f2;
-    padding: 60px 0;
-}
-
-.about-section {
-    padding: 50px 0;
-}
-
-.values-section {
-    background-color: #f8f7f2;
-    padding: 50px 0;
 }

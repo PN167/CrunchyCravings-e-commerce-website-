@@ -10,33 +10,7 @@ $debug = Configure::read('debug');
 $this->layout = 'default';
 $this->assign('title', 'Login');
 ?>
-<head>
-    <style>
 
-        .button-primary{
-            background-color: #F59648; border-color:#F59648
-        }
-        .button-primary:hover{
-            background-color: brown;
-        }
-        .button.button-outline{
-            color: brown;
-            border-color: #F59648;
-        }
-        .button.button-outline:hover{
-            background-color: brown;
-            color: white;
-        }
-
-        .button.button-clear{
-            color: brown;
-        }
-
-        .button.button-clear:hover{
-            color:#F59648
-        }
-        </style>
-</head>
 <div class="d-flex justify-content-center align-items-start vh-100" style="margin-top: 100px">
 <div class="container login">
     <div class="row">
@@ -72,11 +46,11 @@ $this->assign('title', 'Login');
                     ]);
                     ?>
                 </fieldset>
-
-                <?= $this->Form->button('Login', ['class'=>'button-primary', 'style'=>'margin-top: 20px' ]) ?>
-                <?= $this->Html->link('Forgot password?', ['controller' => 'Auth', 'action' => 'forgetPassword'], ['class' => 'button button-outline']) ?>
+<div class="mt-4">
+                <?= $this->Form->button('Login', ['class'=>'button' ]) ?>
+                <?= $this->Html->link('Forgot password?', ['controller' => 'Auth', 'action' => 'forgetPassword'], ['class' => 'button button-clear']) ?>
                 <?= $this->Form->end() ?>
-
+</div>
                 <hr class="hr-between-buttons">
 
 <!--                --><?php //= $this->Html->link('Register new user', ['controller' => 'Auth', 'action' => 'register'], ['class' => 'button button-clear']) ?>
