@@ -32,7 +32,7 @@
 <div class="contactus index content">
 <!--    --><?php //= $this->Html->link(__('New Contactus'), ['action' => 'add'], ['class' => 'button float-right']) ?>
     <h3><?= __('Messages') ?></h3>
-    <div class="table-responsive">
+    <div class="table-responsive fs-3">
         <table>
             <thead>
             <tr>
@@ -59,12 +59,12 @@
                     <td class="actions">
                         <div class="hr-between-buttons">
 <!--                        --><?php //= $this->Html->link(__('View'), ['action' => 'view', $contactus->id]) ?>
-                        <?= $this->Html->link(__('View Detail'), ['action' => 'edit', $contactus->id],['class'=>'button button-clear view-details']) ?>
+                        <?= $this->Html->link(__('View Details'), ['action' => 'edit', $contactus->id],['class'=>'button button-clear view-details fs-4']) ?>
                         <?= $this->Form->postLink(
                             __('Delete'),
                             ['action' => 'delete', $contactus->id],
                             [
-                                'class' => 'button button-clear delete',
+                                'class' => 'button button-clear delete fs-4',
                                 'method' => 'delete',
                                 'confirm' => __("Are you sure you want to delete {0}'s message?", $contactus->name),
                             ]

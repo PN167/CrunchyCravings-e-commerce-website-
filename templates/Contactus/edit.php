@@ -8,7 +8,7 @@
 <div class="row justify-content-center mt-5">
 
     <div class="column column-80">
-        <div class="contactus view content">
+        <div class="contactus view content fs-2">
             <table>
                 <tr>
                     <th><?= __('Name') ?></th>
@@ -44,12 +44,12 @@
             <div class="d-flex justify-content-between mt-3">
                 <div>
                     <?= $this->Form->button(__('Update'), [
-                        'class' => 'button text-capitalize fs-4'
+                        'class' => 'button text-capitalize fs-3'
                     ]) ?>
 
                     <?= $this->Html->link(__('Back'),
                         ['action' => 'index'],
-                        ['class' => 'text-secondary fs-4 ms-4']
+                        ['class' => 'text-secondary fs-3 ms-4']
                     ) ?>
                 </div>
 
@@ -59,7 +59,7 @@
                         ['action' => 'delete', $contactus->id],
                         [
                             'confirm' => __('Are you sure you want to delete this message? This action cannot be undone.'),
-                            'class' => 'text-danger fs-4'
+                            'class' => 'btn btn-outline-danger fs-4'
                         ]
                     ) ?>
                 </div>
