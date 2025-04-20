@@ -55,7 +55,7 @@
         <div class="carousel-inner">
             <div class="carousel-item active">
                 <img src="img/slider1.jpg" class="d-block w-100" alt="Lavosh Crackers">
-                <div class="carousel-caption">
+                <div class="carousel-caption fs-2">
                     <h3>Lavosh Crackers</h3>
                     <p>Crispy Middle-Eastern crackers</p>
                 </div>
@@ -63,7 +63,7 @@
 
             <div class="carousel-item">
                 <img src="img/slider2.jpg" class="d-block w-100" alt="Lavosh Hampers">
-                <div class="carousel-caption">
+                <div class="carousel-caption fs-2">
                     <h3>Lavosh Hampers</h3>
                     <p>Grab some crackers to perfect your gift hampers</p>
                 </div>
@@ -71,7 +71,7 @@
 
             <div class="carousel-item">
                 <img src="img/slider3.jpg" class="d-block w-100" alt="Lavosh Hampers">
-                <div class="carousel-caption">
+                <div class="carousel-caption fs-2">
                     <h3>Spread Suggestions</h3>
                     <p>Better with hummus & garlic sauce!</p>
                 </div>

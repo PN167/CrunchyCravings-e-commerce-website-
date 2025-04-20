@@ -15,8 +15,7 @@ $this->assign('title', 'Login');
 <div class="container login">
     <div class="row">
         <div class="column column-50 column-offset-25">
-            <div class="users form content">
-<h2>Login</h2>
+            <div class="users form content fs-3">
                 <?= $this->Form->create() ?>
 
                 <fieldset>
@@ -47,14 +46,14 @@ $this->assign('title', 'Login');
                     ?>
                 </fieldset>
 <div class="mt-4">
-                <?= $this->Form->button('Login', ['class'=>'button' ]) ?>
-                <?= $this->Html->link('Forgot password?', ['controller' => 'Auth', 'action' => 'forgetPassword'], ['class' => 'button button-clear']) ?>
+                <?= $this->Form->button('Login', ['class'=>'button fs-3' ]) ?>
+                <?= $this->Html->link('Forgot password?', ['controller' => 'Auth', 'action' => 'forgetPassword'], ['class' => 'button button-clear fs-4']) ?>
                 <?= $this->Form->end() ?>
 </div>
                 <hr class="hr-between-buttons">
 
 <!--                --><?php //= $this->Html->link('Register new user', ['controller' => 'Auth', 'action' => 'register'], ['class' => 'button button-clear']) ?>
-                <?= $this->Html->link('Go to Homepage', ['controller' => 'Pages', 'action' => 'index'], ['class' => 'button button-clear']) ?>
+                <?= $this->Html->link('Go to Homepage', ['controller' => 'Pages', 'action' => 'index'], ['class' => 'button button-clear fs-4']) ?>
             </div>
         </div>
     </div>

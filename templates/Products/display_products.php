@@ -11,21 +11,21 @@ $this->layout = 'default';?>
 
     <div class="mb-4 d-flex justify-content-end">
         <?= $this->Form->create(null, ['type' => 'get', 'class' => 'form-inline d-flex align-items-center']) ?>
-        <div class="input-group position-relative">
+        <div class="input-group position-relative fs-3">
             <?= $this->Form->control('search', [
                 'label' => false,
                 'value' => $this->request->getQuery('search'),
-                'class' => 'form-control pe-5',
+                'class' => 'form-control pe-5 fs-4',
                 'placeholder' => 'Search products...',
                 'id' => 'search-input'
             ]) ?>
             <div class="input-group-append">
-                <?= $this->Form->button(__('Search'), ['class' => 'btn btn-outline-secondary fw-bolder']) ?>
+                <?= $this->Form->button(__('Search'), ['class' => 'btn btn-outline-secondary fw-bolder fs-4']) ?>
             </div>
             <?php if (!empty($this->request->getQuery('search'))): ?>
                 <a href="<?= $this->Url->build(['action' => 'displayProducts'] + array_diff_key($this->request->getQueryParams(), ['search' => ''])) ?>"
                    class="position-absolute text-danger"
-                   style="right: 75px; top: 50%; transform: translateY(-50%); text-decoration: none; font-size: 1.2rem;"
+                   style="right: 75px; top: 50%; transform: translateY(-50%); text-decoration: none; font-size: 1.5rem;"
                    title="Clear Search">
                     <i class="fas fa-times-circle"></i>
                 </a>
@@ -34,7 +34,7 @@ $this->layout = 'default';?>
         <?= $this->Form->end() ?>
 
         <div class="dropdown me-3 ms-3">
-            <button class="btn btn-outline-secondary dropdown-toggle fw-bolder" type="button" id="labelDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+            <button class="btn btn-outline-secondary dropdown-toggle fw-bolder fs-4" type="button" id="labelDropdown" data-bs-toggle="dropdown" aria-expanded="false">
                 <i class="fa-solid fa-filter"></i> Filter
             </button>
             <div class="dropdown-menu p-2" style="min-width: 250px;" aria-labelledby="labelDropdown">
@@ -57,25 +57,25 @@ $this->layout = 'default';?>
                                 'value' => $id,
                                 'id' => 'label-' . $id,
                                 'checked' => in_array($id, (array)$this->request->getQuery('labels')),
-                                'class' => 'form-check-input'
+                                'class' => 'form-check-input fs-4 ms-1'
                             ]) ?>
-                            <label class="form-check-label" for="label-<?= $id ?>"><?= h($labelName) ?></label>
+                            <label class="form-check-label ms-3" for="label-<?= $id ?>"><?= h($labelName) ?></label>
                         </div>
                     <?php endforeach; ?>
                 </div>
 
                 <div class="d-flex justify-content-between">
-                    <?= $this->Form->button(__('Apply Filters'), ['class' => 'btn btn-sm btn-primary', 'id' => 'applyFilters']) ?>
-                    <a href="<?= $this->Url->build(['action' => 'displayProducts'] + ['?' => array_diff_key($existingParams, array_flip(['labels', 'page']))]) ?>" class="btn btn-sm btn-outline-secondary">Clear</a>
+                    <?= $this->Form->button(__('Apply Filters'), ['class' => 'btn btn-sm btn-primary fs-5', 'id' => 'applyFilters']) ?>
+                    <a href="<?= $this->Url->build(['action' => 'displayProducts'] + ['?' => array_diff_key($existingParams, array_flip(['labels', 'page']))]) ?>" class="btn btn-sm btn-outline-secondary fs-5">Clear</a>
                 </div>
                 <?= $this->Form->end() ?>
             </div>
         </div>
         <div class="dropdown">
-        <button class="btn btn-outline-secondary dropdown-toggle fw-bolder" type="button" id="sortDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+        <button class="btn btn-outline-secondary dropdown-toggle fw-bolder fs-4" type="button" id="sortDropdown" data-bs-toggle="dropdown" aria-expanded="false">
             <i class="fa-solid fa-sort"></i> Sort by
         </button>
-        <ul class="dropdown-menu" aria-labelledby="sortDropdown">
+        <ul class="dropdown-menu fs-4" aria-labelledby="sortDropdown">
             <li><a class="dropdown-item" href="?sort=name&direction=asc">Name (A-Z)</a></li>
             <li><a class="dropdown-item" href="?sort=name&direction=desc">Name (Z-A)</a></li>
             <li><a class="dropdown-item" href="?sort=price&direction=asc">Price (Low to High)</a></li>
@@ -101,22 +101,30 @@ $this->layout = 'default';?>
                             </div>
                         <?php endif; ?>
 
-                        <div class="card-body">
-                            <h5 class="card-title text-center fw-bolder fs-1"><?= h($product->name) ?></h5>
-                            <p class="card-text text-center fs-4 fst-italic"><?= h($product->description) ?></p>
-                            <p class="card-text text-center fs-2 text-danger"><strong>$<?= $this->Number->format($product->price) ?></strong></p>
-                            <?php if (!empty($product->product_labels)): ?>
-                                <div class="product-labels text-center mt-2">
-                                    <?php foreach ($product->product_labels as $label): ?>
-                                        <span class="text-muted rounded px-2 py-1 m-1 large fs-5 fst-italic text-dark" style="background-color: lightgray"><?= h($label->label_name) ?></span>
-                                    <?php endforeach; ?>
+                        <div class="card h-100 d-flex flex-column">
+                            <div class="card-body flex-grow-1 d-flex flex-column">
+                                <h5 class="card-title text-center fw-bolder fs-1"><?= h($product->name) ?></h5>
+                                <p class="card-text text-center fs-4 fst-italic"><?= h($product->description) ?></p>
+
+                                <?php if (!empty($product->product_labels)): ?>
+                                    <div class="product-labels text-center mt-2">
+                                        <?php foreach ($product->product_labels as $label): ?>
+                                            <span class="text-muted rounded px-2 py-1 m-1 large fs-5 fst-italic text-dark" style="background-color: lightgray"><?= h($label->label_name) ?></span>
+                                        <?php endforeach; ?>
+                                    </div>
+                                <?php endif; ?>
+
+                                <!-- Spacer to push price to bottom of body -->
+                                <div class="mt-auto">
+                                    <p class="card-text text-center fs-1 text-danger mt-4"><strong>$<?= $this->Number->format($product->price) ?></strong></p>
                                 </div>
-                            <?php endif; ?>
-                        </div>
-                        <div class="card-footer text-center">
-                            <span class="btn btn-warning fw-bold fs-4">
-                                <?= __('View Details') ?>
-                            </span>
+                            </div>
+
+                            <div class="card-footer text-center">
+        <span class="button mt-3 fs-3">
+            <?= __('View Details') ?>
+        </span>
+                            </div>
                         </div>
                     </div>
                 </a>
