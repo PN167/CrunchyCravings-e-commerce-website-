@@ -5,18 +5,8 @@
  */
 ?>
 
-<div class="row">
-    <aside class="column">
-        <div class="side-nav">
-            <h4 class="heading"><?= __('Actions') ?></h4>
-            <?= $this->Form->postLink(
-                __('Delete'),
-                ['action' => 'delete', $contactus->id],
-                ['confirm' => __('Are you sure you want to delete this message?')]
-            ) ?>
-            <?= $this->Html->link(__('Back'), ['action' => 'index'], ['class' => 'side-nav-item']) ?>
-        </div>
-    </aside>
+<div class="row justify-content-center mt-5">
+
     <div class="column column-80">
         <div class="contactus view content">
             <table>
@@ -28,18 +18,12 @@
                     <th><?= __('Email') ?></th>
                     <td><?= h($contactus->email) ?></td>
                 </tr>
+
                 <tr>
-                    <th><?= __('ID') ?></th>
-                    <td><?= $this->Number->format($contactus->id) ?></td>
-                </tr>
-                <tr>
-                    <th><?= __('Date created') ?></th>
+                    <th><?= __('Date sent') ?></th>
                     <td><?= h($contactus->created) ?></td>
                 </tr>
-                <tr>
-                    <th><?= __('Is Read?') ?></th>
-                    <td><?= $contactus->is_read ? __('Yes') : __('No') ?></td>
-                </tr>
+
                 <tr>
                     <th><?= __('Message') ?></th>
                     <td><?= nl2br(h($contactus->message)) ?></td>
@@ -57,8 +41,33 @@
                 ]);
                 ?>
             </fieldset>
-            <?= $this->Form->button(__('Update Status'), ['class' => 'button']) ?>
-            <?= $this->Form->end() ?>
+            <div class="d-flex justify-content-between mt-3">
+                <div>
+                    <?= $this->Form->button(__('Update'), [
+                        'class' => 'button text-capitalize fs-4'
+                    ]) ?>
+
+                    <?= $this->Html->link(__('Back'),
+                        ['action' => 'index'],
+                        ['class' => 'text-secondary fs-4 ms-4']
+                    ) ?>
+                </div>
+
+                <div>
+                    <?= $this->Form->postLink(
+                        __('Delete'),
+                        ['action' => 'delete', $contactus->id],
+                        [
+                            'confirm' => __('Are you sure you want to delete this message? This action cannot be undone.'),
+                            'class' => 'text-danger fs-4'
+                        ]
+                    ) ?>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<?= $this->Form->end() ?>
         </div>
     </div>
 </div>

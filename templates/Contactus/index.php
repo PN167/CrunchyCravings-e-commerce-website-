@@ -36,7 +36,6 @@
         <table>
             <thead>
             <tr>
-                <th><?= $this->Paginator->sort('id', 'ID') ?></th>
                 <th><?= $this->Paginator->sort('name', 'Name') ?></th>
                 <th><?= $this->Paginator->sort('email', 'Email') ?></th>
                 <th><?= $this->Paginator->sort('created', 'Date Created') ?></th>
@@ -47,7 +46,6 @@
             <tbody>
             <?php foreach ($contactus as $contactus): ?>
                 <tr>
-                    <td><?= $this->Number->format($contactus->id) ?></td>
                     <td><?= h($contactus->name) ?></td>
                     <td><?= h($contactus->email) ?></td>
                     <td><?= h($contactus->created) ?></td>
@@ -68,7 +66,7 @@
                             [
                                 'class' => 'button button-clear delete',
                                 'method' => 'delete',
-                                'confirm' => __('Are you sure you want to delete # {0}?', $contactus->id),
+                                'confirm' => __("Are you sure you want to delete {0}'s message?", $contactus->name),
                             ]
                         ) ?>
                     </td>
