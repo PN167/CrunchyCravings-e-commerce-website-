@@ -13,7 +13,7 @@ $this->setLayout('default')
                 <?php if (!empty($product->product_labels)): ?>
                     <div class="product-labels text-center mb-3">
                         <?php foreach ($product->product_labels as $label): ?>
-                            <span class="text-muted rounded px-2 py-1 m-1 large fs-4 fst-italic text-dark" style="background-color: lightgray"><?= h($label->label_name) ?></span>
+                            <span class="text-muted rounded px-2 py-1 m-1 large fs-5 fst-italic text-dark" style="background-color: lightgray"><?= h($label->label_name) ?></span>
                         <?php endforeach; ?>
                     </div>
                 <?php endif; ?>

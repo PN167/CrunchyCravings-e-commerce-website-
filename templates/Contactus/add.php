@@ -10,12 +10,12 @@ $this->layout = 'default';
 <div class="contactus form content" style="margin-top: 50px; max-width: 500px; margin-left: auto; margin-right: auto;">
     <?= $this->Form->create($contactus) ?>
     <fieldset>
-        <legend><?= __('Please leave your enquiry/message and we will get in touch with you soon.') ?></legend>
+        <legend class="fst-italic fs-4"><?= __('Please leave your enquiry/message and we will get in touch with you soon.') ?></legend>
                 <?php
                     echo $this->Form->control('name');
                     echo $this->Form->control('email');
                     echo $this->Form->control('message', [
-                        'type' => 'textarea', 
+                        'type' => 'textarea',
                         'style' => 'width: 100%; min-height: 150px;',
                         'label'=>'Your message (max 500 words)'
                     ]);

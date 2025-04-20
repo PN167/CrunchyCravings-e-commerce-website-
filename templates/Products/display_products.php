@@ -103,19 +103,19 @@ $this->layout = 'default';?>
 
                         <div class="card-body">
                             <h5 class="card-title text-center fw-bolder fs-1"><?= h($product->name) ?></h5>
-                            <p class="card-text text-center fs-5"><?= h($product->description) ?></p>
+                            <p class="card-text text-center fs-4 fst-italic"><?= h($product->description) ?></p>
                             <p class="card-text text-center fs-2 text-danger"><strong>$<?= $this->Number->format($product->price) ?></strong></p>
                             <?php if (!empty($product->product_labels)): ?>
                                 <div class="product-labels text-center mt-2">
                                     <?php foreach ($product->product_labels as $label): ?>
-                                        <span class="text-muted rounded px-2 py-1 m-1 large fs-4 fst-italic text-dark" style="background-color: lightgray"><?= h($label->label_name) ?></span>
+                                        <span class="text-muted rounded px-2 py-1 m-1 large fs-5 fst-italic text-dark" style="background-color: lightgray"><?= h($label->label_name) ?></span>
                                     <?php endforeach; ?>
                                 </div>
                             <?php endif; ?>
                         </div>
                         <div class="card-footer text-center">
-                            <span class="btn btn-warning fw-bold">
-                                <i class="bi bi-eye me-1"></i><?= __('View Details') ?>
+                            <span class="btn btn-warning fw-bold fs-4">
+                                <?= __('View Details') ?>
                             </span>
                         </div>
                     </div>
