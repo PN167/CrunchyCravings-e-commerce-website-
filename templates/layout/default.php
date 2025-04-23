@@ -122,6 +122,9 @@ $cakeDescription = 'The CrunchyCravings';
             <div class="col-md-4 mb-3 mb-md-0">
                 <h5>CrunchyCravings</h5>
                 <p>Middle-eastern lavosh</p>
+                <p>23 CrunchyCravings Avenue, Toorak, 3142</p>
+                <p>Phone No: 03 2323 2323</p>
+                <p>Email: CrunchyCravings.Melb@gmail.com</p>
             </div>
             <div class="col-md-4 mb-3 mb-md-0 text-center">
                 <span>© <?= date('Y') ?> CrunchyCravings - By Team 17</span>
