@@ -116,29 +116,34 @@ $cakeDescription = 'The CrunchyCravings';
     </div>
 </main>
 
-<footer class="footer bg-dark text-white py-2">
-    <div class="container">
+<footer class="footer bg-dark text-white py-2 ">
+    <div class="container mt-3">
         <div class="row align-items-center">
             <div class="col-md-4 mb-3 mb-md-0">
-                <h5>CrunchyCravings</h5>
-                <p>Middle-eastern lavosh</p>
-                <p>23 CrunchyCravings Avenue, Toorak, 3142</p>
-                <p>Phone No: 03 2323 2323</p>
-                <p>Email: CrunchyCravings.Melb@gmail.com</p>
+
+                <p><i class="fa-solid fa-location-dot me-1"></i> 23 CrunchyCravings Avenue, Toorak, 3142</p>
+                <p><i class="fa-solid fa-phone me-1"></i> Phone No: 03 2323 2323</p>
+                <p><i class="fa-solid fa-envelope me-1"></i> Email: CrunchyCravings.Melb@gmail.com</p>
             </div>
-            <div class="col-md-4 mb-3 mb-md-0 text-center">
-                <span>© <?= date('Y') ?> CrunchyCravings - By Team 17</span>
+            <div class="col-md-4 mb-3 mb-md-0 text-center fs-4">
+                <h2>CrunchyCravings</h2>
+                <p>Middle-eastern lavosh crafted with love</p>
             </div>
             <div class="col-md-4 text-md-end">
-                <a href="https://instagram.com" class="social-icon" title="Instagram">
-                    <i class="fa-brands fa-instagram"></i>
-                </a>
-                <a href="https://facebook.com" class="social-icon" title="Facebook">
-                    <i class="fa-brands fa-facebook"></i>
-                </a>
-                <a href="https://whatsapp.com" class="social-icon" title="WhatsApp">
-                    <i class="fa-brands fa-whatsapp"></i>
-                </a>
+                <div class="mb-2 fs-3">
+                    <a href="https://instagram.com" class="social-icon me-2" title="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="https://facebook.com" class="social-icon me-2" title="Facebook">
+                        <i class="fa-brands fa-facebook"></i>
+                    </a>
+                    <a href="https://whatsapp.com" class="social-icon" title="WhatsApp">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </a>
+                </div>
+                <div class="mt-3">
+                    <span>© <?= date('Y') ?> CrunchyCravings - By Team 17</span>
+                </div>
             </div>
         </div>
     </div>

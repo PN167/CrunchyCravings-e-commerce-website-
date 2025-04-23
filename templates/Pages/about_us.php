@@ -1,8 +1,20 @@
 
 <?php $this->setlayout('default');?>
 
-<!-- Hero Section -->
 <div class="hero-section">
+    <div class="container text-center">
+        <h1 class="display-4 fw-bolder mb-5" style="font-size: xx-large">About Us</h1>
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <p class="lead fs-3">
+                    At CrunchyCravings, we believe that the simplest moments can be made extraordinary — and it starts with a satisfying crunch. Please find our Story, History Timeline and Values section below!
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Hero Section -->
+<div class="py-5 mt-5">
     <div class="container text-center">
         <h1 class="display-4 fw-bolder mb-5" style="font-size: xx-large"> Our Values </h1>
         <div class="row justify-content-center">
@@ -19,18 +31,7 @@
 </div>
 
 
-<div class="hero-section">
-    <div class="container text-center">
-        <h1 class="display-4 fw-bolder mb-5" style="font-size: xx-large">About Us</h1>
-        <div class="row justify-content-center">
-            <div class="col-lg-8">
-                <p class="lead fs-3">
-                    At CrunchyCravings, we believe that the simplest moments can be made extraordinary — and it starts with a satisfying crunch. Please find our Story, History Timeline and Values section below!
-                </p>
-            </div>
-        </div>
-    </div>
-</div>
+
 
 <!-- About Section -->
 <div class="about-section">
