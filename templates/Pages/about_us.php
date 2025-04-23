@@ -4,6 +4,23 @@
 <!-- Hero Section -->
 <div class="hero-section">
     <div class="container text-center">
+        <h1 class="display-4 fw-bolder mb-5" style="font-size: xx-large"> Our Values </h1>
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <p class="lead fs-3">
+                    <b>Sustainability:</b> We aim for all of our products, packaging and processes to be as sustainable as can be. We are consantly involved in numerous environmental conservative initiatives, and understand the impact  our actions can have as a business on the carbon footprint.<br>
+                    <br>
+                    <b>Passion:</b> We strongly believe that food is better when the people making it love it too! That is why all of our chefs and cooks have had extensive training and experience in the Middle Eastern types of crackers!
+
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="hero-section">
+    <div class="container text-center">
         <h1 class="display-4 fw-bolder mb-5" style="font-size: xx-large">About Us</h1>
         <div class="row justify-content-center">
             <div class="col-lg-8">
@@ -104,21 +121,7 @@
 </section>
 
 <!-- Used format of above sections on the about us page to make the values statement -->
-<div class="hero-section">
-    <div class="container text-center">
-        <h1 class="display-4 fw-bolder mb-5" style="font-size: xx-large"> Our Values </h1>
-        <div class="row justify-content-center">
-            <div class="col-lg-8">
-                <p class="lead fs-3">
-                    <b>Sustainability:</b> We aim for all of our products, packaging and processes to be as sustainable as can be. We are consantly involved in numerous environmental conservative initiatives, and understand the impact  our actions can have as a business on the carbon footprint.<br>
-                    <br>
-                    <b>Passion:</b> We strongly believe that food is better when the people making it love it too! That is why all of our chefs and cooks have had extensive training and experience in the Middle Eastern types of crackers!
 
-                </p>
-            </div>
-        </div>
-    </div>
-</div>
 
 </body>
 </html>
