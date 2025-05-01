@@ -25,7 +25,7 @@ $cakeDescription = 'The CrunchyCravings';
         <?= $cakeDescription ?>:
         <?= $this->fetch('title') ?>
     </title>
-    <?= $this->Html->meta('icon','/img/favicon.ico') ?>
+    <?= $this->Html->meta('icon', '/img/favicon.ico') ?>
 
     <?= $this->Html->script('scripts'); ?>
     <?= $this->Html->css(['normalize.min', 'milligram.min', 'fonts', 'cake']) ?>
@@ -52,8 +52,8 @@ $cakeDescription = 'The CrunchyCravings';
             ['controller' => 'Pages', 'action' => 'index'],
             [
                 'class' => 'navbar-brand',
-                'escape' => false
-            ]
+                'escape' => false,
+            ],
         ); ?>
 
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
@@ -78,7 +78,7 @@ $cakeDescription = 'The CrunchyCravings';
                         <i class="fa-solid fa-envelope"></i> Contact Us
                     </a>
                 </li>
-                <?php if ($this->Identity->isLoggedIn()): ?>
+                <?php if ($this->Identity->isLoggedIn()) : ?>
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                         <i class="fa-solid fa-circle-user"></i>
@@ -86,20 +86,22 @@ $cakeDescription = 'The CrunchyCravings';
                     <ul class="dropdown-menu dropdown-menu-bright mx-4" style="min-width: 120px">
 
                             <li class="nav-item">
-                                <?= $this->Html->link('<i class="fa-solid fa-table-columns"></i> Dashboard',
+                                <?= $this->Html->link(
+                                    '<i class="fa-solid fa-table-columns"></i> Dashboard',
                                     ['controller' => 'Dashboard', 'action' => 'index'],
                                     ['class' => 'nav-link',
                                         'style' => 'font-size:small; margin: 0 auto; padding-left: 10px',
-                                        'escape'=>false]);?>
+                                    'escape' => false],
+                                );?>
                             </li>
-                            <li class="nav-item" style="font-size:small; margin: 0 auto; padding-left: 5px"><?= $this->Html->link('<i class="fa-solid fa-right-from-bracket"></i> Logout',['controller' => 'Auth', 'action' => 'logout'], ['class' => 'nav-link','escape'=>false]);?></li>
-                        <?php else: ?>
-
+                            <li class="nav-item" style="font-size:small; margin: 0 auto; padding-left: 5px"><?= $this->Html->link('<i class="fa-solid fa-right-from-bracket"></i> Logout', ['controller' => 'Auth', 'action' => 'logout'], ['class' => 'nav-link','escape' => false]);?></li>
+                <?php else : ?>
                             <li class="nav-item">
                                 <a class="nav-link" aria-current="page" href="<?= $this->Url->build(['controller' => 'Auth', 'action' => 'Login']) ?>">
                                     <i class="fa-solid fa-right-to-bracket"></i> Login
                                 </a>
-                            </li> <?php endif ?>
+                            </li> 
+                <?php endif ?>
                     </ul>
                 </li>
 

@@ -10,11 +10,11 @@ namespace App\Controller;
  */
 class ProductLabelAssociationsController extends AppController
 {
-    /**
-     * Index method
-     *
-     * @return \Cake\Http\Response|null|void Renders view
-     */
+/**
+ * Index method
+ *
+ * @return \Cake\Http\Response|null|void Renders view
+ */
 //    public function index()
 //    {
 //        $query = $this->ProductLabelAssociations->find()

@@ -22,7 +22,7 @@ class ProductsController extends AppController
 
         $this->set(compact('products'));
     }
-//
+
 //    /**
 //     * View method
 //     *
@@ -30,19 +30,23 @@ class ProductsController extends AppController
 //     * @return \Cake\Http\Response|null|void Renders view
 //     * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
 //     */
+
     public function view($id = null)
     {
-        $product = $this->Products->get($id,
-            contain: ['ProductLabels', 'ProductLabelAssociations'
-            ]);
+        $product = $this->Products->get(
+            $id,
+            contain: ['ProductLabels', 'ProductLabelAssociations',
+            ],
+        );
         $this->set(compact('product'));
     }
-//
+
 //    /**
 //     * Add method
 //     *
 //     * @return \Cake\Http\Response|null|void Redirects on successful add, renders view otherwise.
 //     */
+
     public function add()
     {
         $product = $this->Products->newEmptyEntity();
@@ -84,6 +88,7 @@ class ProductsController extends AppController
                 }
 
                 $this->Flash->success(__('The product has been saved.'));
+
                 return $this->redirect(['action' => 'index']);
             }
 
@@ -93,7 +98,6 @@ class ProductsController extends AppController
         $this->set(compact('product', 'productLabels'));
     }
 
-
     /**
      * Edit method
      *
@@ -101,7 +105,7 @@ class ProductsController extends AppController
      * @return \Cake\Http\Response|null|void Redirects on successful edit, renders view otherwise.
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
      */
-    public function edit($id = null)
+    public function edit(?string $id = null)
     {
         $product = $this->Products->get($id, contain: []);
         if ($this->request->is(['patch', 'post', 'put'])) {
@@ -123,7 +127,7 @@ class ProductsController extends AppController
      * @return \Cake\Http\Response|null Redirects to index.
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
      */
-    public function delete($id = null)
+    public function delete(?string $id = null)
     {
         $this->request->allowMethod(['post', 'delete']);
         $product = $this->Products->get($id);
@@ -135,6 +139,7 @@ class ProductsController extends AppController
 
         return $this->redirect(['action' => 'index']);
     }
+
     public function initialize(): void
     {
         parent::initialize();
@@ -143,7 +148,8 @@ class ProductsController extends AppController
         $this->viewBuilder()->setLayout('admin');
     }
 
-    public function displayProducts() {
+    public function displayProducts()
+    {
         $this->viewBuilder()->setLayout('default');
 
         // Base query with containment
@@ -156,7 +162,7 @@ class ProductsController extends AppController
                 'OR' => [
                     'Products.name LIKE' => '%' . $search . '%',
                     'Products.description LIKE' => '%' . $search . '%',
-                ]
+                ],
             ]);
         }
 
@@ -184,10 +190,9 @@ class ProductsController extends AppController
         $labels = $this->Products->ProductLabels->find('list', limit: 200)->all();
 
         $products = $this->paginate($query, [
-            'limit' => 8
+            'limit' => 8,
         ]);
 
         $this->set(compact('products', 'labels', 'selectedLabels'));
     }
-
 }
