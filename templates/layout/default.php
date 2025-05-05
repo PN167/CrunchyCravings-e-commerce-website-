@@ -78,6 +78,11 @@ $cakeDescription = 'The CrunchyCravings';
                         <i class="fa-solid fa-envelope"></i> Contact Us
                     </a>
                 </li>
+                <li class="nav-item">
+                    <a class="nav-link" aria-current="page" href="<?= $this->Url->build(['controller' => 'Contactus', 'action' => 'add']) ?>">
+                        <i class="fa-solid fa-envelope"></i> FAQs
+                    </a>
+                </li>
                 <?php if ($this->Identity->isLoggedIn()) : ?>
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
