@@ -10,6 +10,11 @@ namespace App\Controller;
  */
 class CartsController extends AppController
 {
+    public function initialize(): void
+    {
+        parent::initialize();
+        // Allow unauthenticated users to access the 'display' action
+        $this->Authentication->allowUnauthenticated(['getCartData','removeItem','updateItemQuantity']);}
     /**
      * Index method
      *
@@ -123,5 +128,152 @@ class CartsController extends AppController
         }
 
         return $this->redirect(['action' => 'index']);
+    }
+    /**
+     * Get cart data for AJAX request
+     *
+     * @return \Cake\Http\Response
+     */
+    public function getCartData()
+    {
+        $this->request->allowMethod(['get']);
+
+        // Start session if not already started
+        if (!$this->request->getSession()->started()) {
+            $this->request->getSession()->start();
+        }
+
+        $sessionId = $this->request->getSession()->id();
+
+        // Find cart for this session
+        $cart = $this->Carts->find()
+            ->where(['session_id' => $sessionId])
+            ->first();
+
+        $cartData = [
+            'items' => [],
+            'itemCount' => 0,
+            'subtotal' => 0
+        ];
+
+        if ($cart) {
+            // Get cart items with associated products
+            $cartItems = $this->Carts->CartItems->find()
+                ->where(['cart_id' => $cart->id])
+                ->contain(['Products'])
+                ->all();
+
+            $itemCount = 0;
+            $subtotal = 0;
+
+            foreach ($cartItems as $item) {
+                $itemCount += $item->quantity;
+                $subtotal += $item->quantity * $item->product->price;
+
+                $cartData['items'][] = [
+                    'id' => $item->id,
+                    'name' => $item->product->name,
+                    'price' => $item->product->price,
+                    'quantity' => $item->quantity,
+                    'image_url' => $item->product->image_url
+                ];
+            }
+
+            $cartData['itemCount'] = $itemCount;
+            $cartData['subtotal'] = $subtotal;
+        }
+
+        // Set response as JSON
+        $this->viewBuilder()->setClassName('Json');
+        $this->set(compact('cartData'));
+        $this->viewBuilder()->setOption('serialize', ['cartData']);
+    }
+
+    /**
+     * Update item quantity via AJAX
+     *
+     * @return \Cake\Http\Response
+     */
+    public function updateItemQuantity()
+    {
+        $this->request->allowMethod(['post']);
+
+        // Return JSON response
+        $this->viewBuilder()->setClassName('Json');
+
+        $data = $this->request->getData();
+        $itemId = $data['item_id'] ?? null;
+        $change = $data['change'] ?? 0;
+
+        if (!$itemId || !$change) {
+            return $this->response->withStringBody(json_encode([
+                'success' => false,
+                'message' => 'Invalid request'
+            ]));
+        }
+
+        try {
+            $cartItem = $this->Carts->CartItems->get($itemId);
+
+            // Update quantity
+            $newQuantity = $cartItem->quantity + $change;
+
+            // Ensure quantity is at least 1
+            if ($newQuantity < 1) {
+                return $this->response->withStringBody(json_encode([
+                    'success' => false,
+                    'message' => 'Quantity cannot be less than 1'
+                ]));
+            }
+
+            $cartItem->quantity = $newQuantity;
+            $this->Carts->CartItems->save($cartItem);
+
+            return $this->response->withStringBody(json_encode([
+                'success' => true
+            ]));
+        } catch (\Exception $e) {
+            return $this->response->withStringBody(json_encode([
+                'success' => false,
+                'message' => 'Item not found'
+            ]));
+        }
+    }
+
+    /**
+     * Remove item from cart via AJAX
+     *
+     * @return \Cake\Http\Response
+     */
+    public function removeItem()
+    {
+        $this->request->allowMethod(['post']);
+
+        // Return JSON response
+        $this->viewBuilder()->setClassName('Json');
+
+        $data = $this->request->getData();
+        $itemId = $data['item_id'] ?? null;
+
+        if (!$itemId) {
+            return $this->response->withStringBody(json_encode([
+                'success' => false,
+                'message' => 'Invalid request'
+            ]));
+        }
+
+        try {
+            $cartItem = $this->Carts->CartItems->get($itemId);
+            $this->Carts->CartItems->delete($cartItem);
+
+            return $this->response->withStringBody(json_encode([
+                'success' => true
+            ]));
+        } catch (\Exception $e) {
+            return $this->response->withStringBody(json_encode([
+                'success' => false,
+                'message' => 'Item not found'
+            ]));
+        }
     }
 }

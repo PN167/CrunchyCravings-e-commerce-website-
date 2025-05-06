@@ -78,6 +78,28 @@ $cakeDescription = 'The CrunchyCravings';
                         <i class="fa-solid fa-envelope"></i> Contact Us
                     </a>
                 </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fa-solid fa-shopping-cart"></i>
+                        <span class="badge bg-danger rounded-pill cart-count">0</span>
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-end p-3" style="min-width: 300px; max-height: 400px; overflow-y: auto;">
+                        <h6 class="dropdown-header">Your Cart</h6>
+                        <div class="cart-items">
+                            <!-- Cart items will be loaded dynamically -->
+                            <div class="empty-cart-message">Your cart is empty</div>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="fw-bold">Subtotal:</span>
+                            <span class="cart-subtotal">$0.00</span>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <a href="<?= $this->Url->build(['controller' => 'Carts', 'action' => 'view']) ?>" class="btn btn-sm btn-primary">View Cart</a>
+                            <a href="<?= $this->Url->build(['controller' => 'Checkout', 'action' => 'index']) ?>" class="btn btn-sm btn-success checkout-btn">Checkout</a>
+                        </div>
+                    </div>
+                </li>
                 <?php if ($this->Identity->isLoggedIn()) : ?>
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
@@ -100,7 +122,7 @@ $cakeDescription = 'The CrunchyCravings';
                                 <a class="nav-link" aria-current="page" href="<?= $this->Url->build(['controller' => 'Auth', 'action' => 'Login']) ?>">
                                     <i class="fa-solid fa-right-to-bracket"></i> Login
                                 </a>
-                            </li> 
+                            </li>
                 <?php endif ?>
                     </ul>
                 </li>
@@ -152,4 +174,164 @@ $cakeDescription = 'The CrunchyCravings';
 </footer>
 
 </body>
+<script>
+    // Add this to your layout file's script section
+    document.addEventListener('DOMContentLoaded', function() {
+        // Function to load cart contents
+        function loadCart() {
+            fetch('<?= $this->Url->build(['controller' => 'Carts', 'action' => 'getCartData']) ?>')
+                .then(response => response.json())
+                .then(data => {
+                    // The API returns data inside a cartData object
+                    updateCartDropdown(data.cartData);
+                })
+                .catch(error => console.error('Error loading cart:', error));
+        }
+
+
+        // Function to update cart dropdown
+        function updateCartDropdown(cartData) {
+            const cartItemsContainer = document.querySelector('.cart-items');
+            const cartCountBadge = document.querySelector('.cart-count');
+            const cartSubtotal = document.querySelector('.cart-subtotal');
+            const emptyCartMessage = document.createElement('div');
+            emptyCartMessage.className = 'empty-cart-message';
+            emptyCartMessage.textContent = 'Your cart is empty';
+
+            // Update cart count
+            cartCountBadge.textContent = cartData.itemCount || 0;
+
+            // Update cart subtotal
+            cartSubtotal.textContent = '$' + (cartData.subtotal || 0).toFixed(2);
+
+            // Clear current items
+            cartItemsContainer.innerHTML = '';
+
+            // Check if cart is empty
+            if (!cartData.items || cartData.items.length === 0) {
+                cartItemsContainer.appendChild(emptyCartMessage);
+                return;
+            }
+
+            // Add items to dropdown
+            cartData.items.forEach(item => {
+                const itemElement = document.createElement('div');
+                itemElement.className = 'cart-item d-flex align-items-center py-2';
+                itemElement.innerHTML = `
+                <div class="me-2" style="width: 40px; height: 40px;">
+        <img src="${item.image_url ? '<?= $this->Url->build('/') ?>' + item.image_url : '<?= $this->Url->build('/img/no-image.jpg') ?>'}" alt="${item.name}" class="img-fluid rounded">
+    </div>
+                <div class="flex-grow-1">
+                    <div class="d-flex justify-content-between">
+                        <span class="fw-bold">${item.name}</span>
+                        <span>$${(item.price * item.quantity).toFixed(2)}</span>
+                    </div>
+                    <div class="d-flex align-items-center mt-1">
+                        <button class="btn btn-sm btn-outline-secondary decrease-quantity" data-id="${item.id}">-</button>
+                        <span class="mx-2">${item.quantity}</span>
+                        <button class="btn btn-sm btn-outline-secondary increase-quantity" data-id="${item.id}">+</button>
+                        <button class="btn btn-sm btn-link text-danger ms-auto remove-item" data-id="${item.id}">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+                cartItemsContainer.appendChild(itemElement);
+
+                // Add divider after each item except the last
+                if (cartData.items.indexOf(item) < cartData.items.length - 1) {
+                    const divider = document.createElement('div');
+                    divider.className = 'dropdown-divider';
+                    cartItemsContainer.appendChild(divider);
+                }
+            });
+
+            // Add event listeners to cart item buttons
+            setupCartItemEventListeners();
+        }
+
+        // Function to setup event listeners for cart item buttons
+        function setupCartItemEventListeners() {
+            // Increase quantity
+            document.querySelectorAll('.increase-quantity').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    updateCartItemQuantity(this.dataset.id, 1);
+                });
+            });
+
+            // Decrease quantity
+            document.querySelectorAll('.decrease-quantity').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    updateCartItemQuantity(this.dataset.id, -1);
+                });
+            });
+
+            // Remove item
+            document.querySelectorAll('.remove-item').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    removeCartItem(this.dataset.id);
+                });
+            });
+        }
+
+        // Function to update cart item quantity
+        function updateCartItemQuantity(itemId, change) {
+            fetch('<?= $this->Url->build(['controller' => 'Carts', 'action' => 'updateItemQuantity']) ?>', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-Token': '<?= $this->request->getAttribute('csrfToken') ?>'
+                },
+                body: JSON.stringify({
+                    item_id: itemId,
+                    change: change
+                })
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        loadCart();
+                    } else if (data.message) {
+                        alert(data.message);
+                    }
+                })
+                .catch(error => console.error('Error updating cart:', error));
+        }
+
+        // Function to remove cart item
+        function removeCartItem(itemId) {
+            fetch('<?= $this->Url->build(['controller' => 'Carts', 'action' => 'removeItem']) ?>', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-Token': '<?= $this->request->getAttribute('csrfToken') ?>'
+                },
+                body: JSON.stringify({
+                    item_id: itemId
+                })
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        loadCart();
+                    }
+                })
+                .catch(error => console.error('Error removing item:', error));
+        }
+
+        // Load cart on page load
+        loadCart();
+
+        // Prevent dropdown from closing when clicking inside
+        document.querySelector('.dropdown-menu').addEventListener('click', function(e) {
+            e.stopPropagation();
+        });
+    });
+</script>
 </html>
