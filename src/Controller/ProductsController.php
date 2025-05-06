@@ -106,19 +106,55 @@ class ProductsController extends AppController
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
      */
     public function edit(?string $id = null)
-    {
-        $product = $this->Products->get($id, contain: []);
-        if ($this->request->is(['patch', 'post', 'put'])) {
-            $product = $this->Products->patchEntity($product, $this->request->getData());
-            if ($this->Products->save($product)) {
-                $this->Flash->success(__('The product has been saved.'));
+{
+    // Load existing product including label associations
+    $product = $this->Products->get($id, contain: ['ProductLabels']);
 
-                return $this->redirect(['action' => 'index']);
+    if ($this->request->is(['patch', 'post', 'put'])) {
+        $data = $this->request->getData();
+
+        $imageFile = $data['image_url'] ?? null;
+        unset($data['image_url']);
+
+        $product = $this->Products->patchEntity($product, $data);
+
+        if ($this->Products->save($product)) {
+            // If new image uploaded, save it
+            if (
+                $imageFile &&
+                $imageFile->getError() === UPLOAD_ERR_OK
+            ) {
+                $uploadDir = WWW_ROOT . 'img' . DS . 'Products' . DS;
+
+                if (!file_exists($uploadDir)) {
+                    mkdir($uploadDir, 0755, true);
+                }
+
+                $originalFilename = $imageFile->getClientFilename();
+                $extension = strtolower(pathinfo($originalFilename, PATHINFO_EXTENSION));
+                $newFileName = $product->id . '.' . $extension;
+                $destination = $uploadDir . $newFileName;
+
+                $imageFile->moveTo($destination);
+
+                $product->image_url = 'img/Products/' . $newFileName;
+                $this->Products->save($product);
             }
-            $this->Flash->error(__('The product could not be saved. Please, try again.'));
+
+            $this->Flash->success(__('The product has been saved.'));
+            return $this->redirect(['action' => 'index']);
         }
-        $this->set(compact('product'));
+
+        $this->Flash->error(__('The product could not be saved. Please, try again.'));
     }
+
+    // 🔧 Needed to render the labels checkbox list
+    $productLabels = $this->Products->ProductLabels->find('list', limit: 200)->toArray();
+
+
+    $this->set(compact('product', 'productLabels'));
+}
+
 
     /**
      * Delete method
