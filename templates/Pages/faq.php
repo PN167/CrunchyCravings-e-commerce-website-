@@ -6,7 +6,7 @@
         <div class="row justify-content-center">
             <div class="col-lg-8">
                 <p class="lead fs-3">
-                    Welcome to our FAQs Page! We welcome any types of questions from our customers about CrunchyCravings, we have a list of Frequently Asked Questions listed below. Thanks so much!
+                    Welcome to our FAQs Page! We welcome any types of questions from our customers about CrunchyCravings, we have a list of Frequently Asked Questions listed below as well to address any quick questions you may have. Otherwise feel free to contact us!
                 </p>
             </div>
         </div>
