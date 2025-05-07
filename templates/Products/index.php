@@ -10,24 +10,32 @@
     <div class="table-responsive">
         <table>
             <thead>
-                <tr>
-                    <th><?= $this->Paginator->sort('id') ?></th>
-                    <th><?= $this->Paginator->sort('name') ?></th>
-                    <th><?= $this->Paginator->sort('price') ?></th>
-                    <th><?= $this->Paginator->sort('stock_quantity') ?></th>
-                    <th><?= $this->Paginator->sort('image_url') ?></th>
-                    <th><?= $this->Paginator->sort('created') ?></th>
-                    <th><?= $this->Paginator->sort('modified') ?></th>
-                    <th class="actions"><?= __('Actions') ?></th>
-                </tr>
+            <tr>
+                <th><?= $this->Paginator->sort('id') ?></th>
+                <th><?= $this->Paginator->sort('name') ?></th>
+                <th><?= $this->Paginator->sort('price') ?></th>
+                <th><?= $this->Paginator->sort('stock_quantity') ?></th>
+                <th><?= $this->Paginator->sort('image_url') ?></th>
+                <th><?= $this->Paginator->sort('created') ?></th>
+                <th><?= $this->Paginator->sort('modified') ?></th>
+                <th class="actions"><?= __('Actions') ?></th>
+            </tr>
             </thead>
             <tbody>
-                <?php foreach ($products as $product): ?>
+            <?php foreach ($products as $product): ?>
                 <tr>
                     <td><?= $this->Number->format($product->id) ?></td>
                     <td><?= h($product->name) ?></td>
                     <td><?= $this->Number->format($product->price) ?></td>
-                    <td><?= $product->stock_quantity === null ? '' : $this->Number->format($product->stock_quantity) ?></td>
+                    <td>
+                        <?php if ($product->stock_quantity !== null && $product->stock_quantity < 10): ?>
+                            <span style="color: #dc3545; font-weight: bold;">
+                                <?= $this->Number->format($product->stock_quantity) ?>
+                            </span>
+                        <?php else: ?>
+                            <?= $product->stock_quantity === null ? '' : $this->Number->format($product->stock_quantity) ?>
+                        <?php endif; ?>
+                    </td>
                     <td>
                         <?php if (!empty($product->image_url)): ?>
                             <?= $this->Html->image(str_replace('img/', '', $product->image_url), [
@@ -38,8 +46,6 @@
                             <em>No image</em>
                         <?php endif; ?>
                     </td>
-
-
                     <td><?= h($product->created) ?></td>
                     <td><?= h($product->modified) ?></td>
                     <td class="actions">
@@ -55,7 +61,7 @@
                         ) ?>
                     </td>
                 </tr>
-                <?php endforeach; ?>
+            <?php endforeach; ?>
             </tbody>
         </table>
     </div>
