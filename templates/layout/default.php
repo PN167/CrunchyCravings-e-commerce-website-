@@ -175,7 +175,6 @@ $cakeDescription = 'The CrunchyCravings';
 
 </body>
 <script>
-    // Add this to your layout file's script section
     document.addEventListener('DOMContentLoaded', function() {
         // Function to load cart contents
         function loadCart() {
@@ -187,7 +186,6 @@ $cakeDescription = 'The CrunchyCravings';
                 })
                 .catch(error => console.error('Error loading cart:', error));
         }
-
 
         // Function to update cart dropdown
         function updateCartDropdown(cartData) {
@@ -219,8 +217,8 @@ $cakeDescription = 'The CrunchyCravings';
                 itemElement.className = 'cart-item d-flex align-items-center py-2';
                 itemElement.innerHTML = `
                 <div class="me-2" style="width: 40px; height: 40px;">
-        <img src="${item.image_url ? '<?= $this->Url->build('/') ?>' + item.image_url : '<?= $this->Url->build('/img/no-image.jpg') ?>'}" alt="${item.name}" class="img-fluid rounded">
-    </div>
+                    <img src="${item.image_url ? '<?= $this->Url->build('/') ?>' + item.image_url : '<?= $this->Url->build('/img/no-image.jpg') ?>'}" alt="${item.name}" class="img-fluid rounded">
+                </div>
                 <div class="flex-grow-1">
                     <div class="d-flex justify-content-between">
                         <span class="fw-bold">${item.name}</span>
@@ -228,7 +226,7 @@ $cakeDescription = 'The CrunchyCravings';
                     </div>
                     <div class="d-flex align-items-center mt-1">
                         <button class="btn btn-sm btn-outline-secondary decrease-quantity" data-id="${item.id}">-</button>
-                        <span class="mx-2">${item.quantity}</span>
+                        <span class="mx-2 item-quantity-${item.id}">${item.quantity}</span>
                         <button class="btn btn-sm btn-outline-secondary increase-quantity" data-id="${item.id}">+</button>
                         <button class="btn btn-sm btn-link text-danger ms-auto remove-item" data-id="${item.id}">
                             <i class="fa-solid fa-trash-can"></i>
@@ -257,7 +255,8 @@ $cakeDescription = 'The CrunchyCravings';
                 button.addEventListener('click', function(e) {
                     e.preventDefault();
                     e.stopPropagation();
-                    updateCartItemQuantity(this.dataset.id, 1);
+                    const itemId = this.dataset.id;
+                    updateCartItemQuantity(itemId, 1, this);
                 });
             });
 
@@ -266,7 +265,8 @@ $cakeDescription = 'The CrunchyCravings';
                 button.addEventListener('click', function(e) {
                     e.preventDefault();
                     e.stopPropagation();
-                    updateCartItemQuantity(this.dataset.id, -1);
+                    const itemId = this.dataset.id;
+                    updateCartItemQuantity(itemId, -1, this);
                 });
             });
 
@@ -281,7 +281,22 @@ $cakeDescription = 'The CrunchyCravings';
         }
 
         // Function to update cart item quantity
-        function updateCartItemQuantity(itemId, change) {
+        function updateCartItemQuantity(itemId, change, buttonElement) {
+            // Disable button to prevent multiple clicks
+            if (buttonElement) {
+                buttonElement.disabled = true;
+            }
+
+            // Get the current quantity element
+            const quantityElement = document.querySelector(`.item-quantity-${itemId}`);
+            if (!quantityElement) {
+                if (buttonElement) buttonElement.disabled = false;
+                return;
+            }
+
+            const currentQuantity = parseInt(quantityElement.textContent);
+            const newQuantity = currentQuantity + change;
+
             fetch('<?= $this->Url->build(['controller' => 'Carts', 'action' => 'updateItemQuantity']) ?>', {
                 method: 'POST',
                 headers: {
@@ -295,17 +310,79 @@ $cakeDescription = 'The CrunchyCravings';
             })
                 .then(response => response.json())
                 .then(data => {
+                    // Re-enable button
+                    if (buttonElement) {
+                        buttonElement.disabled = false;
+                    }
+
                     if (data.success) {
-                        loadCart();
+                        // Update the quantity display
+                        quantityElement.textContent = newQuantity;
+
+                        // Update subtotal
+                        if (data.newSubtotal !== undefined) {
+                            const subtotalElement = document.querySelector('.cart-subtotal');
+                            if (subtotalElement) {
+                                subtotalElement.textContent = '$' + data.newSubtotal.toFixed(2);
+                            }
+                        }
+
+                        // Update cart count
+                        if (data.newCount !== undefined) {
+                            const countElement = document.querySelector('.cart-count');
+                            if (countElement) {
+                                countElement.textContent = data.newCount;
+                            }
+                        }
                     } else if (data.message) {
-                        alert(data.message);
+                        // Display error message in a toast or alert
+                        const toast = document.createElement('div');
+                        toast.className = 'alert alert-warning alert-dismissible fade show position-fixed';
+                        toast.style.top = '20px';
+                        toast.style.right = '20px';
+                        toast.style.zIndex = '9999';
+                        toast.innerHTML = `
+                <strong>Stock Warning</strong>: ${data.message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            `;
+                        document.body.appendChild(toast);
+
+                        // Auto-dismiss after 3 seconds
+                        setTimeout(() => {
+                            const bsAlert = new bootstrap.Alert(toast);
+                            bsAlert.close();
+                        }, 3000);
+
+                        // Reload cart to ensure UI is in sync
+                        loadCart();
                     }
                 })
-                .catch(error => console.error('Error updating cart:', error));
+                .catch(error => {
+                    console.error('Error updating cart:', error);
+                    // Re-enable button
+                    if (buttonElement) {
+                        buttonElement.disabled = false;
+                    }
+                    // Reload cart to ensure UI is in sync
+                    loadCart();
+                });
         }
 
-        // Function to remove cart item
+// Function to remove cart item
         function removeCartItem(itemId) {
+            // Find the cart item using a more reliable method
+            const removeButton = document.querySelector(`.remove-item[data-id="${itemId}"]`);
+            const cartItem = removeButton ? removeButton.closest('.cart-item') : null;
+
+            if (cartItem) {
+                // Pre-emptively remove the item from UI for better responsiveness
+                const nextDivider = cartItem.nextElementSibling;
+                if (nextDivider && nextDivider.classList.contains('dropdown-divider')) {
+                    nextDivider.remove();
+                }
+                cartItem.remove();
+            }
+
             fetch('<?= $this->Url->build(['controller' => 'Carts', 'action' => 'removeItem']) ?>', {
                 method: 'POST',
                 headers: {
@@ -319,10 +396,41 @@ $cakeDescription = 'The CrunchyCravings';
                 .then(response => response.json())
                 .then(data => {
                     if (data.success) {
+                        // Update cart count
+                        if (data.newCount !== undefined) {
+                            const countElement = document.querySelector('.cart-count');
+                            if (countElement) {
+                                countElement.textContent = data.newCount;
+                            }
+                        }
+
+                        // Update subtotal
+                        if (data.newSubtotal !== undefined) {
+                            const subtotalElement = document.querySelector('.cart-subtotal');
+                            if (subtotalElement) {
+                                subtotalElement.textContent = '$' + data.newSubtotal.toFixed(2);
+                            }
+                        }
+
+                        // Show empty cart message if needed
+                        if (data.newCount === 0) {
+                            const cartItemsContainer = document.querySelector('.cart-items');
+                            if (cartItemsContainer && cartItemsContainer.children.length === 0) {
+                                const emptyCartMessage = document.createElement('div');
+                                emptyCartMessage.className = 'empty-cart-message';
+                                emptyCartMessage.textContent = 'Your cart is empty';
+                                cartItemsContainer.appendChild(emptyCartMessage);
+                            }
+                        }
+                    } else {
+                        // If there was an error, reload the entire cart
                         loadCart();
                     }
                 })
-                .catch(error => console.error('Error removing item:', error));
+                .catch(error => {
+                    console.error('Error removing item:', error);
+                    loadCart();
+                });
         }
 
         // Load cart on page load

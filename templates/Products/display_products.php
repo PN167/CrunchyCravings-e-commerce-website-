@@ -130,20 +130,25 @@ $this->layout = 'default';?>
                                 <?= __('View Details') ?>
                             </a>
 
-                            <?= $this->Form->create(null, [
-                                'url' => ['controller' => 'CartItems', 'action' => 'add'],
-                                'class' => 'add-to-cart-form'
-                            ]) ?>
+                            <?php if ($product->stock_quantity > 0): ?>
+                                <?= $this->Form->create(null, [
+                                    'url' => ['controller' => 'CartItems', 'action' => 'add'],
+                                    'class' => 'add-to-cart-form'
+                                ]) ?>
 
-                            <?= $this->Form->hidden('product_id', ['value' => $product->id]) ?>
-                            <?= $this->Form->hidden('quantity', ['value' => 1]) ?>
+                                <?= $this->Form->hidden('product_id', ['value' => $product->id]) ?>
+                                <?= $this->Form->hidden('quantity', ['value' => 1]) ?>
+                                <?= $this->Form->hidden('max_quantity', ['value' => $product->stock_quantity]) ?>
 
-                            <?= $this->Form->button(__('Add to Cart'), [
-                                'class' => 'btn btn-primary fs-4',
-                                'id' => 'add-to-cart-' . $product->id
-                            ]) ?>
+                                <?= $this->Form->button(__('Add to Cart'), [
+                                    'class' => 'btn btn-primary fs-4',
+                                    'id' => 'add-to-cart-' . $product->id
+                                ]) ?>
 
-                            <?= $this->Form->end() ?>
+                                <?= $this->Form->end() ?>
+                            <?php else: ?>
+                                <button class="btn btn-secondary fs-4" disabled>Out of Stock</button>
+                            <?php endif; ?>
                         </div>
                     </div>
                 </div>

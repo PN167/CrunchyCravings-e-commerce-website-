@@ -53,10 +53,20 @@ class CartItemsController extends AppController
 
         $productId = $this->request->getData('product_id');
         $quantity = (int)$this->request->getData('quantity');
+        $maxQuantity = (int)$this->request->getData('max_quantity');
+
+        // Get the product to check stock
+        $product = $this->CartItems->Products->get($productId);
 
         // Ensure quantity is at least 1
         if ($quantity < 1) {
             $quantity = 1;
+        }
+
+        // Check if requested quantity exceeds stock
+        if ($quantity > $product->stock_quantity) {
+            $this->Flash->error(__('Sorry, only {0} items are available in stock.', $product->stock_quantity));
+            return $this->redirect($this->referer());
         }
 
         // Start session if not already started
@@ -95,8 +105,17 @@ class CartItemsController extends AppController
             ->first();
 
         if ($existingItem) {
+            // Calculate new quantity
+            $newQuantity = $existingItem->quantity + $quantity;
+
+            // Check if new quantity exceeds stock
+            if ($newQuantity > $product->stock_quantity) {
+                $this->Flash->error(__('Sorry, adding {0} more would exceed the available stock. You already have {1} in your cart.', [$quantity, $existingItem->quantity]));
+                return $this->redirect($this->referer());
+            }
+
             // Update quantity if product already in cart
-            $existingItem->quantity += $quantity;
+            $existingItem->quantity = $newQuantity;
             $result = $this->CartItems->save($existingItem);
         } else {
             // Add new item to cart

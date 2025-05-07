@@ -213,7 +213,7 @@ class CartsController extends AppController
         }
 
         try {
-            $cartItem = $this->Carts->CartItems->get($itemId);
+            $cartItem = $this->Carts->CartItems->get($itemId, ['contain' => ['Products']]);
 
             // Update quantity
             $newQuantity = $cartItem->quantity + $change;
@@ -226,11 +226,37 @@ class CartsController extends AppController
                 ]));
             }
 
+            // Check if new quantity exceeds available stock
+            if ($newQuantity > $cartItem->product->stock_quantity) {
+                return $this->response->withStringBody(json_encode([
+                    'success' => false,
+                    'message' => 'Sorry, only ' . $cartItem->product->stock_quantity . ' items are available in stock.'
+                ]));
+            }
+
             $cartItem->quantity = $newQuantity;
             $this->Carts->CartItems->save($cartItem);
 
+            // Calculate new subtotal and item count for the cart
+            $cartId = $cartItem->cart_id;
+            $cartItems = $this->Carts->CartItems->find()
+                ->where(['cart_id' => $cartId])
+                ->contain(['Products'])
+                ->all();
+
+            $newSubtotal = 0;
+            $newCount = 0;
+
+            foreach ($cartItems as $item) {
+                $newSubtotal += $item->quantity * $item->product->price;
+                $newCount += $item->quantity;
+            }
+
             return $this->response->withStringBody(json_encode([
-                'success' => true
+                'success' => true,
+                'newQuantity' => $newQuantity,
+                'newSubtotal' => $newSubtotal,
+                'newCount' => $newCount
             ]));
         } catch (\Exception $e) {
             return $this->response->withStringBody(json_encode([
@@ -239,7 +265,6 @@ class CartsController extends AppController
             ]));
         }
     }
-
     /**
      * Remove item from cart via AJAX
      *
@@ -264,10 +289,28 @@ class CartsController extends AppController
 
         try {
             $cartItem = $this->Carts->CartItems->get($itemId);
+            $cartId = $cartItem->cart_id;
+
             $this->Carts->CartItems->delete($cartItem);
 
+            // Calculate new subtotal and item count for the cart
+            $cartItems = $this->Carts->CartItems->find()
+                ->where(['cart_id' => $cartId])
+                ->contain(['Products'])
+                ->all();
+
+            $newSubtotal = 0;
+            $newCount = 0;
+
+            foreach ($cartItems as $item) {
+                $newSubtotal += $item->quantity * $item->product->price;
+                $newCount += $item->quantity;
+            }
+
             return $this->response->withStringBody(json_encode([
-                'success' => true
+                'success' => true,
+                'newSubtotal' => $newSubtotal,
+                'newCount' => $newCount
             ]));
         } catch (\Exception $e) {
             return $this->response->withStringBody(json_encode([
