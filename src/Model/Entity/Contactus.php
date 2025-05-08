@@ -29,6 +29,7 @@ class Contactus extends Entity
     protected array $_accessible = [
         'name' => true,
         'email' => true,
+        'contact_reason'=>true,
         'message' => true,
         'created' => true,
         'is_read' => true,

@@ -64,6 +64,11 @@ class ContactusTable extends Table
             ->email('email')
             ->requirePresence('email', 'create')
             ->notEmptyString('email');
+        $validator
+            ->scalar('contact_reason')  // Add this validation
+            ->maxLength('contact_reason', 100)
+            ->requirePresence('contact_reason', 'create')
+            ->notEmptyString('contact_reason', 'Please select a reason for your contact');
 
         $validator
             ->scalar('message')

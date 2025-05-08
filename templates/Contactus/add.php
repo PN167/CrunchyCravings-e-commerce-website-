@@ -14,6 +14,19 @@ $this->layout = 'default';
         <?php
         echo $this->Form->control('name');
         echo $this->Form->control('email');
+        echo $this->Form->control('contact_reason', [
+            'type' => 'select',
+            'options' => [
+                'General Enquiry' => 'General Enquiry',
+                'Product Information' => 'Product Information',
+                'Wholesale Enquiry' => 'Wholesale Enquiry',
+                'Feedback' => 'Feedback',
+                'Order Issues' => 'Order Issues',
+                'Other' => 'Other'
+            ],
+            'empty' => '-- Select Reason --',
+            'class' => 'form-control fs-3 mb-3'
+        ]);
         echo $this->Form->control('message', [
             'type' => 'textarea',
             'style' => 'width: 100%; min-height: 150px;',
