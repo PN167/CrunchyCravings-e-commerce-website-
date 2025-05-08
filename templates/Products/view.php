@@ -144,18 +144,19 @@ $this->setLayout('default')
 
         <?php if (!empty($product->recommended_product_name)) : ?>
     <div class="mt-5">
-        <div class="card border-0 shadow-sm">
-            <div class="card-header bg-warning text-dark py-3">
-                <h4 class="mb-0 fs-4"><i class="fas fa-thumbs-up me-2"></i>Recommended Product</h4>
+                <div class="card-header bg-secondary text-white py-3">
+                <h4 class="mb-0 fs-4 fw-bold">
+                    <i class="fas fa-wine-glass-alt me-2"></i>Recommended Pairing
+                </h4>
             </div>
             <div class="card-body bg-light">
                 <div class="row align-items-center">
                     <div class="col-md-4 text-center mb-3 mb-md-0">
                         <?php if (!empty($product->recommended_product_image)) : ?>
-                            <img src="<?= h($product->recommended_product_image) ?>"
-                                 alt="Recommended Product"
-                                 class="img-fluid rounded shadow-sm"
-                                 style="max-height: 250px; object-fit: cover;">
+                            <img src="<?= $this->Url->build('/' . $product->recommended_product_image, ['fullBase' => false]) ?>"
+                                alt="Recommended Product"
+                                class="img-fluid rounded shadow-sm"
+                                style="max-height: 250px; object-fit: cover;">
                         <?php else : ?>
                             <div class="bg-light border rounded d-flex align-items-center justify-content-center" style="height: 250px;">
                                 <i class="fas fa-image fa-2x text-muted"></i>
