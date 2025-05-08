@@ -106,47 +106,60 @@ class ProductsController extends AppController
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
      */
     public function edit(?string $id = null)
-    {
-        $product = $this->Products->get($id, contain: ['ProductLabels']);
-    
-        if ($this->request->is(['patch', 'post', 'put'])) {
-            $data = $this->request->getData();
-    
-            $imageFile = $data['image_url'] ?? null;
-            unset($data['image_url']);
-    
-            $product = $this->Products->patchEntity($product, $data);
-    
-            if ($this->Products->save($product)) {
-                if ($imageFile && $imageFile->getError() === UPLOAD_ERR_OK) {
-                    $uploadDir = WWW_ROOT . 'img' . DS . 'Products' . DS;
-    
-                    if (!file_exists($uploadDir)) {
-                        mkdir($uploadDir, 0755, true);
-                    }
-    
-                    $originalFilename = $imageFile->getClientFilename();
-                    $extension = strtolower(pathinfo($originalFilename, PATHINFO_EXTENSION));
-                    $newFileName = $product->id . '.' . $extension;
-                    $destination = $uploadDir . $newFileName;
-    
-                    $imageFile->moveTo($destination);
-                    $product->image_url = 'img/Products/' . $newFileName;
-                    $this->Products->save($product);
+{
+    $product = $this->Products->get($id, contain: ['ProductLabels']);
+
+    if ($this->request->is(['patch', 'post', 'put'])) {
+        $data = $this->request->getData();
+
+        $imageFile = $data['image_url'] ?? null;
+        $recommendedImage = $data['recommended_product_image'] ?? null;
+
+        unset($data['image_url'], $data['recommended_product_image']);
+
+        $product = $this->Products->patchEntity($product, $data);
+
+        if ($this->Products->save($product)) {
+            if ($imageFile && $imageFile->getError() === UPLOAD_ERR_OK) {
+                $uploadDir = WWW_ROOT . 'img' . DS . 'Products' . DS;
+                if (!file_exists($uploadDir)) {
+                    mkdir($uploadDir, 0755, true);
                 }
-    
-                $this->Flash->success(__('The product has been saved.'));
-                return $this->redirect(['action' => 'index']);
+
+                $originalFilename = $imageFile->getClientFilename();
+                $extension = strtolower(pathinfo($originalFilename, PATHINFO_EXTENSION));
+                $newFileName = $product->id . '.' . $extension;
+                $destination = $uploadDir . $newFileName;
+                $imageFile->moveTo($destination);
+                $product->image_url = 'img/Products/' . $newFileName;
+                $this->Products->save($product);
             }
-    
-            $this->Flash->error(__('The product could not be saved. Please, try again.'));
+
+            if ($recommendedImage && $recommendedImage->getError() === UPLOAD_ERR_OK) {
+                $uploadDir = WWW_ROOT . 'img' . DS . 'Recommended' . DS;
+                if (!file_exists($uploadDir)) {
+                    mkdir($uploadDir, 0755, true);
+                }
+
+                $originalFilename = $recommendedImage->getClientFilename();
+                $extension = strtolower(pathinfo($originalFilename, PATHINFO_EXTENSION));
+                $newFileName = 'rec_' . $product->id . '.' . $extension;
+                $destination = $uploadDir . $newFileName;
+                $recommendedImage->moveTo($destination);
+                $product->recommended_product_image = 'img/Recommended/' . $newFileName;
+                $this->Products->save($product);
+            }
+
+            $this->Flash->success(__('The product has been saved.'));
+            return $this->redirect(['action' => 'index']);
         }
-    
-        $productLabels = $this->Products->ProductLabels->find('list', limit: 200)->toArray();
-    
-        $this->set(compact('product', 'productLabels'));
+
+        $this->Flash->error(__('The product could not be saved. Please, try again.'));
     }
 
+    $productLabels = $this->Products->ProductLabels->find('list', limit: 200)->toArray();
+    $this->set(compact('product', 'productLabels'));
+}
     /**
      * Delete method
      *

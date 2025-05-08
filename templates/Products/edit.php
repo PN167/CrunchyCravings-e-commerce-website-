@@ -46,7 +46,8 @@
                         'type' => 'textarea'
                     ]);
                     echo $this->Form->control('recommended_product_image', [
-                        'label' => 'Recommended Product Image URL'
+                        'type' => 'file',
+                        'label' => 'Upload Recommended Product Image'
                     ]);
                 echo $this->Form->control('name');
                 echo $this->Form->control('price');
