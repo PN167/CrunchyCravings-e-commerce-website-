@@ -16,6 +16,7 @@
             <?= $this->Form->create($product, ['type' => 'file']) ?>
             <fieldset>
                 <legend><?= __('Add Product') ?></legend>
+                
                 <?php
                     echo $this->Form->control('name');
                     echo $this->Form->control('description');
@@ -26,16 +27,41 @@
                     echo $this->Form->control('fat');
                     echo $this->Form->control('sugars');
                     echo $this->Form->control('ingredients');
-                    echo $this->Form->control('image_url', ['type' => 'file']);
 
                     echo $this->Form->control('product_labels._ids', [
                         'type' => 'select',
                         'multiple' => 'checkbox',
-                        'options' => $productLabels, // List of labels from ProductLabels table
+                        'options' => $productLabels,
                         'label' => __('Select Labels')
                     ]);
                 ?>
 
+                <!-- Product Image Preview & Upload (moved here) -->
+                <h5 class="mt-4 fw-bold"><?= __('Product Image') ?></h5>
+                        <div class="form-group">
+                        <label class="fw-bold"><?= __('Current Image') ?></label>
+                    <div class="product-image-container text-center position-relative overflow-hidden rounded" style="height: 180px; width: 180px; margin: 0 auto 15px auto;">
+                        <?php if (!empty($product->image_url)) : ?>
+                            <img src="<?= $this->Url->build('/' . $product->image_url) ?>"
+                                 alt="<?= h($product->name) ?>"
+                                 class="img-fluid rounded shadow-sm"
+                                 style="object-fit: contain; max-width: 100%; max-height: 100%;">
+                        <?php else : ?>
+                            <div class="d-flex align-items-center justify-content-center bg-light border rounded h-100">
+                                <i class="fas fa-image fa-3x text-muted"></i>
+                                <span class="ms-2">No image available</span>
+                            </div>
+                        <?php endif; ?>
+                    </div>
+                    <?= $this->Form->control('image_url', [
+                        'type' => 'file',
+                        'label' => __('Upload New Image (will replace current image)'),
+                        'required' => false,
+                        'accept' => 'image/*'
+                    ]) ?>
+                </div>
+
+                <!-- Recommended Product Section -->
                 <h5 class="mt-4"><?= __('Recommended Product (Optional)') ?></h5>
                 <?php
                     echo $this->Form->control('recommended_product_name', [
@@ -49,42 +75,6 @@
                         'type' => 'file',
                         'label' => 'Upload Recommended Product Image'
                     ]);
-                echo $this->Form->control('name');
-                echo $this->Form->control('price');
-                echo $this->Form->control('description');
-                echo $this->Form->control('stock_quantity');
-                echo $this->Form->control('energy');
-                echo $this->Form->control('protein');
-                echo $this->Form->control('fat');
-                echo $this->Form->control('sugars');
-                echo $this->Form->control('ingredients');
-
-                // Display current image section
-                echo '<div class="form-group">';
-                echo '<label>' . __('Current Image') . '</label>';
-                ?>
-                <div class="product-image-container text-center position-relative overflow-hidden rounded" style="height: 180px; width: 180px; margin: 0 auto 15px auto;">
-                    <?php if (!empty($product->image_url)) : ?>
-                        <img src="<?= $this->Url->build('/' . $product->image_url) ?>"
-                             alt="<?= h($product->name) ?>"
-                             class="img-fluid rounded shadow-sm"
-                             style="object-fit: contain; max-width: 100%; max-height: 100%;">
-                    <?php else : ?>
-                        <div class="d-flex align-items-center justify-content-center bg-light border rounded h-100">
-                            <i class="fas fa-image fa-3x text-muted"></i>
-                            <span class="ms-2">No image available</span>
-                        </div>
-                    <?php endif; ?>
-                </div>
-                <?php
-
-                // File input for new image
-                echo $this->Form->control('image_url', [
-                    'type' => 'file',
-                    'label' => __('Upload New Image (will replace current image)'),
-                    'required' => false,
-                    'accept' => 'image/*'
-                ]);
                 ?>
             </fieldset>
             <?= $this->Form->button(__('Submit')) ?>
