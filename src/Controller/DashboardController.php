@@ -14,11 +14,18 @@ class DashboardController extends AppController
 
     public function index()
     {
+        // Get count of unread contact messages
         $contactusTable = $this->fetchTable('Contactus');
         $unreadCount = $contactusTable->find()
             ->where(['is_read' => false])
             ->count();
 
-        $this->set(compact('unreadCount'));
+        // Get count of products with low stock
+        $productsTable = $this->fetchTable('Products');
+        $lowStockCount = $productsTable->find()
+            ->where(['stock_quantity <' => 10, 'stock_quantity IS NOT' => null])
+            ->count();
+
+        $this->set(compact('unreadCount', 'lowStockCount'));
     }
 }

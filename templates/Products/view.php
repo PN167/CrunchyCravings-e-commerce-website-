@@ -80,11 +80,52 @@ $this->setLayout('default')
                         </table>
                     </div>
                 </div>
-                <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                <div class="d-flex justify-content-between mt-4">
                     <a href="<?= $this->Url->build(['controller' => 'Products', 'action' => 'displayProducts']) ?>" class="btn btn-outline-secondary fs-4">
                         <i class="fas fa-arrow-left me-1"></i> Back to Products
                     </a>
+
+                    <div class="d-flex">
+                        <?php if ($product->stock_quantity > 0): ?>
+                            <?= $this->Form->create(null, [
+                                'url' => ['controller' => 'CartItems', 'action' => 'add'],
+                                'class' => 'add-to-cart-form d-flex'
+                            ]) ?>
+
+                            <?= $this->Form->hidden('product_id', ['value' => $product->id]) ?>
+                            <?= $this->Form->hidden('max_quantity', ['value' => $product->stock_quantity]) ?>
+
+                            <div class="input-group me-2" style="width: 120px;">
+                                <span class="input-group-text fs-5">Qty</span>
+                                <?= $this->Form->number('quantity', [
+                                    'class' => 'form-control fs-5',
+                                    'min' => 1,
+                                    'max' => $product->stock_quantity,
+                                    'value' => 1,
+                                    'id' => 'quantity-input-' . $product->id
+                                ]) ?>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary fs-4">
+                                Add to Cart
+                            </button>
+
+                            <?= $this->Form->end() ?>
+                        <?php else: ?>
+                            <button class="btn btn-secondary fs-4" disabled>Out of Stock</button>
+                        <?php endif; ?>
+                    </div>
                 </div>
+
+                <?php if ($product->stock_quantity > 0): ?>
+                    <div class="text-end mt-2">
+                        <small class="text-muted">
+                            <?= $product->stock_quantity <= 5 ?
+                                '<span class="text-danger">Only ' . $product->stock_quantity . ' left in stock!</span>' :
+                                $product->stock_quantity . ' in stock' ?>
+                        </small>
+                    </div>
+                <?php endif; ?>
 
                 <!-- Description -->
                 <div class="mt-5">
@@ -133,6 +174,49 @@ $this->setLayout('default')
 <?php endif; ?>
 
     </div>
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                // Quantity input validation for product detail page
+                const quantityInput = document.getElementById('quantity-input-<?= $product->id ?>');
+
+                if (quantityInput) {
+                    const maxStock = <?= $product->stock_quantity ?>;
+
+                    quantityInput.addEventListener('change', function() {
+                        const value = parseInt(this.value);
+
+                        if (isNaN(value) || value < 1) {
+                            this.value = 1;
+                        } else if (value > maxStock) {
+                            this.value = maxStock;
+                            alert('Sorry, only ' + maxStock + ' items are available in stock.');
+                        }
+                    });
+                }
+
+                // Prevent form submission when product is out of stock
+                const addToCartForms = document.querySelectorAll('.add-to-cart-form');
+
+                addToCartForms.forEach(form => {
+                    form.addEventListener('submit', function(e) {
+                        const productId = this.querySelector('input[name="product_id"]').value;
+                        const quantityInput = this.querySelector('input[name="quantity"]');
+                        const maxQuantityInput = this.querySelector('input[name="max_quantity"]');
+
+                        if (maxQuantityInput) {
+                            const quantity = parseInt(quantityInput.value);
+                            const maxQuantity = parseInt(maxQuantityInput.value);
+
+                            if (quantity > maxQuantity) {
+                                e.preventDefault();
+                                alert('Sorry, only ' + maxQuantity + ' items are available in stock.');
+                                quantityInput.value = maxQuantity;
+                            }
+                        }
+                    });
+                });
+            });
+        </script>
 
 
 
