@@ -107,59 +107,44 @@ class ProductsController extends AppController
      */
     public function edit(?string $id = null)
     {
-        $product = $this->Products->get($id, contain: []);
-        $oldImagePath = $product->image_url; // Store the old image path
-
+        $product = $this->Products->get($id, contain: ['ProductLabels']);
+    
         if ($this->request->is(['patch', 'post', 'put'])) {
             $data = $this->request->getData();
-            $imageFile = null;
-
-            // Check if a new image was uploaded
-            if (isset($data['image_url']) && $data['image_url']->getError() === UPLOAD_ERR_OK) {
-                $imageFile = $data['image_url'];
-                // Remove from data to avoid validation errors
-                unset($data['image_url']);
-            }
-
+    
+            $imageFile = $data['image_url'] ?? null;
+            unset($data['image_url']);
+    
             $product = $this->Products->patchEntity($product, $data);
-
+    
             if ($this->Products->save($product)) {
-                // Handle image upload if a new image was provided
-                if ($imageFile) {
+                if ($imageFile && $imageFile->getError() === UPLOAD_ERR_OK) {
                     $uploadDir = WWW_ROOT . 'img' . DS . 'Products' . DS;
-
-                    // Create directory if it doesn't exist
+    
                     if (!file_exists($uploadDir)) {
                         mkdir($uploadDir, 0755, true);
                     }
-
-                    // Delete old image if it exists
-                    if ($oldImagePath && file_exists(WWW_ROOT . $oldImagePath)) {
-                        unlink(WWW_ROOT . $oldImagePath);
-                    }
-
-                    // Process new image
+    
                     $originalFilename = $imageFile->getClientFilename();
                     $extension = strtolower(pathinfo($originalFilename, PATHINFO_EXTENSION));
                     $newFileName = $product->id . '.' . $extension;
                     $destination = $uploadDir . $newFileName;
-
-                    // Move the uploaded file
+    
                     $imageFile->moveTo($destination);
-
-                    // Update database with new image path
                     $product->image_url = 'img/Products/' . $newFileName;
                     $this->Products->save($product);
                 }
-
+    
                 $this->Flash->success(__('The product has been saved.'));
                 return $this->redirect(['action' => 'index']);
             }
-
+    
             $this->Flash->error(__('The product could not be saved. Please, try again.'));
         }
-
-        $this->set(compact('product'));
+    
+        $productLabels = $this->Products->ProductLabels->find('list', limit: 200)->toArray();
+    
+        $this->set(compact('product', 'productLabels'));
     }
 
     /**

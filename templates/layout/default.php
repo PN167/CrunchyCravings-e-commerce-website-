@@ -148,6 +148,13 @@ $cakeDescription = 'The CrunchyCravings';
                 <p><i class="fa-solid fa-location-dot me-1"></i> 23 CrunchyCravings Avenue, Toorak, 3142</p>
                 <p><i class="fa-solid fa-phone me-1"></i> Phone No: 03 2323 2323</p>
                 <p><i class="fa-solid fa-envelope me-1"></i> Email: CrunchyCravings.Melb@gmail.com</p>
+
+                <p><i class="fa-solid fa-clock me-1"></i> <strong>Operating Hours:</strong></p>
+                <ul class="list-unstyled ms-3 mb-0">
+                <li>Mon–Fri: 9:00 AM – 5:00 PM</li>
+                <li>Sat: 10:00 AM – 4:00 PM</li>
+                <li>Sun: Closed</li>
+                </ul>
             </div>
             <div class="col-md-4 mb-3 mb-md-0 text-center fs-4">
                 <h2>CrunchyCravings</h2>

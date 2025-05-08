@@ -141,6 +141,38 @@ $this->setLayout('default')
                     </div>
                 </div>
         </div>
+
+        <?php if (!empty($product->recommended_product_name)) : ?>
+    <div class="mt-5">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-warning text-dark py-3">
+                <h4 class="mb-0 fs-4"><i class="fas fa-thumbs-up me-2"></i>Recommended Product</h4>
+            </div>
+            <div class="card-body bg-light">
+                <div class="row align-items-center">
+                    <div class="col-md-4 text-center mb-3 mb-md-0">
+                        <?php if (!empty($product->recommended_product_image)) : ?>
+                            <img src="<?= h($product->recommended_product_image) ?>"
+                                 alt="Recommended Product"
+                                 class="img-fluid rounded shadow-sm"
+                                 style="max-height: 250px; object-fit: cover;">
+                        <?php else : ?>
+                            <div class="bg-light border rounded d-flex align-items-center justify-content-center" style="height: 250px;">
+                                <i class="fas fa-image fa-2x text-muted"></i>
+                                <span class="ms-2">No image available</span>
+                            </div>
+                        <?php endif; ?>
+                    </div>
+                    <div class="col-md-8">
+                        <h5 class="fw-bold fs-3"><?= h($product->recommended_product_name) ?></h5>
+                        <p class="fs-4"><?= h($product->recommended_product_description) ?></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<?php endif; ?>
+
     </div>
         <script>
             document.addEventListener('DOMContentLoaded', function() {
