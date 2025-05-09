@@ -95,8 +95,7 @@ $cakeDescription = 'The CrunchyCravings';
                             <span class="cart-subtotal">$0.00</span>
                         </div>
                         <div class="d-grid gap-2">
-                            <a href="<?= $this->Url->build(['controller' => 'Carts', 'action' => 'view']) ?>" class="btn btn-sm btn-primary">View Cart</a>
-                            <a href="<?= $this->Url->build(['controller' => 'Checkout', 'action' => 'index']) ?>" class="btn btn-sm btn-success checkout-btn">Checkout</a>
+                            <a href="<?= $this->Url->build(['controller' => 'Orders', 'action' => 'add']) ?>" class="btn btn-sm btn-success checkout-btn">Checkout</a>
                         </div>
                     </div>
                 </li>
