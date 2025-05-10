@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost
--- Generation Time: May 10, 2025 at 02:31 AM
+-- Generation Time: May 10, 2025 at 12:01 PM
 -- Server version: 11.7.2-MariaDB
 -- PHP Version: 8.4.4
 
@@ -122,6 +122,54 @@ INSERT INTO `contactus` (`id`, `name`, `email`, `contact_reason`, `message`, `cr
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `content_blocks`
+--
+
+CREATE TABLE `content_blocks` (
+  `id` int(11) NOT NULL,
+  `parent` varchar(128) NOT NULL,
+  `slug` varchar(128) NOT NULL,
+  `label` varchar(255) NOT NULL,
+  `description` varchar(255) NOT NULL,
+  `type` varchar(32) NOT NULL,
+  `value` text DEFAULT NULL,
+  `previous_value` text DEFAULT NULL,
+  `modified` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `content_blocks`
+--
+
+INSERT INTO `content_blocks` (`id`, `parent`, `slug`, `label`, `description`, `type`, `value`, `previous_value`, `modified`) VALUES
+(1, 'global', 'website-title', 'Website Title', 'Shown on the home page, as well as any tabs in the users browser.', 'text', 'CrunchyCravings', 'ugie-cake/cakephp-content-blocks-example-app', '2025-05-10 11:55:57'),
+(2, 'global', 'logo', 'Logo', 'Shown in the centre of the home page, and also in the top corner of all administration pages.', 'image', NULL, NULL, '2025-05-10 11:43:52'),
+(3, 'home', 'copyright-message', 'Copyright Message', 'Copyright information shown at the bottom of the home page.', 'text', 'CrunchyCravings by Team 17', 'CrunchyCravings by Team 17', '2025-05-10 11:56:26');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `content_blocks_phinxlog`
+--
+
+CREATE TABLE `content_blocks_phinxlog` (
+  `version` bigint(20) NOT NULL,
+  `migration_name` varchar(100) DEFAULT NULL,
+  `start_time` timestamp NULL DEFAULT NULL,
+  `end_time` timestamp NULL DEFAULT NULL,
+  `breakpoint` tinyint(1) NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `content_blocks_phinxlog`
+--
+
+INSERT INTO `content_blocks_phinxlog` (`version`, `migration_name`, `start_time`, `end_time`, `breakpoint`) VALUES
+(20230402063959, 'ContentBlocksMigration', '2025-05-10 11:15:48', '2025-05-10 11:15:48', 0);
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `orders`
 --
 
@@ -142,7 +190,8 @@ CREATE TABLE `orders` (
 
 INSERT INTO `orders` (`id`, `customer_name`, `customer_email`, `customer_phone`, `order_status`, `total_amount`, `created`, `store_location_id`) VALUES
 (1, 'Phong', 'john123@gmail.com', '0040404', 'pending', 89.95, '2025-05-09 12:12:02', NULL),
-(2, 'test', 'test@gmail.com', '01234', 'pending', 101.90, '2025-05-10 02:30:01', NULL);
+(2, 'test', 'test@gmail.com', '01234', 'pending', 101.90, '2025-05-10 02:30:01', NULL),
+(3, 'test1', 'test1@gmail.com', '01234', 'pending', 23.90, '2025-05-10 02:42:25', NULL);
 
 -- --------------------------------------------------------
 
@@ -167,7 +216,22 @@ CREATE TABLE `order_items` (
 INSERT INTO `order_items` (`id`, `order_id`, `product_id`, `product_name`, `price`, `quantity`, `subtotal`) VALUES
 (1, 1, 27, 'Celebration Hamper – Limited Edition', 89.95, 1, 89.95),
 (2, 2, 27, 'Celebration Hamper – Limited Edition', 89.95, 1, 89.95),
-(3, 2, 26, 'Garlic & Chilli Lavosh Bites', 11.95, 1, 11.95);
+(3, 2, 26, 'Garlic & Chilli Lavosh Bites', 11.95, 1, 11.95),
+(4, 3, 26, 'Garlic & Chilli Lavosh Bites', 11.95, 2, 23.90);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `phinxlog`
+--
+
+CREATE TABLE `phinxlog` (
+  `version` bigint(20) NOT NULL,
+  `migration_name` varchar(100) DEFAULT NULL,
+  `start_time` timestamp NULL DEFAULT NULL,
+  `end_time` timestamp NULL DEFAULT NULL,
+  `breakpoint` tinyint(1) NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
@@ -195,7 +259,7 @@ CREATE TABLE `products` (
 
 INSERT INTO `products` (`id`, `name`, `description`, `price`, `stock_quantity`, `image_url`, `energy`, `protein`, `fat`, `sugars`, `ingredients`) VALUES
 (25, 'Lavosh Crackers (Gluten-Free)', 'Crafted from a blend of ancient grains including buckwheat, quinoa, and sorghum, this gluten-free Lavosh offers a hearty crunch and nutty flavour — perfect for cheese boards and clean snacking.', 15.95, 100, 'img/Products/25.png', 600.00, 6.00, 5.00, 30.00, 'Buckwheat flour, sorghum flour, quinoa flakes, olive oil, sea salt'),
-(26, 'Garlic & Chilli Lavosh Bites', 'Bold and spicy Lavosh mini bites with a garlic-chilli kick. Great for snacking or pairing with cured meats.', 11.95, 3, 'img/Products/26.jpg', 600.00, 6.00, 10.00, 25.00, 'Bold and spicy Lavosh mini bites with a garlic-chilli kick. Great for snacking or pairing with cured meats.'),
+(26, 'Garlic & Chilli Lavosh Bites', 'Bold and spicy Lavosh mini bites with a garlic-chilli kick. Great for snacking or pairing with cured meats.', 11.95, 1, 'img/Products/26.jpg', 600.00, 6.00, 10.00, 25.00, 'Bold and spicy Lavosh mini bites with a garlic-chilli kick. Great for snacking or pairing with cured meats.'),
 (27, 'Celebration Hamper – Limited Edition', 'An exclusive hamper featuring premium Lavosh, truffle dip, champagne mustard, and Belgian chocolate. Designed for life’s biggest moments.', 89.95, 0, 'img/Products/27.jpg', 5000.00, 40.00, 60.00, 100.00, 'Lavosh, dip, chocolate, mustard'),
 (28, 'Rosemary & Sea Salt Lavosh', 'Infused with aromatic rosemary and finished with a touch of sea salt. Perfect with soft cheeses and dips.', 14.95, 0, 'img/Products/28.jpg', 700.00, 5.00, 5.00, 40.00, 'Wheat flour, olive oil, rosemary, sea salt');
 
@@ -322,6 +386,18 @@ ALTER TABLE `contactus`
   ADD PRIMARY KEY (`id`);
 
 --
+-- Indexes for table `content_blocks`
+--
+ALTER TABLE `content_blocks`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `content_blocks_phinxlog`
+--
+ALTER TABLE `content_blocks_phinxlog`
+  ADD PRIMARY KEY (`version`);
+
+--
 -- Indexes for table `orders`
 --
 ALTER TABLE `orders`
@@ -335,6 +411,12 @@ ALTER TABLE `order_items`
   ADD PRIMARY KEY (`id`),
   ADD KEY `order_id` (`order_id`),
   ADD KEY `product_id` (`product_id`);
+
+--
+-- Indexes for table `phinxlog`
+--
+ALTER TABLE `phinxlog`
+  ADD PRIMARY KEY (`version`);
 
 --
 -- Indexes for table `products`
@@ -375,13 +457,13 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `carts`
 --
 ALTER TABLE `carts`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=25;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=26;
 
 --
 -- AUTO_INCREMENT for table `cart_items`
 --
 ALTER TABLE `cart_items`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=49;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=50;
 
 --
 -- AUTO_INCREMENT for table `contactus`
@@ -390,16 +472,22 @@ ALTER TABLE `contactus`
   MODIFY `id` int(255) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=28;
 
 --
+-- AUTO_INCREMENT for table `content_blocks`
+--
+ALTER TABLE `content_blocks`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
 -- AUTO_INCREMENT for table `orders`
 --
 ALTER TABLE `orders`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `order_items`
 --
 ALTER TABLE `order_items`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `products`

@@ -14,8 +14,8 @@
  * @var \App\View\AppView $this
  */
 
-$cakeDescription = 'The CrunchyCravings';
-?>
+$cakeDescription = $this->ContentBlock->text('website-title'); ?>
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -172,7 +172,7 @@ $cakeDescription = 'The CrunchyCravings';
                     </a>
                 </div>
                 <div class="mt-3">
-                    <span>© <?= date('Y') ?> CrunchyCravings - By Team 17</span>
+                    <span>© <?= $this->ContentBlock->text('copyright-message'); ?></span>
                 </div>
             </div>
         </div>
