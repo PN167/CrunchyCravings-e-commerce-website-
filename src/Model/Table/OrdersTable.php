@@ -74,7 +74,9 @@ class OrdersTable extends Table
             ->scalar('customer_phone')
             ->maxLength('customer_phone', 50)
             ->allowEmptyString('customer_phone');
-
+        $validator
+            ->integer('store_location_id')
+            ->notEmptyString('store_location_id', 'Please select a store location');
         $validator
             ->scalar('order_status')
             ->allowEmptyString('order_status');

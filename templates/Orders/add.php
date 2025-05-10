@@ -103,6 +103,28 @@
                                 'label' => ['class' => 'form-label']
                             ]) ?>
                         </div>
+                        <div class="mb-3">
+                            <label class="form-label">Select Store Location for Pickup</label>
+
+                            <div class="custom-dropdown">
+                                <div class="dropdown-header form-control" id="selected-store">
+                                    -- Select a pickup location --
+                                </div>
+
+                                <div class="dropdown-options border rounded">
+                                    <?php foreach ($storeLocationsDetails as $location): ?>
+                                        <div class="dropdown-option p-2 border-bottom" data-store-id="<?= h($location->id) ?>">
+                                            <p class="mb-1"><strong><?= h($location->name) ?></strong></p>
+                                            <p class="mb-1 small"><i class="fas fa-map-marker-alt"></i> <?= h($location->address) ?></p>
+                                            <p class="mb-1 small"><i class="fas fa-phone"></i> <?= h($location->phone) ?></p>
+                                            <p class="mb-0 small"><i class="fas fa-clock"></i> <?= h($location->business_hours) ?></p>
+                                        </div>
+                                    <?php endforeach; ?>
+                                </div>
+
+                                <?= $this->Form->hidden('store_location_id', ['id' => 'store-location-id']) ?>
+                            </div>
+                        </div>
 
                         <?= $this->Form->hidden('order_status', ['value' => 'pending']) ?>
                         <?= $this->Form->hidden('total_amount', ['value' => $subtotal]) ?>
@@ -119,3 +141,85 @@
         </div>
     </div>
 </div>
+<style>
+    .custom-dropdown {
+        position: relative;
+    }
+
+    .dropdown-header {
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .dropdown-header:after {
+        content: '▼';
+        margin-left: 8px;
+    }
+
+    .dropdown-options {
+        display: none;
+        position: absolute;
+        width: 100%;
+        max-height: 300px;
+        overflow-y: auto;
+        z-index: 1000;
+        background-color: white;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .dropdown-option {
+        cursor: pointer;
+    }
+
+    .dropdown-option:hover {
+        background-color: #f8f9fa;
+    }
+
+    .dropdown-option:last-child {
+        border-bottom: none !important;
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const header = document.getElementById('selected-store');
+        const options = document.querySelector('.dropdown-options');
+        const hiddenInput = document.getElementById('store-location-id');
+
+        // Toggle dropdown when header is clicked
+        header.addEventListener('click', function() {
+            options.style.display = options.style.display === 'block' ? 'none' : 'block';
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            if (!event.target.closest('.custom-dropdown')) {
+                options.style.display = 'none';
+            }
+        });
+
+        // Handle option selection
+        const dropdownOptions = document.querySelectorAll('.dropdown-option');
+        dropdownOptions.forEach(function(option) {
+            option.addEventListener('click', function() {
+                // Get the store ID and name
+                const storeId = this.getAttribute('data-store-id');
+                const storeName = this.querySelector('strong').textContent;
+
+                // Update the header text
+                header.textContent = storeName;
+
+                // Update the hidden input value
+                hiddenInput.value = storeId;
+
+                // Close the dropdown
+                options.style.display = 'none';
+
+                // Trigger validation if needed
+                hiddenInput.dispatchEvent(new Event('change'));
+            });
+        });
+    });
+</script>
