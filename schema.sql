@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost
--- Generation Time: May 08, 2025 at 11:15 AM
+-- Generation Time: May 10, 2025 at 02:31 AM
 -- Server version: 11.7.2-MariaDB
 -- PHP Version: 8.4.4
 
@@ -43,7 +43,8 @@ INSERT INTO `carts` (`id`, `session_id`, `created`) VALUES
                                                         (18, '5e5ed0054b5a562e40c7785e5d5ac6bc', '2025-05-06 13:33:12'),
                                                         (19, '9746606b189b3e4bbfa74d94064e08c6', '2025-05-07 01:02:08'),
                                                         (20, 'c1ac015b8a1777b4ed95bdbb8aa15747', '2025-05-08 01:45:46'),
-                                                        (21, 'f0fad869c038d8b4ac2d424d41622653', '2025-05-08 02:10:37');
+                                                        (21, 'f0fad869c038d8b4ac2d424d41622653', '2025-05-08 02:10:37'),
+                                                        (22, 'acaffc1338c9f40bc7d1aa24a70afa93', '2025-05-09 10:54:06');
 
 -- --------------------------------------------------------
 
@@ -88,7 +89,8 @@ INSERT INTO `cart_items` (`id`, `cart_id`, `product_id`, `quantity`) VALUES
                                                                          (39, 19, 26, 4),
                                                                          (40, 19, 27, 2),
                                                                          (41, 20, 27, 1),
-                                                                         (44, 21, 26, 2);
+                                                                         (44, 21, 26, 2),
+                                                                         (45, 22, 27, 1);
 
 -- --------------------------------------------------------
 
@@ -130,8 +132,17 @@ CREATE TABLE `orders` (
   `customer_phone` varchar(50) DEFAULT NULL,
   `order_status` enum('pending','confirmed','cancelled') DEFAULT 'pending',
   `total_amount` decimal(10,2) DEFAULT 0.00,
-  `created` datetime DEFAULT current_timestamp()
+  `created` datetime DEFAULT current_timestamp(),
+  `store_location_id` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+
+--
+-- Dumping data for table `orders`
+--
+
+INSERT INTO `orders` (`id`, `customer_name`, `customer_email`, `customer_phone`, `order_status`, `total_amount`, `created`, `store_location_id`) VALUES
+(1, 'Phong', 'john123@gmail.com', '0040404', 'pending', 89.95, '2025-05-09 12:12:02', NULL),
+(2, 'test', 'test@gmail.com', '01234', 'pending', 101.90, '2025-05-10 02:30:01', NULL);
 
 -- --------------------------------------------------------
 
@@ -148,6 +159,15 @@ CREATE TABLE `order_items` (
   `quantity` int(11) NOT NULL,
   `subtotal` decimal(10,2) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+
+--
+-- Dumping data for table `order_items`
+--
+
+INSERT INTO `order_items` (`id`, `order_id`, `product_id`, `product_name`, `price`, `quantity`, `subtotal`) VALUES
+(1, 1, 27, 'Celebration Hamper – Limited Edition', 89.95, 1, 89.95),
+(2, 2, 27, 'Celebration Hamper – Limited Edition', 89.95, 1, 89.95),
+(3, 2, 26, 'Garlic & Chilli Lavosh Bites', 11.95, 1, 11.95);
 
 -- --------------------------------------------------------
 
@@ -175,8 +195,8 @@ CREATE TABLE `products` (
 
 INSERT INTO `products` (`id`, `name`, `description`, `price`, `stock_quantity`, `image_url`, `energy`, `protein`, `fat`, `sugars`, `ingredients`) VALUES
 (25, 'Lavosh Crackers (Gluten-Free)', 'Crafted from a blend of ancient grains including buckwheat, quinoa, and sorghum, this gluten-free Lavosh offers a hearty crunch and nutty flavour — perfect for cheese boards and clean snacking.', 15.95, 100, 'img/Products/25.png', 600.00, 6.00, 5.00, 30.00, 'Buckwheat flour, sorghum flour, quinoa flakes, olive oil, sea salt'),
-(26, 'Garlic & Chilli Lavosh Bites', 'Bold and spicy Lavosh mini bites with a garlic-chilli kick. Great for snacking or pairing with cured meats.', 11.95, 4, 'img/Products/26.jpg', 600.00, 6.00, 10.00, 25.00, 'Bold and spicy Lavosh mini bites with a garlic-chilli kick. Great for snacking or pairing with cured meats.'),
-(27, 'Celebration Hamper – Limited Edition', 'An exclusive hamper featuring premium Lavosh, truffle dip, champagne mustard, and Belgian chocolate. Designed for life’s biggest moments.', 89.95, 2, 'img/Products/27.jpg', 5000.00, 40.00, 60.00, 100.00, 'Lavosh, dip, chocolate, mustard'),
+(26, 'Garlic & Chilli Lavosh Bites', 'Bold and spicy Lavosh mini bites with a garlic-chilli kick. Great for snacking or pairing with cured meats.', 11.95, 3, 'img/Products/26.jpg', 600.00, 6.00, 10.00, 25.00, 'Bold and spicy Lavosh mini bites with a garlic-chilli kick. Great for snacking or pairing with cured meats.'),
+(27, 'Celebration Hamper – Limited Edition', 'An exclusive hamper featuring premium Lavosh, truffle dip, champagne mustard, and Belgian chocolate. Designed for life’s biggest moments.', 89.95, 0, 'img/Products/27.jpg', 5000.00, 40.00, 60.00, 100.00, 'Lavosh, dip, chocolate, mustard'),
 (28, 'Rosemary & Sea Salt Lavosh', 'Infused with aromatic rosemary and finished with a touch of sea salt. Perfect with soft cheeses and dips.', 14.95, 0, 'img/Products/28.jpg', 700.00, 5.00, 5.00, 40.00, 'Wheat flour, olive oil, rosemary, sea salt');
 
 -- --------------------------------------------------------
@@ -224,6 +244,33 @@ INSERT INTO `product_label_associations` (`product_id`, `label_id`) VALUES
 (27, 2),
 (26, 4),
 (28, 4);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `store_locations`
+--
+
+CREATE TABLE `store_locations` (
+  `id` int(11) NOT NULL,
+  `name` varchar(255) NOT NULL,
+  `address` varchar(255) NOT NULL,
+  `phone` varchar(50) DEFAULT NULL,
+  `business_hours` text DEFAULT NULL,
+  `active` tinyint(1) DEFAULT 1,
+  `created` datetime DEFAULT current_timestamp(),
+  `modified` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `store_locations`
+--
+
+INSERT INTO `store_locations` (`id`, `name`, `address`, `phone`, `business_hours`, `active`, `created`, `modified`) VALUES
+(1, 'Melbourne CBD', '123 Flinders Lane, Melbourne VIC 3000', '(03) 9123-4567', 'Mon-Fri: 8am-6pm, Sat-Sun: 9am-5pm', 1, '2025-05-10 12:04:10', '2025-05-10 12:04:10'),
+(2, 'Southbank', '45 City Road, Southbank VIC 3006', '(03) 9234-5678', 'Mon-Fri: 9am-6pm, Sat-Sun: 10am-4pm', 1, '2025-05-10 12:04:10', '2025-05-10 12:04:10'),
+(3, 'Brunswick', '287 Sydney Road, Brunswick VIC 3056', '(03) 9345-6789', 'Mon-Fri: 8am-7pm, Sat-Sun: 9am-5pm', 1, '2025-05-10 12:04:10', '2025-05-10 12:04:10'),
+(4, 'St Kilda', '12 Acland Street, St Kilda VIC 3182', '(03) 9456-7890', 'Mon-Fri: 9am-5pm, Sat-Sun: 10am-4pm', 1, '2025-05-10 12:04:10', '2025-05-10 12:04:10');
 
 -- --------------------------------------------------------
 
@@ -278,7 +325,8 @@ ALTER TABLE `contactus`
 -- Indexes for table `orders`
 --
 ALTER TABLE `orders`
-  ADD PRIMARY KEY (`id`);
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `orders_ibfk_1` (`store_location_id`);
 
 --
 -- Indexes for table `order_items`
@@ -308,6 +356,12 @@ ALTER TABLE `product_label_associations`
   ADD KEY `label_id` (`label_id`);
 
 --
+-- Indexes for table `store_locations`
+--
+ALTER TABLE `store_locations`
+  ADD PRIMARY KEY (`id`);
+
+--
 -- Indexes for table `users`
 --
 ALTER TABLE `users`
@@ -321,13 +375,13 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `carts`
 --
 ALTER TABLE `carts`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=25;
 
 --
 -- AUTO_INCREMENT for table `cart_items`
 --
 ALTER TABLE `cart_items`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=45;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=49;
 
 --
 -- AUTO_INCREMENT for table `contactus`
@@ -339,13 +393,13 @@ ALTER TABLE `contactus`
 -- AUTO_INCREMENT for table `orders`
 --
 ALTER TABLE `orders`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `order_items`
 --
 ALTER TABLE `order_items`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `products`
@@ -357,6 +411,12 @@ ALTER TABLE `products`
 -- AUTO_INCREMENT for table `product_labels`
 --
 ALTER TABLE `product_labels`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
+-- AUTO_INCREMENT for table `store_locations`
+--
+ALTER TABLE `store_locations`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
@@ -375,6 +435,12 @@ ALTER TABLE `users`
 ALTER TABLE `cart_items`
   ADD CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`cart_id`) REFERENCES `carts` (`id`) ON DELETE CASCADE,
   ADD CONSTRAINT `cart_items_ibfk_2` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`);
+
+--
+-- Constraints for table `orders`
+--
+ALTER TABLE `orders`
+  ADD CONSTRAINT `orders_ibfk_1` FOREIGN KEY (`store_location_id`) REFERENCES `store_locations` (`id`);
 
 --
 -- Constraints for table `order_items`
