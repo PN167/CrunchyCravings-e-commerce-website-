@@ -88,8 +88,8 @@ $cakeDescription = 'The CrunchyCravings';
     <div class="top-nav-links" >
 
         <?= $this->Html->link(__('Messages'), ['plugin' => null,'controller' => 'Contactus', 'action' => 'index']) ?>
-        <?= $this->Html->link(__('Products'), ['plugin' => null, 'action' => 'index']) ?>
-        <?= $this->Html->link(__('Orders'), ['plugin' => null, 'action' => 'index']) ?>
+        <?= $this->Html->link(__('Products'), ['plugin' => null, 'controller' =>'Products', 'action' => 'index']) ?>
+        <?= $this->Html->link(__('Orders'), ['plugin' => null, 'controller' => 'Orders', 'action' => 'index']) ?>
         <?= $this->Html->link('Content Management', ['plugin' => 'ContentBlocks', 'controller' => 'ContentBlocks', 'action' => 'index']) ?>
 
 
