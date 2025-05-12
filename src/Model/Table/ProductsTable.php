@@ -54,6 +54,12 @@ class ProductsTable extends Table
         $this->hasMany('ProductLabelAssociations', [
             'foreignKey' => 'product_id',
         ]);
+
+        $this->belongsTo('RecommendedProduct', [
+    'className' => 'Products',
+    'foreignKey' => 'recommended_product_id',
+    'propertyName' => 'recommended_product'
+]);
     }
 
     /**

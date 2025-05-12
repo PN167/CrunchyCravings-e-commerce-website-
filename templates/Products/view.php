@@ -142,9 +142,10 @@ $this->setLayout('default')
                 </div>
         </div>
 
-        <?php if (!empty($product->recommended_product_name)) : ?>
+     <?php if (!empty($product->recommended_product)) : ?>
     <div class="mt-5">
-                <div class="card-header bg-secondary text-white py-3">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-secondary text-white py-3">
                 <h4 class="mb-0 fs-4 fw-bold">
                     <i class="fas fa-wine-glass-alt me-2"></i>Recommended Pairing
                 </h4>
@@ -152,11 +153,11 @@ $this->setLayout('default')
             <div class="card-body bg-light">
                 <div class="row align-items-center">
                     <div class="col-md-4 text-center mb-3 mb-md-0">
-                        <?php if (!empty($product->recommended_product_image)) : ?>
-                            <img src="<?= $this->Url->build('/' . $product->recommended_product_image, ['fullBase' => false]) ?>"
-                                alt="Recommended Product"
-                                class="img-fluid rounded shadow-sm"
-                                style="max-height: 250px; object-fit: cover;">
+                        <?php if (!empty($product->recommended_product->image_url)) : ?>
+                            <img src="<?= $this->Url->build('/' . $product->recommended_product->image_url, ['fullBase' => false]) ?>"
+                                 alt="<?= h($product->recommended_product->name) ?>"
+                                 class="img-fluid rounded shadow-sm"
+                                 style="max-height: 250px; object-fit: cover;">
                         <?php else : ?>
                             <div class="bg-light border rounded d-flex align-items-center justify-content-center" style="height: 250px;">
                                 <i class="fas fa-image fa-2x text-muted"></i>
@@ -164,9 +165,17 @@ $this->setLayout('default')
                             </div>
                         <?php endif; ?>
                     </div>
-                    <div class="col-md-8">
-                        <h5 class="fw-bold fs-3"><?= h($product->recommended_product_name) ?></h5>
-                        <p class="fs-4"><?= h($product->recommended_product_description) ?></p>
+                    <div class="col-md-8 d-flex flex-column justify-content-between">
+                        <div>
+                            <h5 class="fw-bold fs-3"><?= h($product->recommended_product->name) ?></h5>
+                            <p class="fs-4"><?= h($product->recommended_product->description) ?></p>
+                        </div>
+                        <div class="d-flex justify-content-end mt-auto">
+                            <a href="<?= $this->Url->build(['action' => 'view', $product->recommended_product->id]) ?>"
+                               class="btn btn-outline-secondary fs-4 mt-3">
+                                <i class="fas fa-arrow-right me-1"></i> View Recommended Product
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
