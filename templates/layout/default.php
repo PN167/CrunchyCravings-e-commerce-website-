@@ -78,6 +78,12 @@ $cakeDescription = $this->ContentBlock->text('website-title'); ?>
                         <i class="fa-solid fa-envelope"></i> Contact Us
                     </a>
                 </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" aria-current="page" href="<?= $this->Url->build(['controller' => 'Pages', 'action' => 'faq']) ?>">
+                        <i class="fa-solid fa-envelope"></i> FAQs
+                    </a>
+</li>
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                         <i class="fa-solid fa-shopping-cart"></i>
