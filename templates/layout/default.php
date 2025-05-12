@@ -150,9 +150,9 @@ $cakeDescription = $this->ContentBlock->text('website-title'); ?>
         <div class="row align-items-center">
             <div class="col-md-4 mb-3 mb-md-0">
 
-                <p><i class="fa-solid fa-location-dot me-1"></i> 23 CrunchyCravings Avenue, Toorak, 3142</p>
-                <p><i class="fa-solid fa-phone me-1"></i> Phone No: 03 2323 2323</p>
-                <p><i class="fa-solid fa-envelope me-1"></i> Email: CrunchyCravings.Melb@gmail.com</p>
+                <p><i class="fa-solid fa-location-dot me-1"></i> <?= $this->ContentBlock->text('address'); ?></p>
+                <p><i class="fa-solid fa-phone me-1"></i> Phone No: <?= $this->ContentBlock->text('contact-phone'); ?></p>
+                <p><i class="fa-solid fa-envelope me-1"></i> Email: <?= $this->ContentBlock->text('contact-email'); ?></p>
 
                 <p><i class="fa-solid fa-clock me-1"></i> <strong>Operating Hours:</strong></p>
                 <ul class="list-unstyled ms-3 mb-0">
@@ -163,7 +163,7 @@ $cakeDescription = $this->ContentBlock->text('website-title'); ?>
             </div>
             <div class="col-md-4 mb-3 mb-md-0 text-center fs-4">
                 <h2>CrunchyCravings</h2>
-                <p>Middle-eastern lavosh crafted with love</p>
+                <p><?= $this->ContentBlock->text('footer-message'); ?></p>
             </div>
             <div class="col-md-4 text-md-end">
                 <div class="mb-2 fs-3">
@@ -178,7 +178,7 @@ $cakeDescription = $this->ContentBlock->text('website-title'); ?>
                     </a>
                 </div>
                 <div class="mt-3">
-                    <span>© <?= $this->ContentBlock->text('copyright-message'); ?></span>
+                    <span>© <?= $this->ContentBlock->text('footer-copyright'); ?></span>
                 </div>
             </div>
         </div>

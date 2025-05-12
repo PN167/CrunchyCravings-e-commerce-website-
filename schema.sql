@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost
--- Generation Time: May 12, 2025 at 03:19 AM
+-- Generation Time: May 12, 2025 at 09:05 AM
 -- Server version: 11.7.2-MariaDB
 -- PHP Version: 8.4.4
 
@@ -142,9 +142,14 @@ CREATE TABLE `content_blocks` (
 --
 
 INSERT INTO `content_blocks` (`id`, `parent`, `slug`, `label`, `description`, `type`, `value`, `previous_value`, `modified`) VALUES
-(1, 'global', 'website-title', 'Website Title', 'Shown on the home page, as well as any tabs in the users browser.', 'text', 'CrunchyCravings', 'ugie-cake/cakephp-content-blocks-example-app', '2025-05-10 11:55:57'),
-(2, 'global', 'logo', 'Logo', 'Shown in the centre of the home page, and also in the top corner of all administration pages.', 'image', NULL, NULL, '2025-05-10 11:43:52'),
-(3, 'home', 'copyright-message', 'Copyright Message', 'Copyright information shown at the bottom of the home page.', 'text', 'CrunchyCravings by Team 17', 'CrunchyCravings by Team 17', '2025-05-10 11:56:26');
+(4, 'global', 'website-title', 'Website Title', 'Your business name displayed in browser title.', 'text', 'CrunchyCravings', NULL, '2025-05-12 08:57:38'),
+(5, 'global', 'contact-phone', 'Contact Phone', 'Main contact phone number', 'text', '03 2323 2323', NULL, '2025-05-12 08:57:38'),
+(6, 'global', 'contact-email', 'Contact Email', 'Main contact email address', 'text', 'CrunchyCravings.Melb@gmail.com', NULL, '2025-05-12 09:02:37'),
+(7, 'global', 'address', 'Address', 'Physical address of your business', 'text', '3 CrunchyCravings Avenue, Toorak, 3142', NULL, '2025-05-12 08:57:38'),
+(8, 'global', 'social-facebook', 'Social Media - Facebook', 'Facebook URL', 'text', 'https://facebook.com/', NULL, '2025-05-12 08:57:38'),
+(9, 'global', 'social-instagram', 'Social Media - Instagram', 'Instagram URL', 'text', 'https://instagram.com/', NULL, '2025-05-12 08:57:38'),
+(10, 'global', 'footer-copyright', 'Footer Copyright Text', 'Copyright text for the footer', 'text', '© 2025 CrunchyCravings - By Team 17. All rights reserved.', NULL, '2025-05-12 08:57:38'),
+(11, 'global', 'footer-message', 'Footer Message', 'Your message displayed at the bottom of pages', 'text', 'Middle-eastern lavosh crafted with love', NULL, '2025-05-12 09:04:27');
 
 -- --------------------------------------------------------
 
@@ -489,7 +494,7 @@ ALTER TABLE `contactus`
 -- AUTO_INCREMENT for table `content_blocks`
 --
 ALTER TABLE `content_blocks`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
 --
 -- AUTO_INCREMENT for table `orders`
