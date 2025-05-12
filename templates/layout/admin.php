@@ -51,7 +51,7 @@ $cakeDescription = 'The CrunchyCravings';
     <div class="container px-5">
         <?= $this->Html->link(
             '<span class="fw-bolder text-danger-emphasis fs-1">Crunchy</span><span class="fw-bolder text-black fs-1">Cravings</span>',
-            ['controller' => 'Pages', 'action' => 'index'],
+            ['plugin' => null,'controller' => 'Pages', 'action' => 'index'],
             [
                 'class' => 'navbar-brand',
                 'escape' => false,
@@ -70,11 +70,11 @@ $cakeDescription = 'The CrunchyCravings';
                     <li class="nav-item">
                         <?= $this->Html->link(
                             '<i class="fas fa-tachometer-alt"></i> Dashboard',
-                            ['controller' => 'Dashboard', 'action' => 'index'],
+                            ['plugin' => null,'controller' => 'Dashboard', 'action' => 'index'],
                             ['class' => 'nav-link','escape' => false],
                         );?>
                     </li>
-                 <li class="nav-item"><?= $this->Html->link('<i class="fas fa-sign-out-alt"></i> Logout', ['controller' => 'Auth', 'action' => 'logout'], ['class' => 'nav-link','escape' => false]);?></li>
+                 <li class="nav-item"><?= $this->Html->link('<i class="fas fa-sign-out-alt"></i> Logout', ['plugin' => null,'controller' => 'Auth', 'action' => 'logout'], ['class' => 'nav-link','escape' => false]);?></li>
 
             </ul>
         </div>
@@ -87,9 +87,9 @@ $cakeDescription = 'The CrunchyCravings';
     </div>
     <div class="top-nav-links" >
 
-        <?= $this->Html->link(__('Messages'), ['controller' => 'Contactus', 'action' => 'index']) ?>
-        <?= $this->Html->link(__('Products'), ['controller' => 'Products', 'action' => 'index']) ?>
-        <?= $this->Html->link(__('Orders'), ['controller' => 'Orders', 'action' => 'index']) ?>
+        <?= $this->Html->link(__('Messages'), ['plugin' => null,'controller' => 'Contactus', 'action' => 'index']) ?>
+        <?= $this->Html->link(__('Products'), ['plugin' => null, 'action' => 'index']) ?>
+        <?= $this->Html->link(__('Orders'), ['plugin' => null, 'action' => 'index']) ?>
         <?= $this->Html->link('Content Management', ['plugin' => 'ContentBlocks', 'controller' => 'ContentBlocks', 'action' => 'index']) ?>
 
 
