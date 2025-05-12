@@ -108,4 +108,5 @@ class PagesController extends AppController
         public function aboutUs(){
 
         }
+        public fucntion faq(){}
 }
