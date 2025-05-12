@@ -31,23 +31,21 @@ class Product extends Entity
      *
      * @var array<string, bool>
      */
-    protected array $_accessible = [
-        'name' => true,
-        'description' => true,
-        'price' => true,
-        'stock_quantity' => true,
-        'image_url' => true,
-        'energy' => true,
-        'protein' => true,
-        'fat' => true,
-        'sugars' => true,
-        'ingredients' => true,
-        'product_label_associations' => true,
-        'product_labels' => true, // Allow mass-assignment of associated labels,
-        'recommended_product_name' => true,
-        'recommended_product_description' => true,
-        'recommended_product_image' => true,
-    ];
+   protected array $_accessible = [
+    'name' => true,
+    'description' => true,
+    'price' => true,
+    'stock_quantity' => true,
+    'image_url' => true,
+    'energy' => true,
+    'protein' => true,
+    'fat' => true,
+    'sugars' => true,
+    'ingredients' => true,
+    'product_label_associations' => true,
+    'product_labels' => true,
+    'recommended_product_id' => true 
+];
 
     /**
      * Define the many-to-many relationship with ProductLabels.
