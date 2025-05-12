@@ -1,18 +1,18 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.2
+-- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
--- Host: localhost
--- Generation Time: May 10, 2025 at 12:01 PM
--- Server version: 11.7.2-MariaDB
--- PHP Version: 8.4.4
+-- Host: 127.0.0.1
+-- Generation Time: May 12, 2025 at 03:26 AM
+-- Server version: 10.4.32-MariaDB
+-- PHP Version: 8.1.25
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
 SET time_zone = "+00:00";
 
 --
--- Database: `Team017_OnboardingProject`
+-- Database: `fit3047_crunchycravings`
 --
 
 -- --------------------------------------------------------
@@ -22,9 +22,9 @@ SET time_zone = "+00:00";
 --
 
 CREATE TABLE `carts` (
-                         `id` int(11) NOT NULL,
-                         `session_id` varchar(255) NOT NULL,
-                         `created` datetime DEFAULT current_timestamp()
+  `id` int(11) NOT NULL,
+  `session_id` varchar(255) NOT NULL,
+  `created` datetime DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
@@ -32,19 +32,19 @@ CREATE TABLE `carts` (
 --
 
 INSERT INTO `carts` (`id`, `session_id`, `created`) VALUES
-                                                        (10, '5eb3f45d5754ce15b353c523f2cdc2b5', '2025-05-06 12:01:18'),
-                                                        (11, '8aea1e5725d8066bd0d8863e2832e74c', '2025-05-06 12:15:09'),
-                                                        (12, '40f5270215b24bdc957598aa09600f3a', '2025-05-06 12:18:41'),
-                                                        (13, 'b4fbb274d50fe27c2ac114b8a961da02', '2025-05-06 12:20:45'),
-                                                        (14, '49828622a799640e6c120cf883153542', '2025-05-06 12:39:31'),
-                                                        (15, '83f4646f0d1f5407e10f9230e4d2b5ff', '2025-05-06 12:48:16'),
-                                                        (16, '3f19f6c1cdbaaa352e051c421ced3bbe', '2025-05-06 12:49:22'),
-                                                        (17, '6972b2d0b849f54ca48b3194a966936e', '2025-05-06 12:53:12'),
-                                                        (18, '5e5ed0054b5a562e40c7785e5d5ac6bc', '2025-05-06 13:33:12'),
-                                                        (19, '9746606b189b3e4bbfa74d94064e08c6', '2025-05-07 01:02:08'),
-                                                        (20, 'c1ac015b8a1777b4ed95bdbb8aa15747', '2025-05-08 01:45:46'),
-                                                        (21, 'f0fad869c038d8b4ac2d424d41622653', '2025-05-08 02:10:37'),
-                                                        (22, 'acaffc1338c9f40bc7d1aa24a70afa93', '2025-05-09 10:54:06');
+(10, '5eb3f45d5754ce15b353c523f2cdc2b5', '2025-05-06 12:01:18'),
+(11, '8aea1e5725d8066bd0d8863e2832e74c', '2025-05-06 12:15:09'),
+(12, '40f5270215b24bdc957598aa09600f3a', '2025-05-06 12:18:41'),
+(13, 'b4fbb274d50fe27c2ac114b8a961da02', '2025-05-06 12:20:45'),
+(14, '49828622a799640e6c120cf883153542', '2025-05-06 12:39:31'),
+(15, '83f4646f0d1f5407e10f9230e4d2b5ff', '2025-05-06 12:48:16'),
+(16, '3f19f6c1cdbaaa352e051c421ced3bbe', '2025-05-06 12:49:22'),
+(17, '6972b2d0b849f54ca48b3194a966936e', '2025-05-06 12:53:12'),
+(18, '5e5ed0054b5a562e40c7785e5d5ac6bc', '2025-05-06 13:33:12'),
+(19, '9746606b189b3e4bbfa74d94064e08c6', '2025-05-07 01:02:08'),
+(20, 'c1ac015b8a1777b4ed95bdbb8aa15747', '2025-05-08 01:45:46'),
+(21, 'f0fad869c038d8b4ac2d424d41622653', '2025-05-08 02:10:37'),
+(22, 'acaffc1338c9f40bc7d1aa24a70afa93', '2025-05-09 10:54:06');
 
 -- --------------------------------------------------------
 
@@ -53,10 +53,10 @@ INSERT INTO `carts` (`id`, `session_id`, `created`) VALUES
 --
 
 CREATE TABLE `cart_items` (
-                              `id` int(11) NOT NULL,
-                              `cart_id` int(11) NOT NULL,
-                              `product_id` int(11) NOT NULL,
-                              `quantity` int(11) NOT NULL DEFAULT 1
+  `id` int(11) NOT NULL,
+  `cart_id` int(11) NOT NULL,
+  `product_id` int(11) NOT NULL,
+  `quantity` int(11) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
@@ -64,33 +64,33 @@ CREATE TABLE `cart_items` (
 --
 
 INSERT INTO `cart_items` (`id`, `cart_id`, `product_id`, `quantity`) VALUES
-                                                                         (12, 10, 25, 1),
-                                                                         (13, 10, 27, 1),
-                                                                         (14, 10, 28, 1),
-                                                                         (15, 11, 28, 1),
-                                                                         (16, 11, 27, 1),
-                                                                         (17, 12, 26, 1),
-                                                                         (18, 12, 28, 1),
-                                                                         (19, 12, 27, 1),
-                                                                         (22, 14, 26, 1),
-                                                                         (24, 14, 28, 2),
-                                                                         (25, 14, 27, 1),
-                                                                         (27, 15, 28, 1),
-                                                                         (28, 16, 28, 2),
-                                                                         (29, 16, 27, 1),
-                                                                         (31, 17, 28, 6),
-                                                                         (32, 13, 27, 2),
-                                                                         (33, 17, 26, 1),
-                                                                         (34, 17, 25, 1),
-                                                                         (35, 18, 28, 1),
-                                                                         (36, 18, 27, 1),
-                                                                         (37, 17, 27, 1),
-                                                                         (38, 19, 25, 10),
-                                                                         (39, 19, 26, 4),
-                                                                         (40, 19, 27, 2),
-                                                                         (41, 20, 27, 1),
-                                                                         (44, 21, 26, 2),
-                                                                         (45, 22, 27, 1);
+(12, 10, 25, 1),
+(13, 10, 27, 1),
+(14, 10, 28, 1),
+(15, 11, 28, 1),
+(16, 11, 27, 1),
+(17, 12, 26, 1),
+(18, 12, 28, 1),
+(19, 12, 27, 1),
+(22, 14, 26, 1),
+(24, 14, 28, 2),
+(25, 14, 27, 1),
+(27, 15, 28, 1),
+(28, 16, 28, 2),
+(29, 16, 27, 1),
+(31, 17, 28, 6),
+(32, 13, 27, 2),
+(33, 17, 26, 1),
+(34, 17, 25, 1),
+(35, 18, 28, 1),
+(36, 18, 27, 1),
+(37, 17, 27, 1),
+(38, 19, 25, 10),
+(39, 19, 26, 4),
+(40, 19, 27, 2),
+(41, 20, 27, 1),
+(44, 21, 26, 2),
+(45, 22, 27, 1);
 
 -- --------------------------------------------------------
 
@@ -99,13 +99,13 @@ INSERT INTO `cart_items` (`id`, `cart_id`, `product_id`, `quantity`) VALUES
 --
 
 CREATE TABLE `contactus` (
-                             `id` int(255) NOT NULL,
-                             `name` varchar(255) NOT NULL,
-                             `email` varchar(255) NOT NULL,
-                             `contact_reason` varchar(100) DEFAULT NULL,
-                             `message` text NOT NULL,
-                             `created` datetime DEFAULT current_timestamp(),
-                             `is_read` tinyint(1) DEFAULT 0
+  `id` int(255) NOT NULL,
+  `name` varchar(255) NOT NULL,
+  `email` varchar(255) NOT NULL,
+  `contact_reason` varchar(100) DEFAULT NULL,
+  `message` text NOT NULL,
+  `created` datetime DEFAULT current_timestamp(),
+  `is_read` tinyint(1) DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
@@ -113,8 +113,8 @@ CREATE TABLE `contactus` (
 --
 
 INSERT INTO `contactus` (`id`, `name`, `email`, `contact_reason`, `message`, `created`, `is_read`) VALUES
-                                                                                                       (22, 'Ananya', 'john123@gmail.com', NULL, 'Wanting a call back quickly.', '2025-05-01 00:42:48', 1),
-                                                                                                       (23, 'Jeff', 'jeff1290@gmail.com', NULL, 'I am wanting to ask if CrunchyCraving\'s does birthday parties as well. Would love a call back on 0423454098', '2025-05-01 00:46:46', 1),
+(22, 'Ananya', 'john123@gmail.com', NULL, 'Wanting a call back quickly.', '2025-05-01 00:42:48', 1),
+(23, 'Jeff', 'jeff1290@gmail.com', NULL, 'I am wanting to ask if CrunchyCraving\'s does birthday parties as well. Would love a call back on 0423454098', '2025-05-01 00:46:46', 1),
 (24, 'Jeff ', 'jeff123@gmail.com', NULL, 'I want to discuss ingredients', '2025-05-01 01:06:43', 1),
 (26, 'gfds', 'gfds@gmail.com', NULL, 'fd', '2025-05-08 11:10:03', 0),
 (27, 'fdsa', 'fdsa@gmailc.om', 'Product Information', 'isa', '2025-05-08 11:12:23', 0);
@@ -250,18 +250,26 @@ CREATE TABLE `products` (
   `protein` decimal(8,2) DEFAULT NULL,
   `fat` decimal(8,2) DEFAULT NULL,
   `sugars` decimal(8,2) DEFAULT NULL,
-  `ingredients` text DEFAULT NULL
+  `ingredients` text DEFAULT NULL,
+  `recommended_product_name` varchar(255) DEFAULT NULL,
+  `recommended_product_description` text DEFAULT NULL,
+  `recommended_product_image` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `products`
 --
 
-INSERT INTO `products` (`id`, `name`, `description`, `price`, `stock_quantity`, `image_url`, `energy`, `protein`, `fat`, `sugars`, `ingredients`) VALUES
-(25, 'Lavosh Crackers (Gluten-Free)', 'Crafted from a blend of ancient grains including buckwheat, quinoa, and sorghum, this gluten-free Lavosh offers a hearty crunch and nutty flavour — perfect for cheese boards and clean snacking.', 15.95, 100, 'img/Products/25.png', 600.00, 6.00, 5.00, 30.00, 'Buckwheat flour, sorghum flour, quinoa flakes, olive oil, sea salt'),
-(26, 'Garlic & Chilli Lavosh Bites', 'Bold and spicy Lavosh mini bites with a garlic-chilli kick. Great for snacking or pairing with cured meats.', 11.95, 1, 'img/Products/26.jpg', 600.00, 6.00, 10.00, 25.00, 'Bold and spicy Lavosh mini bites with a garlic-chilli kick. Great for snacking or pairing with cured meats.'),
-(27, 'Celebration Hamper – Limited Edition', 'An exclusive hamper featuring premium Lavosh, truffle dip, champagne mustard, and Belgian chocolate. Designed for life’s biggest moments.', 89.95, 0, 'img/Products/27.jpg', 5000.00, 40.00, 60.00, 100.00, 'Lavosh, dip, chocolate, mustard'),
-(28, 'Rosemary & Sea Salt Lavosh', 'Infused with aromatic rosemary and finished with a touch of sea salt. Perfect with soft cheeses and dips.', 14.95, 0, 'img/Products/28.jpg', 700.00, 5.00, 5.00, 40.00, 'Wheat flour, olive oil, rosemary, sea salt');
+INSERT INTO `products` (`id`, `name`, `description`, `price`, `stock_quantity`, `image_url`, `energy`, `protein`, `fat`, `sugars`, `ingredients`, `recommended_product_name`, `recommended_product_description`, `recommended_product_image`) VALUES
+(25, 'Lavosh Crackers (Gluten-Free)', 'Crafted from a blend of ancient grains including buckwheat, quinoa, and sorghum, this gluten-free Lavosh offers a hearty crunch and nutty flavour — perfect for cheese boards and clean snacking.', 15.95, 100, 'img/Products/25.jpg', 600.00, 6.00, 5.00, 30.00, 'Buckwheat flour, sorghum flour, quinoa flakes, olive oil, sea salt', '2022 Mornington Peninsula Chardonnay', 'A bright and crisp white wine with citrus and stone fruit notes — ideal with Sea Salt Lavosh and creamy dips.', 'img/Recommended/rec_25.jpg'),
+(26, 'Garlic & Chilli Lavosh Bites', 'Bold and spicy Lavosh mini bites with a garlic-chilli kick. Great for snacking or pairing with cured meats.', 11.95, 1, 'img/Products/26.jpg', 600.00, 6.00, 10.00, 25.00, 'Bold and spicy Lavosh mini bites with a garlic-chilli kick. Great for snacking or pairing with cured meats.', '2022 Mornington Peninsula Chardonnay', 'A bright and crisp white wine with citrus and stone fruit notes — ideal with Sea Salt Lavosh and creamy dips.', 'img/Recommended/rec_26.jpg'),
+(27, 'Celebration Hamper – Limited Edition', 'An exclusive hamper featuring premium Lavosh, truffle dip, champagne mustard, and Belgian chocolate. Designed for life’s biggest moments.', 89.95, 0, 'img/Products/27.jpg', 5000.00, 40.00, 60.00, 100.00, 'Lavosh, dip, chocolate, mustard', NULL, NULL, NULL),
+(28, 'Rosemary & Sea Salt Lavosh', 'Infused with aromatic rosemary and finished with a touch of sea salt. Perfect with soft cheeses and dips.', 14.95, 0, 'img/Products/28.jpg', 700.00, 5.00, 5.00, 40.00, 'Wheat flour, olive oil, rosemary, sea salt', NULL, NULL, NULL),
+(29, 'Lavosh Luxe Celebration Hamper', 'A premium gift box featuring our signature Sea Salt Lavosh, truffle dip, gourmet olives, and a bottle of Pinot Noir. Perfect for dinner parties or client gifts.', 79.95, 100, 'img/Products/29.jpg', 3000.00, 10.00, 15.00, 20.00, 'Sea Salt Lavosh, Truffle Dip, Kalamata Olives, 2021 Yarra Pinot Noir.', NULL, NULL, NULL),
+(30, 'Mediterranean Indulgence Pack', 'Inspired by Middle Eastern flavours — includes Za\'atar Lavosh, smoked hummus, sundried tomato spread, and a semi-dry rosé.', 60.00, 100, 'img/Products/30.jpg', 2500.00, 9.00, 20.00, 30.00, 'Za\'atar Lavosh, Smoked Hummus, Tomato Relish, Rosé.', NULL, NULL, NULL),
+(31, '2020 Barossa Valley Shiraz', 'A bold, rich Shiraz pairing beautifully with our Garlic & Herb Lavosh. Notes of blackberry, spice, and dark chocolate.', 34.00, 90, 'img/Products/31.jpg', 500.00, 5.00, 4.00, 10.00, 'Fermented Shiraz grapes, sulfites (preservative 220), French oak-aged tannins', NULL, NULL, NULL),
+(32, '2022 Mornington Peninsula Chardonnay', 'A bright and crisp white wine with citrus and stone fruit notes — ideal with Sea Salt Lavosh.', 29.00, 30, 'img/Products/32.jpg', 200.00, 0.00, 4.00, 70.00, 'Fermented Chardonnay grapes, sulfites (preservative 220), yeast', 'Gluten-Free Black Sesame Lavosh', 'A gluten-free twist on a CrunchyCravings classic. Crisp, nutty, and perfect for charcuterie boards or standalone snacking.', 'img/Recommended/rec_32.jpg'),
+(33, 'Gluten-Free Black Sesame Lavosh', 'A gluten-free twist on a CrunchyCravings classic. Crisp, nutty, and perfect for charcuterie boards or standalone snacking.', 8.95, 50, 'img/Products/33.jpg', 100.00, 5.00, 6.00, 9.00, 'Brown rice flour, tapioca starch, black sesame seeds, olive oil, sea salt, rosemary extract, baking powder (gluten-free)', '2020 Barossa Valley Shiraz', 'A bold, rich Shiraz pairing beautifully with our Garlic & Herb Lavosh. Notes of blackberry, spice, and dark chocolate.', 'img/Recommended/rec_33.jpg');
 
 -- --------------------------------------------------------
 
@@ -305,9 +313,15 @@ CREATE TABLE `product_label_associations` (
 INSERT INTO `product_label_associations` (`product_id`, `label_id`) VALUES
 (25, 1),
 (26, 2),
-(27, 2),
 (26, 4),
-(28, 4);
+(27, 2),
+(28, 4),
+(29, 2),
+(30, 1),
+(30, 2),
+(31, 4),
+(32, 4),
+(33, 1);
 
 -- --------------------------------------------------------
 
@@ -493,7 +507,7 @@ ALTER TABLE `order_items`
 -- AUTO_INCREMENT for table `products`
 --
 ALTER TABLE `products`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=29;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=34;
 
 --
 -- AUTO_INCREMENT for table `product_labels`
