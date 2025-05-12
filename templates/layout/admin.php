@@ -25,7 +25,7 @@ $cakeDescription = 'The CrunchyCravings';
         <?= $cakeDescription ?>:
         <?= $this->fetch('title') ?>
     </title>
-    <?= $this->Html->meta('icon','img/favicon.ico') ?>
+    <?= $this->Html->meta('icon', 'img/favicon.ico') ?>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdn.datatables.net/2.2.2/css/dataTables.dataTables.min.css">
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
@@ -54,8 +54,8 @@ $cakeDescription = 'The CrunchyCravings';
             ['controller' => 'Pages', 'action' => 'index'],
             [
                 'class' => 'navbar-brand',
-                'escape' => false
-            ]
+                'escape' => false,
+            ],
         ); ?>
         <!--            --><?php //= $this->Html->link('Home', ['controller' => 'Pages', 'action' => 'display'], ['class' => 'default-title']); ?>
 
@@ -68,13 +68,13 @@ $cakeDescription = 'The CrunchyCravings';
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
             <ul class="navbar-nav ms-auto mb-2 mb-lg-0 small fw-bolder" style="font-size: medium; padding-top: 5px">
                     <li class="nav-item">
-                        <?= $this->Html->link('<i class="fas fa-tachometer-alt"></i> Dashboard',
+                        <?= $this->Html->link(
+                            '<i class="fas fa-tachometer-alt"></i> Dashboard',
                             ['controller' => 'Dashboard', 'action' => 'index'],
-                            ['class' => 'nav-link','escape'=>false]);?>
+                            ['class' => 'nav-link','escape' => false],
+                        );?>
                     </li>
-                <li class="nav-item"><?= $this->Html->link('<i class="fa-solid fa-message"></i> Messages',['controller' => 'Contactus', 'action' => 'index'], ['class' => 'nav-link','escape'=>false]);?></li>
-
-                <li class="nav-item"><?= $this->Html->link('<i class="fas fa-sign-out-alt"></i> Logout',['controller' => 'Auth', 'action' => 'logout'], ['class' => 'nav-link','escape'=>false]);?></li>
+                 <li class="nav-item"><?= $this->Html->link('<i class="fas fa-sign-out-alt"></i> Logout', ['controller' => 'Auth', 'action' => 'logout'], ['class' => 'nav-link','escape' => false]);?></li>
 
             </ul>
         </div>
@@ -89,7 +89,6 @@ $cakeDescription = 'The CrunchyCravings';
 
         <?= $this->Html->link(__('Messages'), ['controller' => 'Contactus', 'action' => 'index']) ?>
         <?= $this->Html->link(__('Products'), ['controller' => 'Products', 'action' => 'index']) ?>
-        <?= $this->Html->link(__('Product Labels'), ['controller' => 'ProductLabels', 'action' => 'index']) ?>
         <?= $this->Html->link(__('Orders'), ['controller' => 'Orders', 'action' => 'index']) ?>
         <?= $this->Html->link('Content Management', ['plugin' => 'ContentBlocks', 'controller' => 'ContentBlocks', 'action' => 'index']) ?>
 

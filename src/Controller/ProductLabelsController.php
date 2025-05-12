@@ -10,6 +10,12 @@ namespace App\Controller;
  */
 class ProductLabelsController extends AppController
 {
+    public function initialize(): void
+    {
+        parent::initialize();
+        $this->viewBuilder()->setLayout('admin');
+    }
+
     /**
      * Index method
      *

@@ -18,9 +18,42 @@ class ContactusController extends AppController
     public function index()
     {
         $query = $this->Contactus->find();
+
+        // Search functionality
+        $search = $this->request->getQuery('search');
+        if ($search) {
+            $query->where([
+                'OR' => [
+                    'name LIKE' => '%' . $search . '%',
+                    'email LIKE' => '%' . $search . '%',
+                    'message LIKE' => '%' . $search . '%',
+                ]
+            ]);
+        }
+
+        // Filter by read status
+        $readStatus = $this->request->getQuery('read_status');
+        if ($readStatus !== null && $readStatus !== '') {
+            $query->where(['is_read' => (bool)$readStatus]);
+        }
+
+        // Filter by contact reason
+        $contactReason = $this->request->getQuery('contact_reason');
+        if ($contactReason) {
+            $query->where(['contact_reason' => $contactReason]);
+        }
+
+        // Get a list of all unique contact reasons for the filter dropdown
+        $contactReasons = $this->Contactus->find()
+            ->select(['contact_reason'])
+            ->distinct('contact_reason')
+            ->all()
+            ->extract('contact_reason')
+            ->toArray();
+
         $contactus = $this->paginate($query);
 
-        $this->set(compact('contactus'));
+        $this->set(compact('contactus', 'contactReasons'));
     }
 
     /**
@@ -68,7 +101,6 @@ class ContactusController extends AppController
                 }
             } else {
                 $this->Flash->error(__('Please tick on "I\'m not a robot" box'));
-
             }
         }
 
@@ -86,6 +118,13 @@ class ContactusController extends AppController
     public function edit($id = null)
     {
         $contactus = $this->Contactus->get($id, contain: []);
+
+        // Mark as read when opening the edit page
+        if (!$contactus->is_read) {
+            $contactus->is_read = true;
+            $this->Contactus->save($contactus);
+        }
+
         if ($this->request->is(['patch', 'post', 'put'])) {
             $contactus = $this->Contactus->patchEntity($contactus, $this->request->getData());
             if ($this->Contactus->save($contactus)) {
