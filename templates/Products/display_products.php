@@ -87,47 +87,71 @@ $this->layout = 'default';?>
     <div class="row row-cols-1 row-cols-md-4 g-4">
         <?php foreach ($products as $product): ?>
             <div class="col">
-                <a href="<?= $this->Url->build(['action' => 'view', $product->id]) ?>" class="text-decoration-none text-dark">
-                    <div class="card h-100 product-card">
-                        <?php if (!empty($product->image_url)): ?>
+                <div class="card h-100 product-card">
+                    <?php if (!empty($product->image_url)): ?>
+                        <a href="<?= $this->Url->build(['action' => 'view', $product->id]) ?>" class="text-decoration-none text-dark">
                             <img src="<?= $this->Url->build('/' . $product->image_url) ?>"
                                  class="card-img-top"
                                  alt="<?= h($product->name) ?>"
                                  style="height: 200px; width: 100%; object-fit: cover;">
-                        <?php else: ?>
+                        </a>
+                    <?php else: ?>
+                        <a href="<?= $this->Url->build(['action' => 'view', $product->id]) ?>" class="text-decoration-none text-dark">
                             <div class="card-img-top d-flex justify-content-center align-items-center text-muted"
                                  style="height: 200px; width: 100%; background-color: #f8f9fa;">
                                 <em>No image</em>
                             </div>
-                        <?php endif; ?>
+                        </a>
+                    <?php endif; ?>
 
-                        <div class="card h-100 d-flex flex-column">
-                            <div class="card-body flex-grow-1 d-flex flex-column">
+                    <div class="card h-100 d-flex flex-column">
+                        <div class="card-body flex-grow-1 d-flex flex-column">
+                            <a href="<?= $this->Url->build(['action' => 'view', $product->id]) ?>" class="text-decoration-none text-dark">
                                 <h5 class="card-title text-center fw-bolder fs-1"><?= h($product->name) ?></h5>
                                 <p class="card-text text-center fs-4 fst-italic"><?= h($product->description) ?></p>
+                            </a>
 
-                                <?php if (!empty($product->product_labels)): ?>
-                                    <div class="product-labels text-center mt-2">
-                                        <?php foreach ($product->product_labels as $label): ?>
-                                            <span class="text-muted rounded px-2 py-1 m-1 large fs-5 fst-italic text-dark" style="background-color: lightgray"><?= h($label->label_name) ?></span>
-                                        <?php endforeach; ?>
-                                    </div>
-                                <?php endif; ?>
-
-                                <!-- Spacer to push price to bottom of body -->
-                                <div class="mt-auto">
-                                    <p class="card-text text-center fs-1 text-danger mt-4"><strong>$<?= $this->Number->format($product->price) ?></strong></p>
+                            <?php if (!empty($product->product_labels)): ?>
+                                <div class="product-labels text-center mt-2">
+                                    <?php foreach ($product->product_labels as $label): ?>
+                                        <span class="text-muted rounded px-2 py-1 m-1 large fs-5 fst-italic text-dark" style="background-color: lightgray"><?= h($label->label_name) ?></span>
+                                    <?php endforeach; ?>
                                 </div>
-                            </div>
+                            <?php endif; ?>
 
-                            <div class="card-footer text-center">
-        <span class="button mt-3 fs-3">
-            <?= __('View Details') ?>
-        </span>
+                            <!-- Spacer to push price to bottom of body -->
+                            <div class="mt-auto">
+                                <p class="card-text text-center fs-1 text-danger mt-4"><strong>$<?= $this->Number->format($product->price) ?></strong></p>
                             </div>
                         </div>
+
+                        <div class="card-footer d-flex justify-content-between">
+                            <a href="<?= $this->Url->build(['action' => 'view', $product->id]) ?>" class="btn btn-outline-secondary fs-4">
+                                <?= __('View Details') ?>
+                            </a>
+
+                            <?php if ($product->stock_quantity > 0): ?>
+                                <?= $this->Form->create(null, [
+                                    'url' => ['controller' => 'CartItems', 'action' => 'add'],
+                                    'class' => 'add-to-cart-form'
+                                ]) ?>
+
+                                <?= $this->Form->hidden('product_id', ['value' => $product->id]) ?>
+                                <?= $this->Form->hidden('quantity', ['value' => 1]) ?>
+                                <?= $this->Form->hidden('max_quantity', ['value' => $product->stock_quantity]) ?>
+
+                                <?= $this->Form->button(__('Add to Cart'), [
+                                    'class' => 'btn btn-primary fs-4',
+                                    'id' => 'add-to-cart-' . $product->id
+                                ]) ?>
+
+                                <?= $this->Form->end() ?>
+                            <?php else: ?>
+                                <button class="btn btn-secondary fs-4" disabled>Out of Stock</button>
+                            <?php endif; ?>
+                        </div>
                     </div>
-                </a>
+                </div>
             </div>
         <?php endforeach; ?>
     </div>

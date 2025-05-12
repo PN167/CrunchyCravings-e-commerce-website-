@@ -18,7 +18,10 @@
                     <th><?= __('Email') ?></th>
                     <td><?= h($contactus->email) ?></td>
                 </tr>
-
+                <tr>
+                    <th><?= __('Reason') ?></th>
+                    <td><?= h($contactus->contact_reason) ?></td>
+                </tr>
                 <tr>
                     <th><?= __('Date sent') ?></th>
                     <td><?= h($contactus->created) ?></td>

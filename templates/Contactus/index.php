@@ -38,6 +38,7 @@
             <tr>
                 <th><?= $this->Paginator->sort('name', 'Name') ?></th>
                 <th><?= $this->Paginator->sort('email', 'Email') ?></th>
+                <th><?= $this->Paginator->sort('contact_reason', 'Reason') ?></th>
                 <th><?= $this->Paginator->sort('created', 'Date Created') ?></th>
                 <th><?= $this->Paginator->sort('is_read', 'Read Status') ?></th>
                 <th class="actions"><?= __('Actions') ?></th>
@@ -48,6 +49,7 @@
                 <tr>
                     <td><?= h($contactus->name) ?></td>
                     <td><?= h($contactus->email) ?></td>
+                    <td><?= h($contactus->contact_reason) ?></td>
                     <td><?= h($contactus->created) ?></td>
                     <td>
                         <?php if ($contactus->is_read): ?>

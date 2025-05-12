@@ -43,7 +43,10 @@ class Product extends Entity
         'sugars' => true,
         'ingredients' => true,
         'product_label_associations' => true,
-        'product_labels' => true, // Allow mass-assignment of associated labels
+        'product_labels' => true, // Allow mass-assignment of associated labels,
+        'recommended_product_name' => true,
+        'recommended_product_description' => true,
+        'recommended_product_image' => true,
     ];
 
     /**

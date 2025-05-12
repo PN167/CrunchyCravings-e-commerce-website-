@@ -57,7 +57,8 @@ class Application extends BaseApplication implements AuthenticationServiceProvid
         parent::bootstrap();
         $this->addPlugin('Recaptcha');
         $this->addPlugin('Bake');
-
+//        $this->addPlugin('ContentBlocks');
+        $this->addPlugin('Migrations');
         if (PHP_SAPI !== 'cli') {
             FactoryLocator::add(
                 'Table',
