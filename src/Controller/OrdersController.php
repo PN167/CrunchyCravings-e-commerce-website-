@@ -26,9 +26,31 @@ class OrdersController extends AppController
      */
     public function index()
     {
+        // Start with a base query
         $query = $this->Orders->find();
+
+        // Search functionality
+        $search = $this->request->getQuery('search');
+        if (!empty($search)) {
+            $query->where([
+                'OR' => [
+                    'Orders.customer_name LIKE' => '%' . $search . '%',
+                    'Orders.customer_email LIKE' => '%' . $search . '%',
+                    'Orders.customer_phone LIKE' => '%' . $search . '%',
+                ]
+            ]);
+        }
+
+        // Filter by order status
+        $orderStatus = $this->request->getQuery('order_status');
+        if (!empty($orderStatus)) {
+            $query->where(['Orders.order_status' => $orderStatus]);
+        }
+
+        // Paginate the results
         $orders = $this->paginate($query);
 
+        // Pass variables to the view
         $this->set(compact('orders'));
     }
 

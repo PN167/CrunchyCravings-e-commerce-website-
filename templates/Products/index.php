@@ -42,16 +42,26 @@
         <table>
             <thead>
             <tr>
+                <th><?= $this->Paginator->sort('image_url','Image') ?></th>
                 <th><?= $this->Paginator->sort('name') ?></th>
                 <th><?= $this->Paginator->sort('price') ?></th>
                 <th><?= $this->Paginator->sort('stock_quantity') ?></th>
-                <th><?= $this->Paginator->sort('image_url','Image') ?></th>
                 <th class="actions"><?= __('Actions') ?></th>
             </tr>
             </thead>
             <tbody>
             <?php foreach ($products as $product): ?>
                 <tr>
+                    <td>
+                        <?php if (!empty($product->image_url)): ?>
+                            <?= $this->Html->image(str_replace('img/', '', $product->image_url), [
+                                'alt' => $product->name,
+                                'style' => 'max-width: 100px; max-height: 100px;'
+                            ]) ?>
+                        <?php else: ?>
+                            <em>No image</em>
+                        <?php endif; ?>
+                    </td>
                     <td><?= h($product->name) ?></td>
                     <td>$<?= $this->Number->format($product->price) ?></td>
                     <td>
@@ -61,16 +71,6 @@
         </span>
                         <?php else: ?>
                             <?= $product->stock_quantity === null ? '' : $this->Number->format($product->stock_quantity) ?>
-                        <?php endif; ?>
-                    </td>
-                    <td>
-                        <?php if (!empty($product->image_url)): ?>
-                            <?= $this->Html->image(str_replace('img/', '', $product->image_url), [
-                                'alt' => $product->name,
-                                'style' => 'max-width: 100px; max-height: 100px;'
-                            ]) ?>
-                        <?php else: ?>
-                            <em>No image</em>
                         <?php endif; ?>
                     </td>
                     <td class="actions">
