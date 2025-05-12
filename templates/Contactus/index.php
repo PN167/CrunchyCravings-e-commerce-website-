@@ -4,53 +4,6 @@
  * @var iterable<\App\Model\Entity\Contactus> $contactus
  */
 ?>
-<head>
-    <style>
-        .button{
-            background-color: #F59648; border-color:#F59648
-        }
-        .button:hover{
-            background-color: brown;
-        }
-
-        .button.button-clear.view-details{
-            color: black;
-        }
-
-        .button.button-clear:hover{
-            color:#F59648
-        }
-        .button.button-clear.delete{
-            color: red;
-        }
-
-        .button.button-clear.delete:hover{
-            color:#F59648;
-        }
-
-        /* New styles for search and filter box */
-        .search-filter-container {
-            margin-bottom: 20px;
-            padding: 15px;
-            background-color: #ECF0F5;
-            border-radius: 5px;
-        }
-
-        .search-box {
-            margin-bottom: 10px;
-        }
-
-        .filter-options {
-            display: flex;
-            gap: 15px;
-            align-items: center;
-        }
-
-        .filter-label {
-            font-weight: bold;
-        }
-    </style>
-</head>
 <div class="contactus index content">
     <!--    --><?php //= $this->Html->link(__('New Contactus'), ['action' => 'add'], ['class' => 'button float-right']) ?>
     <h3><?= __('Messages') ?></h3>

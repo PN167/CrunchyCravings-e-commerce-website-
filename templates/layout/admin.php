@@ -89,7 +89,6 @@ $cakeDescription = 'The CrunchyCravings';
 
         <?= $this->Html->link(__('Messages'), ['controller' => 'Contactus', 'action' => 'index']) ?>
         <?= $this->Html->link(__('Products'), ['controller' => 'Products', 'action' => 'index']) ?>
-        <?= $this->Html->link(__('Product Labels'), ['controller' => 'ProductLabels', 'action' => 'index']) ?>
         <?= $this->Html->link(__('Orders'), ['controller' => 'Orders', 'action' => 'index']) ?>
         <?= $this->Html->link('Content Management', ['plugin' => 'ContentBlocks', 'controller' => 'ContentBlocks', 'action' => 'index']) ?>
 
