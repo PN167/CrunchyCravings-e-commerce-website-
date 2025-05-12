@@ -545,7 +545,7 @@ ALTER TABLE `cart_items`
 
 --
 -- Constraints for table `orders`
---
+-- 
 ALTER TABLE `orders`
   ADD CONSTRAINT `orders_ibfk_1` FOREIGN KEY (`store_location_id`) REFERENCES `store_locations` (`id`);
 

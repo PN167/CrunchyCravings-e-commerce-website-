@@ -154,7 +154,7 @@ $cakeDescription = $this->ContentBlock->text('website-title'); ?>
                 <p><i class="fa-solid fa-phone me-1"></i> Phone No: <?= $this->ContentBlock->text('contact-phone'); ?></p>
                 <p><i class="fa-solid fa-envelope me-1"></i> Email: <?= $this->ContentBlock->text('contact-email'); ?></p>
 
-                <p><i class="fa-solid fa-clock me-1"></i> <strong>Operating Hours:</strong></p>
+                <p><i class="fa-solid fa-clock me-1"></i> <strong>Operating Hours (for all stores):</strong></p>
                 <ul class="list-unstyled ms-3 mb-0">
                 <li>Mon–Fri: 9:00 AM – 5:00 PM</li>
                 <li>Sat: 10:00 AM – 4:00 PM</li>
