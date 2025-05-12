@@ -84,7 +84,7 @@
                                 [
                                     'class' => 'button button-clear delete fs-4',
                                     'method' => 'delete',
-                                    'confirm' => __('Are you sure you want to delete # {0}?', $product->id),
+                                    'confirm' => __('Are you sure you want to delete this product: {0}?', $product->name),
                                 ]
                             ) ?>
                         </div>
