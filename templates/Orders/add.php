@@ -6,6 +6,7 @@
  * @var float $subtotal
  */
 ?>
+<?php $this->setlayout('default');?>
 <div class="container py-5">
     <div class="row">
         <div class="col-md-8">
@@ -77,7 +78,7 @@
                         <h4 class="mb-0"><?= __('Customer Information') ?></h4>
                     </div>
                     <div class="card-body">
-                        <?= $this->Form->create($order) ?>
+                        <?= $this->Form->create($order, ['url' => ['action' => 'add']]) ?>
                         <div class="mb-3">
                             <?= $this->Form->control('customer_name', [
                                 'class' => 'form-control',
@@ -130,7 +131,7 @@
                         <?= $this->Form->hidden('total_amount', ['value' => $subtotal]) ?>
 
                         <div class="d-grid gap-2">
-                            <?= $this->Form->button(__('Place Order'), [
+                            <?= $this->Form->button(__('Proceed to Payment'), [
                                 'class' => 'btn btn-primary btn-lg'
                             ]) ?>
                         </div>

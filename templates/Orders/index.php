@@ -63,29 +63,33 @@
         <table>
             <thead>
             <tr>
+                <th><?= $this->Paginator->sort('order_reference') ?></th>
                 <th><?= $this->Paginator->sort('customer_name') ?></th>
                 <th><?= $this->Paginator->sort('customer_email') ?></th>
                 <th><?= $this->Paginator->sort('customer_phone') ?></th>
-                <th><?= $this->Paginator->sort('order_status') ?></th>
+                <th><?= $this->Paginator->sort('store_location') ?></th>
                 <th><?= $this->Paginator->sort('total_amount') ?></th>
                 <th><?= $this->Paginator->sort('created') ?></th>
+                <th><?= $this->Paginator->sort('order_status') ?></th>
                 <th class="actions"><?= __('Actions') ?></th>
             </tr>
             </thead>
             <tbody>
             <?php foreach ($orders as $order): ?>
                 <tr>
+                    <td><?= h($order->order_reference) ?></td>
                     <td><?= h($order->customer_name) ?></td>
                     <td><?= h($order->customer_email) ?></td>
                     <td><?= h($order->customer_phone) ?></td>
+                    <td><?= h($order->store_location) ?></td>
+                    <td>$<?= $order->total_amount === null ? '' : $this->Number->format($order->total_amount) ?></td>
+                    <td><?= h($order->created) ?></td>
                     <td>
                         <?php
                         $statusClass = 'status-' . $order->order_status;
                         echo '<span class="' . $statusClass . '">' . h($order->order_status) . '</span>';
                         ?>
                     </td>
-                    <td>$<?= $order->total_amount === null ? '' : $this->Number->format($order->total_amount) ?></td>
-                    <td><?= h($order->created) ?></td>
                     <td class="actions">
                         <div class="hr-between-buttons">
                             <?= $this->Html->link(__('View'), ['action' => 'view', $order->id], [
