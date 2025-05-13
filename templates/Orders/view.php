@@ -22,7 +22,22 @@
                 </tr>
                 <tr>
                     <th><?= __('Order Status') ?></th>
-                    <td><?= h($order->order_status) ?></td>
+                    <td>
+                        <?= $this->Form->create($order, ['url' => ['action' => 'edit', $order->id]]) ?>
+                        <div class="input-group">
+                            <?= $this->Form->select('order_status',
+                                [
+                                    'pending' => 'Pending',
+                                    'confirmed' => 'Confirmed',
+                                    'completed' => 'Completed',
+                                    'cancelled' => 'Cancelled'
+                                ],
+                                ['value' => $order->order_status])
+                            ?>
+                            <?= $this->Form->button(__('Update Status'), ['class' => 'button-small']) ?>
+                        </div>
+                        <?= $this->Form->end() ?>
+                    </td>
                 </tr>
                 <tr>
                     <th><?= __('Total Amount') ?></th>

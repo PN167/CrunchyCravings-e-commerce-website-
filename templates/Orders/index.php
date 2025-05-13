@@ -20,6 +20,10 @@
             color: #d9534f;
             font-weight: bold;
         }
+        .status-completed {
+            color: #5bc0de;
+            font-weight: bold;
+        }
     </style>
 </head>
 <div class="orders index content">

@@ -26,6 +26,20 @@ class DashboardController extends AppController
             ->where(['stock_quantity <' => 10, 'stock_quantity IS NOT' => null])
             ->count();
 
-        $this->set(compact('unreadCount', 'lowStockCount'));
+        // Get pending orders
+        $ordersTable = $this->fetchTable('Orders');
+        $pendingOrdersCount = $ordersTable->find()
+            ->where(['order_status' => 'pending'])
+            ->count();
+
+        // Get recent pending orders
+        $pendingOrders = $ordersTable->find()
+            ->where(['order_status' => 'pending'])
+            ->contain(['OrderItems'])
+            ->order(['Orders.created' => 'DESC'])
+            ->limit(5)
+            ->all();
+
+        $this->set(compact('unreadCount', 'lowStockCount', 'pendingOrdersCount', 'pendingOrders'));
     }
 }
