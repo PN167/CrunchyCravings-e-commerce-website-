@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost
--- Generation Time: May 13, 2025 at 03:19 AM
+-- Generation Time: May 13, 2025 at 07:40 AM
 -- Server version: 11.7.2-MariaDB
 -- PHP Version: 8.4.4
 
@@ -44,7 +44,8 @@ INSERT INTO `carts` (`id`, `session_id`, `created`) VALUES
                                                         (19, '9746606b189b3e4bbfa74d94064e08c6', '2025-05-07 01:02:08'),
                                                         (20, 'c1ac015b8a1777b4ed95bdbb8aa15747', '2025-05-08 01:45:46'),
                                                         (21, 'f0fad869c038d8b4ac2d424d41622653', '2025-05-08 02:10:37'),
-                                                        (22, 'acaffc1338c9f40bc7d1aa24a70afa93', '2025-05-09 10:54:06');
+                                                        (22, 'acaffc1338c9f40bc7d1aa24a70afa93', '2025-05-09 10:54:06'),
+                                                        (27, '15db7a94b756bd4b73b9f39d5b724029', '2025-05-13 06:34:10');
 
 -- --------------------------------------------------------
 
@@ -90,7 +91,8 @@ INSERT INTO `cart_items` (`id`, `cart_id`, `product_id`, `quantity`) VALUES
                                                                          (40, 19, 27, 2),
                                                                          (41, 20, 27, 1),
                                                                          (44, 21, 26, 2),
-                                                                         (45, 22, 27, 1);
+                                                                         (45, 22, 27, 1),
+                                                                         (51, 27, 25, 1);
 
 -- --------------------------------------------------------
 
@@ -186,18 +188,26 @@ CREATE TABLE `orders` (
   `order_status` enum('pending','confirmed','completed','cancelled') DEFAULT 'pending',
   `total_amount` decimal(10,2) DEFAULT 0.00,
   `created` datetime DEFAULT current_timestamp(),
-  `store_location_id` int(11) DEFAULT NULL
+  `store_location_id` int(11) DEFAULT NULL,
+  `payment_status` varchar(50) NOT NULL DEFAULT 'pending',
+  `payment_id` varchar(255) DEFAULT NULL,
+  `order_reference` varchar(100) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `orders`
 --
 
-INSERT INTO `orders` (`id`, `customer_name`, `customer_email`, `customer_phone`, `order_status`, `total_amount`, `created`, `store_location_id`) VALUES
-(1, 'Phong', 'john123@gmail.com', '0040404', 'pending', 89.95, '2025-05-09 12:12:02', NULL),
-(2, 'test', 'test@gmail.com', '01234', 'pending', 101.90, '2025-05-10 02:30:01', NULL),
-(3, 'test1', 'test1@gmail.com', '01234', 'pending', 23.90, '2025-05-10 02:42:25', NULL),
-(4, 'Hunter Slattery', 'Hunterslattery3334@gmail.com', '0439450607', 'completed', 11.95, '2025-05-12 10:14:20', NULL);
+INSERT INTO `orders` (`id`, `customer_name`, `customer_email`, `customer_phone`, `order_status`, `total_amount`, `created`, `store_location_id`, `payment_status`, `payment_id`, `order_reference`) VALUES
+(1, 'Phong', 'john123@gmail.com', '0040404', 'pending', 89.95, '2025-05-09 12:12:02', NULL, 'pending', NULL, NULL),
+(2, 'test', 'test@gmail.com', '01234', 'pending', 101.90, '2025-05-10 02:30:01', NULL, 'pending', NULL, NULL),
+(3, 'test1', 'test1@gmail.com', '01234', 'pending', 23.90, '2025-05-10 02:42:25', NULL, 'pending', NULL, NULL),
+(4, 'Hunter Slattery', 'Hunterslattery3334@gmail.com', '0439450607', 'completed', 11.95, '2025-05-12 10:14:20', NULL, 'pending', NULL, NULL),
+(5, 'das', 'dsa@gmail.com', '1234', 'pending', 15.95, '2025-05-13 06:55:44', NULL, 'paid', 'pi_3ROCkbRkYMuxkHOM05JbxBe4', 'ORD-6822ecdca40f1'),
+(6, 'fdsa', 'fda@gmail.com', '123', 'pending', 15.95, '2025-05-13 07:13:47', NULL, 'paid', 'pi_3ROD24RkYMuxkHOM0HvUEgdg', 'ORD-6822f1191f746'),
+(7, 'fdsa', 'fdsa@gmail.com', '123', 'pending', 95.90, '2025-05-13 07:21:59', NULL, 'paid', 'pi_3RODA0RkYMuxkHOM0m1Ep2IC', 'ORD-6822f304e3981'),
+(8, 'fas', 'fdsa@gmail.com', '1234', 'pending', 44.95, '2025-05-13 07:25:28', NULL, 'paid', 'pi_3RODDNRkYMuxkHOM0olk08mU', 'ORD-6822f3d181b5c'),
+(9, 'fdsa', 'fdsa@gmail.com', '123', 'pending', 95.90, '2025-05-13 07:33:37', NULL, 'paid', 'pi_3RODLGRkYMuxkHOM1oYNCWPr', 'ORD-6822f5bfb960c');
 
 -- --------------------------------------------------------
 
@@ -224,7 +234,15 @@ INSERT INTO `order_items` (`id`, `order_id`, `product_id`, `product_name`, `pric
 (2, 2, 27, 'Celebration Hamper – Limited Edition', 89.95, 1, 89.95),
 (3, 2, 26, 'Garlic & Chilli Lavosh Bites', 11.95, 1, 11.95),
 (4, 3, 26, 'Garlic & Chilli Lavosh Bites', 11.95, 2, 23.90),
-(5, 4, 26, 'Garlic & Chilli Lavosh Bites', 11.95, 1, 11.95);
+(5, 4, 26, 'Garlic & Chilli Lavosh Bites', 11.95, 1, 11.95),
+(6, 5, 25, 'Lavosh Crackers (Gluten-Free)', 15.95, 1, 15.95),
+(7, 6, 25, 'Lavosh Crackers (Gluten-Free)', 15.95, 1, 15.95),
+(8, 7, 25, 'Lavosh Crackers (Gluten-Free)', 15.95, 1, 15.95),
+(9, 7, 29, 'Lavosh Luxe Celebration Hamper', 79.95, 1, 79.95),
+(10, 8, 25, 'Lavosh Crackers (Gluten-Free)', 15.95, 1, 15.95),
+(11, 8, 32, '2022 Mornington Peninsula Chardonnay', 29.00, 1, 29.00),
+(12, 9, 25, 'Lavosh Crackers (Gluten-Free)', 15.95, 1, 15.95),
+(13, 9, 29, 'Lavosh Luxe Celebration Hamper', 79.95, 1, 79.95);
 
 -- --------------------------------------------------------
 
@@ -239,6 +257,13 @@ CREATE TABLE `phinxlog` (
   `end_time` timestamp NULL DEFAULT NULL,
   `breakpoint` tinyint(1) NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `phinxlog`
+--
+
+INSERT INTO `phinxlog` (`version`, `migration_name`, `start_time`, `end_time`, `breakpoint`) VALUES
+(20250513000000, 'AddPaymentFieldsToOrders', '2025-05-13 06:28:38', '2025-05-13 06:28:38', 0);
 
 -- --------------------------------------------------------
 
@@ -269,14 +294,14 @@ CREATE TABLE `products` (
 --
 
 INSERT INTO `products` (`id`, `name`, `description`, `price`, `stock_quantity`, `image_url`, `energy`, `protein`, `fat`, `sugars`, `ingredients`, `recommended_product_name`, `recommended_product_description`, `recommended_product_image`, `recommended_product_id`) VALUES
-(25, 'Lavosh Crackers (Gluten-Free)', 'Crafted from a blend of ancient grains including buckwheat, quinoa, and sorghum, this gluten-free Lavosh offers a hearty crunch and nutty flavour — perfect for cheese boards and clean snacking.', 15.95, 100, 'img/Products/25.jpg', 600.00, 6.00, 5.00, 30.00, 'Buckwheat flour, sorghum flour, quinoa flakes, olive oil, sea salt', '2022 Mornington Peninsula Chardonnay', 'A bright and crisp white wine with citrus and stone fruit notes — ideal with Sea Salt Lavosh and creamy dips.', 'img/Recommended/rec_25.jpg', 32),
+(25, 'Lavosh Crackers (Gluten-Free)', 'Crafted from a blend of ancient grains including buckwheat, quinoa, and sorghum, this gluten-free Lavosh offers a hearty crunch and nutty flavour — perfect for cheese boards and clean snacking.', 15.95, 95, 'img/Products/25.jpg', 600.00, 6.00, 5.00, 30.00, 'Buckwheat flour, sorghum flour, quinoa flakes, olive oil, sea salt', '2022 Mornington Peninsula Chardonnay', 'A bright and crisp white wine with citrus and stone fruit notes — ideal with Sea Salt Lavosh and creamy dips.', 'img/Recommended/rec_25.jpg', 32),
 (26, 'Garlic & Chilli Lavosh Bites', 'Bold and spicy Lavosh mini bites with a garlic-chilli kick. Great for snacking or pairing with cured meats.', 11.95, 0, 'img/Products/26.jpg', 600.00, 6.00, 10.00, 25.00, 'Bold and spicy Lavosh mini bites with a garlic-chilli kick. Great for snacking or pairing with cured meats.', '2022 Mornington Peninsula Chardonnay', 'A bright and crisp white wine with citrus and stone fruit notes — ideal with Sea Salt Lavosh and creamy dips.', 'img/Recommended/rec_26.jpg', 32),
 (27, 'Celebration Hamper – Limited Edition', 'An exclusive hamper featuring premium Lavosh, truffle dip, champagne mustard, and Belgian chocolate. Designed for life’s biggest moments.', 89.95, 0, 'img/Products/27.jpg', 5000.00, 40.00, 60.00, 100.00, 'Lavosh, dip, chocolate, mustard', NULL, NULL, NULL, 34),
 (28, 'Rosemary & Sea Salt Lavosh', 'Infused with aromatic rosemary and finished with a touch of sea salt. Perfect with soft cheeses and dips.', 14.95, 0, 'img/Products/28.jpg', 700.00, 5.00, 5.00, 40.00, 'Wheat flour, olive oil, rosemary, sea salt', NULL, NULL, NULL, 32),
-(29, 'Lavosh Luxe Celebration Hamper', 'A premium gift box featuring our signature Sea Salt Lavosh, truffle dip, gourmet olives, and a bottle of Pinot Noir. Perfect for dinner parties or client gifts.', 79.95, 100, 'img/Products/29.jpg', 3000.00, 10.00, 15.00, 20.00, 'Sea Salt Lavosh, Truffle Dip, Kalamata Olives, 2021 Yarra Pinot Noir.', NULL, NULL, NULL, 0),
+(29, 'Lavosh Luxe Celebration Hamper', 'A premium gift box featuring our signature Sea Salt Lavosh, truffle dip, gourmet olives, and a bottle of Pinot Noir. Perfect for dinner parties or client gifts.', 79.95, 98, 'img/Products/29.jpg', 3000.00, 10.00, 15.00, 20.00, 'Sea Salt Lavosh, Truffle Dip, Kalamata Olives, 2021 Yarra Pinot Noir.', NULL, NULL, NULL, 0),
 (30, 'Mediterranean Indulgence Pack', 'Inspired by Middle Eastern flavours — includes Za\'atar Lavosh, smoked hummus, sundried tomato spread, and a semi-dry rosé.', 60.00, 100, 'img/Products/30.jpg', 2500.00, 9.00, 20.00, 30.00, 'Za\'atar Lavosh, Smoked Hummus, Tomato Relish, Rosé.', NULL, NULL, NULL, 26),
 (31, '2020 Barossa Valley Shiraz', 'A bold, rich Shiraz pairing beautifully with our Garlic & Herb Lavosh. Notes of blackberry, spice, and dark chocolate.', 34.00, 90, 'img/Products/31.jpg', 500.00, 5.00, 4.00, 10.00, 'Fermented Shiraz grapes, sulfites (preservative 220), French oak-aged tannins', NULL, NULL, NULL, 33),
-(32, '2022 Mornington Peninsula Chardonnay', 'A bright and crisp white wine with citrus and stone fruit notes — ideal with Sea Salt Lavosh.', 29.00, 30, 'img/Products/32.jpg', 200.00, 0.00, 4.00, 70.00, 'Fermented Chardonnay grapes, sulfites (preservative 220), yeast', 'Gluten-Free Black Sesame Lavosh', 'A gluten-free twist on a CrunchyCravings classic. Crisp, nutty, and perfect for charcuterie boards or standalone snacking.', 'img/Recommended/rec_32.jpg', 31),
+(32, '2022 Mornington Peninsula Chardonnay', 'A bright and crisp white wine with citrus and stone fruit notes — ideal with Sea Salt Lavosh.', 29.00, 29, 'img/Products/32.jpg', 200.00, 0.00, 4.00, 70.00, 'Fermented Chardonnay grapes, sulfites (preservative 220), yeast', 'Gluten-Free Black Sesame Lavosh', 'A gluten-free twist on a CrunchyCravings classic. Crisp, nutty, and perfect for charcuterie boards or standalone snacking.', 'img/Recommended/rec_32.jpg', 31),
 (33, 'Gluten-Free Black Sesame Lavosh', 'A gluten-free twist on a CrunchyCravings classic. Crisp, nutty, and perfect for charcuterie boards or standalone snacking.', 8.95, 50, 'img/Products/33.jpg', 100.00, 5.00, 6.00, 9.00, 'Brown rice flour, tapioca starch, black sesame seeds, olive oil, sea salt, rosemary extract, baking powder (gluten-free)', '2020 Barossa Valley Shiraz', 'A bold, rich Shiraz pairing beautifully with our Garlic & Herb Lavosh. Notes of blackberry, spice, and dark chocolate.', 'img/Recommended/rec_33.jpg', 31);
 
 -- --------------------------------------------------------
@@ -479,13 +504,13 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `carts`
 --
 ALTER TABLE `carts`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=33;
 
 --
 -- AUTO_INCREMENT for table `cart_items`
 --
 ALTER TABLE `cart_items`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=51;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=60;
 
 --
 -- AUTO_INCREMENT for table `contactus`
@@ -503,13 +528,13 @@ ALTER TABLE `content_blocks`
 -- AUTO_INCREMENT for table `orders`
 --
 ALTER TABLE `orders`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT for table `order_items`
 --
 ALTER TABLE `order_items`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
 -- AUTO_INCREMENT for table `products`
