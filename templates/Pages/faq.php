@@ -34,7 +34,7 @@
     </h2>
     <div id="panelsStayOpen-collapseTwo" class="accordion-collapse collapse">
       <div class="accordion-body">
-        <button class> We make our all of our products fresh each day. We have chefs working from 4am preparing the fresh batch of crackers for the day. They do this by firstly mixing all of the relevant materials, for e.g. the flour, dough and sugar. We let is settle for around an hour, and then it is baked. They are prepared by 8:45am no weekdays and 9:45am on weekends ensuring customers have a fresh batch for the morning. We make a fresh batch every two hours to ensure customers later in the day still recieve fresh crackers.
+        <strong> We make our all of our products fresh each day. We have chefs working from 4am preparing the fresh batch of crackers for the day. They do this by firstly mixing all of the relevant materials, for e.g. the flour, dough and sugar. We let is settle for around an hour, and then it is baked. They are prepared by 8:45am no weekdays and 9:45am on weekends ensuring customers have a fresh batch for the morning. We make a fresh batch every two hours to ensure customers later in the day still recieve fresh crackers.
       </div>
     </div>
   </div>
