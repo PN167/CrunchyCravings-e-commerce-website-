@@ -6,6 +6,7 @@
  * @var float $subtotal
  */
 ?>
+<?php $this->setlayout('default');?>
 <div class="container py-5">
     <div class="row">
         <div class="col-md-8">
@@ -77,7 +78,7 @@
                         <h4 class="mb-0"><?= __('Customer Information') ?></h4>
                     </div>
                     <div class="card-body">
-                        <?= $this->Form->create($order) ?>
+                        <?= $this->Form->create($order, ['url' => ['action' => 'add'], 'id' => 'checkout-form']) ?>
                         <div class="mb-3">
                             <?= $this->Form->control('customer_name', [
                                 'class' => 'form-control',
@@ -103,6 +104,7 @@
                                 'label' => ['class' => 'form-label']
                             ]) ?>
                         </div>
+
                         <div class="mb-3">
                             <label class="form-label">Select Store Location for Pickup</label>
 
@@ -122,7 +124,13 @@
                                     <?php endforeach; ?>
                                 </div>
 
-                                <?= $this->Form->hidden('store_location_id', ['id' => 'store-location-id']) ?>
+                                <!-- Hidden field with required attribute -->
+                                <input type="hidden" name="store_location_id" id="store-location-id" required value="">
+
+                                <!-- Error message container -->
+                                <div id="store-location-error" class="invalid-feedback" style="display: none;">
+                                    Please select a store location
+                                </div>
                             </div>
                         </div>
 
@@ -130,8 +138,9 @@
                         <?= $this->Form->hidden('total_amount', ['value' => $subtotal]) ?>
 
                         <div class="d-grid gap-2">
-                            <?= $this->Form->button(__('Place Order'), [
-                                'class' => 'btn btn-primary btn-lg'
+                            <?= $this->Form->button(__('Proceed to Payment'), [
+                                'class' => 'btn btn-primary btn-lg',
+                                'id' => 'submit-btn'
                             ]) ?>
                         </div>
                         <?= $this->Form->end() ?>
@@ -180,13 +189,31 @@
     .dropdown-option:last-child {
         border-bottom: none !important;
     }
+
+    .is-invalid {
+        border-color: #dc3545 !important;
+    }
+
+    .invalid-feedback {
+        display: none;
+        width: 100%;
+        margin-top: 0.25rem;
+        font-size: 80%;
+        color: #dc3545;
+    }
 </style>
 
 <script>
     document.addEventListener('DOMContentLoaded', function() {
+        const form = document.getElementById('checkout-form');
         const header = document.getElementById('selected-store');
         const options = document.querySelector('.dropdown-options');
         const hiddenInput = document.getElementById('store-location-id');
+        const errorDiv = document.getElementById('store-location-error');
+        const submitBtn = document.getElementById('submit-btn');
+
+        // Set initial custom validity message
+        hiddenInput.setCustomValidity('Please select a store location');
 
         // Toggle dropdown when header is clicked
         header.addEventListener('click', function() {
@@ -214,12 +241,48 @@
                 // Update the hidden input value
                 hiddenInput.value = storeId;
 
+                // Clear any validation errors
+                hiddenInput.setCustomValidity('');
+                header.classList.remove('is-invalid');
+                errorDiv.style.display = 'none';
+
                 // Close the dropdown
                 options.style.display = 'none';
-
-                // Trigger validation if needed
-                hiddenInput.dispatchEvent(new Event('change'));
             });
+        });
+
+        // Form validation
+        form.addEventListener('submit', function(event) {
+            let isValid = true;
+
+            // Check if store location is selected
+            if (!hiddenInput.value || hiddenInput.value === '0' || hiddenInput.value === '') {
+                event.preventDefault();
+                isValid = false;
+
+                // Set custom validity message
+                hiddenInput.setCustomValidity('Please select a store location');
+
+                // Add error styling
+                header.classList.add('is-invalid');
+                header.style.borderColor = '#dc3545';
+                errorDiv.style.display = 'block';
+
+                // Scroll to the error
+                header.scrollIntoView({behavior: 'smooth'});
+            } else {
+                // Clear any validation message
+                hiddenInput.setCustomValidity('');
+            }
+
+            return isValid;
+        });
+
+        // When focusing on the dropdown header, show error if already attempted submission
+        header.addEventListener('focus', function() {
+            if (!hiddenInput.value && header.classList.contains('is-invalid')) {
+                errorDiv.style.display = 'block';
+            }
         });
     });
 </script>
