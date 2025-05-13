@@ -30,7 +30,8 @@ class OrdersController extends AppController
     public function index()
     {
         // Start with a base query
-        $query = $this->Orders->find();
+        $query = $this->Orders->find()
+            ->contain(['StoreLocations']); // Add this line to load related store locations
 
         // Search functionality
         $search = $this->request->getQuery('search');
@@ -254,6 +255,7 @@ class OrdersController extends AppController
             $order->payment_status = 'paid';
             $order->payment_id = $paymentIntent->id;
             $order->total_amount = $subtotal;
+            $order->store_location_id = $orderData['store_location_id'];
 
             if ($this->Orders->save($order)) {
                 // Save order items from cart items

@@ -81,7 +81,7 @@
                     <td><?= h($order->customer_name) ?></td>
                     <td><?= h($order->customer_email) ?></td>
                     <td><?= h($order->customer_phone) ?></td>
-                    <td><?= h($order->store_location) ?></td>
+                    <td><?= h($order->store_location->name) ?></td>
                     <td>$<?= $order->total_amount === null ? '' : $this->Number->format($order->total_amount) ?></td>
                     <td><?= h($order->created) ?></td>
                     <td>

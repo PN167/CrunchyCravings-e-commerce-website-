@@ -90,7 +90,8 @@ class OrdersTable extends Table
             ->allowEmptyString('total_amount');
         $validator
             ->integer('store_location_id')
-            ->allowEmptyString('store_location_id');
+            ->notEmptyString('store_location_id', 'Please select a store location')
+            ->greaterThan('store_location_id', 0, 'Please select a store location');
 
         return $validator;
     }
