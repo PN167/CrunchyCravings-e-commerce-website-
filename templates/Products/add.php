@@ -2,6 +2,8 @@
 /**
  * @var \App\View\AppView $this
  * @var \App\Model\Entity\Product $product
+ * @var array $productLabels
+ * @var array $allProducts
  */
 ?>
 <div class="row">
@@ -31,23 +33,16 @@
                     echo $this->Form->control('product_labels._ids', [
                         'type' => 'select',
                         'multiple' => 'checkbox',
-                        'options' => $productLabels, // List of labels from ProductLabels table
+                        'options' => $productLabels,
                         'label' => __('Select Labels')
                     ]);
-                ?>
 
-                <h5 class="mt-4"><?= __('Recommended Product (Optional)') ?></h5>
-                <?php
-                    echo $this->Form->control('recommended_product_name', [
-                        'label' => 'Recommended Product Name'
-                    ]);
-                    echo $this->Form->control('recommended_product_description', [
-                        'label' => 'Recommended Product Description',
-                        'type' => 'textarea'
-                    ]);
-                    echo $this->Form->control('recommended_product_image', [
-                        'type' => 'file',
-                        'label' => 'Upload Recommended Product Image'
+                    echo '<h5 class="mt-4">' . __('Recommended Product (Optional)') . '</h5>';
+                    echo $this->Form->control('recommended_product_id', [
+                        'label' => 'Select Recommended Product',
+                        'type' => 'select',
+                        'options' => $allProducts,
+                        'empty' => 'None'
                     ]);
                 ?>
             </fieldset>

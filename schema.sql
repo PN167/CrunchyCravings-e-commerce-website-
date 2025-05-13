@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost
--- Generation Time: May 10, 2025 at 12:01 PM
+-- Generation Time: May 13, 2025 at 03:19 AM
 -- Server version: 11.7.2-MariaDB
 -- PHP Version: 8.4.4
 
@@ -142,9 +142,14 @@ CREATE TABLE `content_blocks` (
 --
 
 INSERT INTO `content_blocks` (`id`, `parent`, `slug`, `label`, `description`, `type`, `value`, `previous_value`, `modified`) VALUES
-(1, 'global', 'website-title', 'Website Title', 'Shown on the home page, as well as any tabs in the users browser.', 'text', 'CrunchyCravings', 'ugie-cake/cakephp-content-blocks-example-app', '2025-05-10 11:55:57'),
-(2, 'global', 'logo', 'Logo', 'Shown in the centre of the home page, and also in the top corner of all administration pages.', 'image', NULL, NULL, '2025-05-10 11:43:52'),
-(3, 'home', 'copyright-message', 'Copyright Message', 'Copyright information shown at the bottom of the home page.', 'text', 'CrunchyCravings by Team 17', 'CrunchyCravings by Team 17', '2025-05-10 11:56:26');
+(4, 'global', 'website-title', 'Website Title', 'Your business name displayed in browser title.', 'text', 'CrunchyCravings', NULL, '2025-05-12 08:57:38'),
+(5, 'global', 'contact-phone', 'Contact Phone', 'Main contact phone number', 'text', '03 2323 2323', NULL, '2025-05-12 08:57:38'),
+(6, 'global', 'contact-email', 'Contact Email', 'Main contact email address', 'text', 'CrunchyCravings.Melb@gmail.com', NULL, '2025-05-12 09:02:37'),
+(7, 'global', 'address', 'Address', 'Physical address of your business', 'text', '3 CrunchyCravings Avenue, Toorak, 3142', NULL, '2025-05-12 08:57:38'),
+(8, 'global', 'social-facebook', 'Social Media - Facebook', 'Facebook URL', 'text', 'https://facebook.com/', NULL, '2025-05-12 08:57:38'),
+(9, 'global', 'social-instagram', 'Social Media - Instagram', 'Instagram URL', 'text', 'https://instagram.com/', NULL, '2025-05-12 08:57:38'),
+(10, 'global', 'footer-copyright', 'Footer Copyright Text', 'Copyright text for the footer', 'text', '© 2025 CrunchyCravings - By Team 17. All rights reserved.', NULL, '2025-05-12 08:57:38'),
+(11, 'global', 'footer-message', 'Footer Message', 'Your message displayed at the bottom of pages', 'text', 'Middle-eastern lavosh crafted with love', NULL, '2025-05-12 09:04:27');
 
 -- --------------------------------------------------------
 
@@ -178,7 +183,7 @@ CREATE TABLE `orders` (
   `customer_name` varchar(255) DEFAULT NULL,
   `customer_email` varchar(255) DEFAULT NULL,
   `customer_phone` varchar(50) DEFAULT NULL,
-  `order_status` enum('pending','confirmed','cancelled') DEFAULT 'pending',
+  `order_status` enum('pending','confirmed','completed','cancelled') DEFAULT 'pending',
   `total_amount` decimal(10,2) DEFAULT 0.00,
   `created` datetime DEFAULT current_timestamp(),
   `store_location_id` int(11) DEFAULT NULL
@@ -191,7 +196,8 @@ CREATE TABLE `orders` (
 INSERT INTO `orders` (`id`, `customer_name`, `customer_email`, `customer_phone`, `order_status`, `total_amount`, `created`, `store_location_id`) VALUES
 (1, 'Phong', 'john123@gmail.com', '0040404', 'pending', 89.95, '2025-05-09 12:12:02', NULL),
 (2, 'test', 'test@gmail.com', '01234', 'pending', 101.90, '2025-05-10 02:30:01', NULL),
-(3, 'test1', 'test1@gmail.com', '01234', 'pending', 23.90, '2025-05-10 02:42:25', NULL);
+(3, 'test1', 'test1@gmail.com', '01234', 'pending', 23.90, '2025-05-10 02:42:25', NULL),
+(4, 'Hunter Slattery', 'Hunterslattery3334@gmail.com', '0439450607', 'completed', 11.95, '2025-05-12 10:14:20', NULL);
 
 -- --------------------------------------------------------
 
@@ -217,7 +223,8 @@ INSERT INTO `order_items` (`id`, `order_id`, `product_id`, `product_name`, `pric
 (1, 1, 27, 'Celebration Hamper – Limited Edition', 89.95, 1, 89.95),
 (2, 2, 27, 'Celebration Hamper – Limited Edition', 89.95, 1, 89.95),
 (3, 2, 26, 'Garlic & Chilli Lavosh Bites', 11.95, 1, 11.95),
-(4, 3, 26, 'Garlic & Chilli Lavosh Bites', 11.95, 2, 23.90);
+(4, 3, 26, 'Garlic & Chilli Lavosh Bites', 11.95, 2, 23.90),
+(5, 4, 26, 'Garlic & Chilli Lavosh Bites', 11.95, 1, 11.95);
 
 -- --------------------------------------------------------
 
@@ -250,18 +257,27 @@ CREATE TABLE `products` (
   `protein` decimal(8,2) DEFAULT NULL,
   `fat` decimal(8,2) DEFAULT NULL,
   `sugars` decimal(8,2) DEFAULT NULL,
-  `ingredients` text DEFAULT NULL
+  `ingredients` text DEFAULT NULL,
+  `recommended_product_name` varchar(255) DEFAULT NULL,
+  `recommended_product_description` text DEFAULT NULL,
+  `recommended_product_image` varchar(255) DEFAULT NULL,
+  `recommended_product_id` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `products`
 --
 
-INSERT INTO `products` (`id`, `name`, `description`, `price`, `stock_quantity`, `image_url`, `energy`, `protein`, `fat`, `sugars`, `ingredients`) VALUES
-(25, 'Lavosh Crackers (Gluten-Free)', 'Crafted from a blend of ancient grains including buckwheat, quinoa, and sorghum, this gluten-free Lavosh offers a hearty crunch and nutty flavour — perfect for cheese boards and clean snacking.', 15.95, 100, 'img/Products/25.png', 600.00, 6.00, 5.00, 30.00, 'Buckwheat flour, sorghum flour, quinoa flakes, olive oil, sea salt'),
-(26, 'Garlic & Chilli Lavosh Bites', 'Bold and spicy Lavosh mini bites with a garlic-chilli kick. Great for snacking or pairing with cured meats.', 11.95, 1, 'img/Products/26.jpg', 600.00, 6.00, 10.00, 25.00, 'Bold and spicy Lavosh mini bites with a garlic-chilli kick. Great for snacking or pairing with cured meats.'),
-(27, 'Celebration Hamper – Limited Edition', 'An exclusive hamper featuring premium Lavosh, truffle dip, champagne mustard, and Belgian chocolate. Designed for life’s biggest moments.', 89.95, 0, 'img/Products/27.jpg', 5000.00, 40.00, 60.00, 100.00, 'Lavosh, dip, chocolate, mustard'),
-(28, 'Rosemary & Sea Salt Lavosh', 'Infused with aromatic rosemary and finished with a touch of sea salt. Perfect with soft cheeses and dips.', 14.95, 0, 'img/Products/28.jpg', 700.00, 5.00, 5.00, 40.00, 'Wheat flour, olive oil, rosemary, sea salt');
+INSERT INTO `products` (`id`, `name`, `description`, `price`, `stock_quantity`, `image_url`, `energy`, `protein`, `fat`, `sugars`, `ingredients`, `recommended_product_name`, `recommended_product_description`, `recommended_product_image`, `recommended_product_id`) VALUES
+(25, 'Lavosh Crackers (Gluten-Free)', 'Crafted from a blend of ancient grains including buckwheat, quinoa, and sorghum, this gluten-free Lavosh offers a hearty crunch and nutty flavour — perfect for cheese boards and clean snacking.', 15.95, 100, 'img/Products/25.jpg', 600.00, 6.00, 5.00, 30.00, 'Buckwheat flour, sorghum flour, quinoa flakes, olive oil, sea salt', '2022 Mornington Peninsula Chardonnay', 'A bright and crisp white wine with citrus and stone fruit notes — ideal with Sea Salt Lavosh and creamy dips.', 'img/Recommended/rec_25.jpg', 32),
+(26, 'Garlic & Chilli Lavosh Bites', 'Bold and spicy Lavosh mini bites with a garlic-chilli kick. Great for snacking or pairing with cured meats.', 11.95, 0, 'img/Products/26.jpg', 600.00, 6.00, 10.00, 25.00, 'Bold and spicy Lavosh mini bites with a garlic-chilli kick. Great for snacking or pairing with cured meats.', '2022 Mornington Peninsula Chardonnay', 'A bright and crisp white wine with citrus and stone fruit notes — ideal with Sea Salt Lavosh and creamy dips.', 'img/Recommended/rec_26.jpg', 32),
+(27, 'Celebration Hamper – Limited Edition', 'An exclusive hamper featuring premium Lavosh, truffle dip, champagne mustard, and Belgian chocolate. Designed for life’s biggest moments.', 89.95, 0, 'img/Products/27.jpg', 5000.00, 40.00, 60.00, 100.00, 'Lavosh, dip, chocolate, mustard', NULL, NULL, NULL, 34),
+(28, 'Rosemary & Sea Salt Lavosh', 'Infused with aromatic rosemary and finished with a touch of sea salt. Perfect with soft cheeses and dips.', 14.95, 0, 'img/Products/28.jpg', 700.00, 5.00, 5.00, 40.00, 'Wheat flour, olive oil, rosemary, sea salt', NULL, NULL, NULL, 32),
+(29, 'Lavosh Luxe Celebration Hamper', 'A premium gift box featuring our signature Sea Salt Lavosh, truffle dip, gourmet olives, and a bottle of Pinot Noir. Perfect for dinner parties or client gifts.', 79.95, 100, 'img/Products/29.jpg', 3000.00, 10.00, 15.00, 20.00, 'Sea Salt Lavosh, Truffle Dip, Kalamata Olives, 2021 Yarra Pinot Noir.', NULL, NULL, NULL, 0),
+(30, 'Mediterranean Indulgence Pack', 'Inspired by Middle Eastern flavours — includes Za\'atar Lavosh, smoked hummus, sundried tomato spread, and a semi-dry rosé.', 60.00, 100, 'img/Products/30.jpg', 2500.00, 9.00, 20.00, 30.00, 'Za\'atar Lavosh, Smoked Hummus, Tomato Relish, Rosé.', NULL, NULL, NULL, 26),
+(31, '2020 Barossa Valley Shiraz', 'A bold, rich Shiraz pairing beautifully with our Garlic & Herb Lavosh. Notes of blackberry, spice, and dark chocolate.', 34.00, 90, 'img/Products/31.jpg', 500.00, 5.00, 4.00, 10.00, 'Fermented Shiraz grapes, sulfites (preservative 220), French oak-aged tannins', NULL, NULL, NULL, 33),
+(32, '2022 Mornington Peninsula Chardonnay', 'A bright and crisp white wine with citrus and stone fruit notes — ideal with Sea Salt Lavosh.', 29.00, 30, 'img/Products/32.jpg', 200.00, 0.00, 4.00, 70.00, 'Fermented Chardonnay grapes, sulfites (preservative 220), yeast', 'Gluten-Free Black Sesame Lavosh', 'A gluten-free twist on a CrunchyCravings classic. Crisp, nutty, and perfect for charcuterie boards or standalone snacking.', 'img/Recommended/rec_32.jpg', 31),
+(33, 'Gluten-Free Black Sesame Lavosh', 'A gluten-free twist on a CrunchyCravings classic. Crisp, nutty, and perfect for charcuterie boards or standalone snacking.', 8.95, 50, 'img/Products/33.jpg', 100.00, 5.00, 6.00, 9.00, 'Brown rice flour, tapioca starch, black sesame seeds, olive oil, sea salt, rosemary extract, baking powder (gluten-free)', '2020 Barossa Valley Shiraz', 'A bold, rich Shiraz pairing beautifully with our Garlic & Herb Lavosh. Notes of blackberry, spice, and dark chocolate.', 'img/Recommended/rec_33.jpg', 31);
 
 -- --------------------------------------------------------
 
@@ -304,10 +320,16 @@ CREATE TABLE `product_label_associations` (
 
 INSERT INTO `product_label_associations` (`product_id`, `label_id`) VALUES
 (25, 1),
+(30, 1),
+(33, 1),
 (26, 2),
 (27, 2),
+(29, 2),
+(30, 2),
 (26, 4),
-(28, 4);
+(28, 4),
+(31, 4),
+(32, 4);
 
 -- --------------------------------------------------------
 
@@ -457,13 +479,13 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `carts`
 --
 ALTER TABLE `carts`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=26;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
 
 --
 -- AUTO_INCREMENT for table `cart_items`
 --
 ALTER TABLE `cart_items`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=50;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=51;
 
 --
 -- AUTO_INCREMENT for table `contactus`
@@ -475,25 +497,25 @@ ALTER TABLE `contactus`
 -- AUTO_INCREMENT for table `content_blocks`
 --
 ALTER TABLE `content_blocks`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
 --
 -- AUTO_INCREMENT for table `orders`
 --
 ALTER TABLE `orders`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `order_items`
 --
 ALTER TABLE `order_items`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `products`
 --
 ALTER TABLE `products`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=29;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=35;
 
 --
 -- AUTO_INCREMENT for table `product_labels`
