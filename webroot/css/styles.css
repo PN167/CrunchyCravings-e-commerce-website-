@@ -20,10 +20,39 @@ body {
 }
 
 .navbar-brand:hover,
-.nav-link:hover,
-.top-nav-links:hover {
-    transform: translateY(-2.5px);
+.navbar-brand:focus {
+    filter: brightness(2.5);
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+    transition: all 1s ease;
 }
+
+.nav-item {
+    text-decoration: none;
+    position: relative;
+    display: inline-block;
+    overflow: visible;
+}
+
+.nav-item::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0;
+    height: 2px;
+    background: #2D2D2D;
+    transition: width 0.3s ease;
+}
+
+.nav-item:hover::after,
+.nav-item:focus::after {
+    width: 100%;
+}
+
+.nav-item.dropdown::after {
+    display: none;
+}
+
 
 /* Buttons */
 .btn {
@@ -99,15 +128,12 @@ body {
     color: #FFFFFF;
 }
 
-.footer a {
-    color: #FFFFFF;
-}
-
 .footer .social-icon {
     font-size: 1.5rem;
     margin: 0 0.7rem;
     display: inline-block;
     transition: transform 0.3s;
+    color: #FFFFFF;
 }
 
 .footer .social-icon:hover {

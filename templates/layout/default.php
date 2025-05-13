@@ -46,7 +46,7 @@ $cakeDescription = $this->ContentBlock->text('website-title'); ?>
 <nav class="navbar navbar-expand-lg nav-custom-bg py-1">
     <div class="container">
         <?= $this->Html->link(
-            '<span class="fw-bolder text-danger-emphasis fs-1">Crunchy</span><span class="fw-bolder text-black fs-1">Cravings</span>',
+            '<span class="fw-bolder text-danger-emphasis fs-2">Crunchy</span><span class="fw-bolder text-black fs-2">Cravings</span>',
             url: ['controller' => 'Pages', 'action' => 'index'],
             options: [
                 'escape' => false,
@@ -54,10 +54,10 @@ $cakeDescription = $this->ContentBlock->text('website-title'); ?>
             ],
         ); ?>
 
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
-                aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span>
-        </button>
+<!--        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"-->
+<!--                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"-->
+<!--                aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span>-->
+<!--        </button>-->
 
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
             <ul class="navbar-nav ms-auto mb-3 mb-lg-0 fw-bolder" style="font-size: medium; padding-top: 10px;">
@@ -118,37 +118,35 @@ $cakeDescription = $this->ContentBlock->text('website-title'); ?>
 
                 <?php if ($this->Identity->isLoggedIn()) : ?>
                 <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle"
-                       href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                        <i class="fa-solid fa-circle-user"></i>
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fa-solid fa-circle-user"></i> Profile
                     </a>
 
-                    <ul class="dropdown-menu dropdown-menu-bright mx-4" style="min-width: 150px">
+                    <ul class="dropdown-menu" style="min-width: 150px">
 
-                            <li class="nav-item">
+                        <li class="nav-item" style="font-size:small; padding-left: 5px">
                                 <?= $this->Html->link(
                                     '<i class="fa-solid fa-table-columns"></i> Dashboard',
                                     ['controller' => 'Dashboard', 'action' => 'index'],
-                                    ['class' => 'nav-link',
-                                        'style' => 'font-size:small; margin: 0 auto; padding-left: 10px',
-                                    'escape' => false],
+                                    ['class' => 'nav-link', 'escape' => false],
                                 );?>
-                            </li>
-
-                            <li class="nav-item" style="font-size:small; margin: 0 auto; padding-left: 5px">
-                                <?= $this->Html->link('<i class="fa-solid fa-right-from-bracket"></i>
-                                    Logout
-                                    ', ['controller' => 'Auth', 'action' => 'logout'], ['class' => 'nav-link','escape' => false]);
-                                ?>
-                            </li>
+                        </li>
+                        <br>
+                        <li class="nav-item" style="font-size:small; padding-left: 5px">
+                            <?= $this->Html->link(
+                                '<i class="fa-solid fa-right-from-bracket"></i> Logout
+                                    ', ['controller' => 'Auth', 'action' => 'logout'],
+                                    ['class' => 'nav-link','escape' => false]);
+                            ?>
+                        </li>
 
                 <?php else : ?>
-                            <li class="nav-item">
-                                <a class="nav-link" aria-current="page"
-                                   href="<?= $this->Url->build(['controller' => 'Auth', 'action' => 'Login']) ?>">
-                                    <i class="fa-solid fa-right-to-bracket"></i> Login
-                                </a>
-                            </li>
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page"
+                           href="<?= $this->Url->build(['controller' => 'Auth', 'action' => 'Login']) ?>">
+                            <i class="fa-solid fa-right-to-bracket"></i> Login
+                        </a>
+                    </li>
                 <?php endif ?>
                     </ul>
                 </li>
@@ -166,7 +164,7 @@ $cakeDescription = $this->ContentBlock->text('website-title'); ?>
     </div>
 </main>
 
-<footer class="footer bg-dark">
+<footer class="footer">
     <div class="container mt-3">
         <div class="row justify-content-center">
             <div class="col-md-4">
