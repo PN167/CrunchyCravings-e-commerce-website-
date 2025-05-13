@@ -29,12 +29,12 @@
   <div class="accordion-item">
     <h2 class="accordion-header">
       <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseTwo" aria-expanded="false" aria-controls="panelsStayOpen-collapseTwo">
-        Accordion Item #2
+        How are the crackers made?
       </button>
     </h2>
     <div id="panelsStayOpen-collapseTwo" class="accordion-collapse collapse">
       <div class="accordion-body">
-        <strong>This is the second item’s accordion body.</strong> It is hidden by default, until the collapse plugin adds the appropriate classes that we use to style each element. These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables. It’s also worth noting that just about any HTML can go within the <code>.accordion-body</code>, though the transition does limit overflow.
+        <strong> We make our all of our products fresh each day. We have chefs working from 4am preparing the fresh batch of crackers for the day. They do this by firstly mixing all of the relevant materials, for e.g. the flour, dough and sugar. We let is settle for around an hour, and then it is baked. They are prepared by 8:45am no weekdays and 9:45am on weekends ensuring customers have a fresh batch for the morning. We make a fresh batch every two hours to ensure customers later in the day still recieve fresh crackers.
       </div>
     </div>
   </div>
