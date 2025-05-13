@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost
--- Generation Time: May 13, 2025 at 07:40 AM
+-- Generation Time: May 13, 2025 at 08:54 AM
 -- Server version: 11.7.2-MariaDB
 -- PHP Version: 8.4.4
 
@@ -45,7 +45,8 @@ INSERT INTO `carts` (`id`, `session_id`, `created`) VALUES
                                                         (20, 'c1ac015b8a1777b4ed95bdbb8aa15747', '2025-05-08 01:45:46'),
                                                         (21, 'f0fad869c038d8b4ac2d424d41622653', '2025-05-08 02:10:37'),
                                                         (22, 'acaffc1338c9f40bc7d1aa24a70afa93', '2025-05-09 10:54:06'),
-                                                        (27, '15db7a94b756bd4b73b9f39d5b724029', '2025-05-13 06:34:10');
+                                                        (27, '15db7a94b756bd4b73b9f39d5b724029', '2025-05-13 06:34:10'),
+                                                        (35, '60be8fc9f9c1aadc9375fb7cebac215b', '2025-05-13 07:57:26');
 
 -- --------------------------------------------------------
 
@@ -92,7 +93,8 @@ INSERT INTO `cart_items` (`id`, `cart_id`, `product_id`, `quantity`) VALUES
                                                                          (41, 20, 27, 1),
                                                                          (44, 21, 26, 2),
                                                                          (45, 22, 27, 1),
-                                                                         (51, 27, 25, 1);
+                                                                         (51, 27, 25, 1),
+                                                                         (70, 35, 25, 10);
 
 -- --------------------------------------------------------
 
@@ -207,7 +209,9 @@ INSERT INTO `orders` (`id`, `customer_name`, `customer_email`, `customer_phone`,
 (6, 'fdsa', 'fda@gmail.com', '123', 'pending', 15.95, '2025-05-13 07:13:47', NULL, 'paid', 'pi_3ROD24RkYMuxkHOM0HvUEgdg', 'ORD-6822f1191f746'),
 (7, 'fdsa', 'fdsa@gmail.com', '123', 'pending', 95.90, '2025-05-13 07:21:59', NULL, 'paid', 'pi_3RODA0RkYMuxkHOM0m1Ep2IC', 'ORD-6822f304e3981'),
 (8, 'fas', 'fdsa@gmail.com', '1234', 'pending', 44.95, '2025-05-13 07:25:28', NULL, 'paid', 'pi_3RODDNRkYMuxkHOM0olk08mU', 'ORD-6822f3d181b5c'),
-(9, 'fdsa', 'fdsa@gmail.com', '123', 'pending', 95.90, '2025-05-13 07:33:37', NULL, 'paid', 'pi_3RODLGRkYMuxkHOM1oYNCWPr', 'ORD-6822f5bfb960c');
+(9, 'fdsa', 'fdsa@gmail.com', '123', 'pending', 95.90, '2025-05-13 07:33:37', NULL, 'paid', 'pi_3RODLGRkYMuxkHOM1oYNCWPr', 'ORD-6822f5bfb960c'),
+(10, 'fda', 'fda@gmail.com', '1234', 'pending', 75.95, '2025-05-13 07:44:48', NULL, 'paid', 'pi_3RODW5RkYMuxkHOM19YiN6Ru', 'ORD-6822f85cd44b8'),
+(11, 'fdaf', 'fdsa@gmail.com', '1234', 'pending', 15.95, '2025-05-13 07:54:18', 3, 'paid', 'pi_3RODfHRkYMuxkHOM0c8Tzecx', 'ORD-6822fa95335fb');
 
 -- --------------------------------------------------------
 
@@ -242,7 +246,10 @@ INSERT INTO `order_items` (`id`, `order_id`, `product_id`, `product_name`, `pric
 (10, 8, 25, 'Lavosh Crackers (Gluten-Free)', 15.95, 1, 15.95),
 (11, 8, 32, '2022 Mornington Peninsula Chardonnay', 29.00, 1, 29.00),
 (12, 9, 25, 'Lavosh Crackers (Gluten-Free)', 15.95, 1, 15.95),
-(13, 9, 29, 'Lavosh Luxe Celebration Hamper', 79.95, 1, 79.95);
+(13, 9, 29, 'Lavosh Luxe Celebration Hamper', 79.95, 1, 79.95),
+(14, 10, 25, 'Lavosh Crackers (Gluten-Free)', 15.95, 1, 15.95),
+(15, 10, 30, 'Mediterranean Indulgence Pack', 60.00, 1, 60.00),
+(16, 11, 25, 'Lavosh Crackers (Gluten-Free)', 15.95, 1, 15.95);
 
 -- --------------------------------------------------------
 
@@ -294,12 +301,12 @@ CREATE TABLE `products` (
 --
 
 INSERT INTO `products` (`id`, `name`, `description`, `price`, `stock_quantity`, `image_url`, `energy`, `protein`, `fat`, `sugars`, `ingredients`, `recommended_product_name`, `recommended_product_description`, `recommended_product_image`, `recommended_product_id`) VALUES
-(25, 'Lavosh Crackers (Gluten-Free)', 'Crafted from a blend of ancient grains including buckwheat, quinoa, and sorghum, this gluten-free Lavosh offers a hearty crunch and nutty flavour — perfect for cheese boards and clean snacking.', 15.95, 95, 'img/Products/25.jpg', 600.00, 6.00, 5.00, 30.00, 'Buckwheat flour, sorghum flour, quinoa flakes, olive oil, sea salt', '2022 Mornington Peninsula Chardonnay', 'A bright and crisp white wine with citrus and stone fruit notes — ideal with Sea Salt Lavosh and creamy dips.', 'img/Recommended/rec_25.jpg', 32),
+(25, 'Lavosh Crackers (Gluten-Free)', 'Crafted from a blend of ancient grains including buckwheat, quinoa, and sorghum, this gluten-free Lavosh offers a hearty crunch and nutty flavour — perfect for cheese boards and clean snacking.', 15.95, 93, 'img/Products/25.jpg', 600.00, 6.00, 5.00, 30.00, 'Buckwheat flour, sorghum flour, quinoa flakes, olive oil, sea salt', '2022 Mornington Peninsula Chardonnay', 'A bright and crisp white wine with citrus and stone fruit notes — ideal with Sea Salt Lavosh and creamy dips.', 'img/Recommended/rec_25.jpg', 32),
 (26, 'Garlic & Chilli Lavosh Bites', 'Bold and spicy Lavosh mini bites with a garlic-chilli kick. Great for snacking or pairing with cured meats.', 11.95, 0, 'img/Products/26.jpg', 600.00, 6.00, 10.00, 25.00, 'Bold and spicy Lavosh mini bites with a garlic-chilli kick. Great for snacking or pairing with cured meats.', '2022 Mornington Peninsula Chardonnay', 'A bright and crisp white wine with citrus and stone fruit notes — ideal with Sea Salt Lavosh and creamy dips.', 'img/Recommended/rec_26.jpg', 32),
 (27, 'Celebration Hamper – Limited Edition', 'An exclusive hamper featuring premium Lavosh, truffle dip, champagne mustard, and Belgian chocolate. Designed for life’s biggest moments.', 89.95, 0, 'img/Products/27.jpg', 5000.00, 40.00, 60.00, 100.00, 'Lavosh, dip, chocolate, mustard', NULL, NULL, NULL, 34),
 (28, 'Rosemary & Sea Salt Lavosh', 'Infused with aromatic rosemary and finished with a touch of sea salt. Perfect with soft cheeses and dips.', 14.95, 0, 'img/Products/28.jpg', 700.00, 5.00, 5.00, 40.00, 'Wheat flour, olive oil, rosemary, sea salt', NULL, NULL, NULL, 32),
 (29, 'Lavosh Luxe Celebration Hamper', 'A premium gift box featuring our signature Sea Salt Lavosh, truffle dip, gourmet olives, and a bottle of Pinot Noir. Perfect for dinner parties or client gifts.', 79.95, 98, 'img/Products/29.jpg', 3000.00, 10.00, 15.00, 20.00, 'Sea Salt Lavosh, Truffle Dip, Kalamata Olives, 2021 Yarra Pinot Noir.', NULL, NULL, NULL, 0),
-(30, 'Mediterranean Indulgence Pack', 'Inspired by Middle Eastern flavours — includes Za\'atar Lavosh, smoked hummus, sundried tomato spread, and a semi-dry rosé.', 60.00, 100, 'img/Products/30.jpg', 2500.00, 9.00, 20.00, 30.00, 'Za\'atar Lavosh, Smoked Hummus, Tomato Relish, Rosé.', NULL, NULL, NULL, 26),
+(30, 'Mediterranean Indulgence Pack', 'Inspired by Middle Eastern flavours — includes Za\'atar Lavosh, smoked hummus, sundried tomato spread, and a semi-dry rosé.', 60.00, 99, 'img/Products/30.jpg', 2500.00, 9.00, 20.00, 30.00, 'Za\'atar Lavosh, Smoked Hummus, Tomato Relish, Rosé.', NULL, NULL, NULL, 26),
 (31, '2020 Barossa Valley Shiraz', 'A bold, rich Shiraz pairing beautifully with our Garlic & Herb Lavosh. Notes of blackberry, spice, and dark chocolate.', 34.00, 90, 'img/Products/31.jpg', 500.00, 5.00, 4.00, 10.00, 'Fermented Shiraz grapes, sulfites (preservative 220), French oak-aged tannins', NULL, NULL, NULL, 33),
 (32, '2022 Mornington Peninsula Chardonnay', 'A bright and crisp white wine with citrus and stone fruit notes — ideal with Sea Salt Lavosh.', 29.00, 29, 'img/Products/32.jpg', 200.00, 0.00, 4.00, 70.00, 'Fermented Chardonnay grapes, sulfites (preservative 220), yeast', 'Gluten-Free Black Sesame Lavosh', 'A gluten-free twist on a CrunchyCravings classic. Crisp, nutty, and perfect for charcuterie boards or standalone snacking.', 'img/Recommended/rec_32.jpg', 31),
 (33, 'Gluten-Free Black Sesame Lavosh', 'A gluten-free twist on a CrunchyCravings classic. Crisp, nutty, and perfect for charcuterie boards or standalone snacking.', 8.95, 50, 'img/Products/33.jpg', 100.00, 5.00, 6.00, 9.00, 'Brown rice flour, tapioca starch, black sesame seeds, olive oil, sea salt, rosemary extract, baking powder (gluten-free)', '2020 Barossa Valley Shiraz', 'A bold, rich Shiraz pairing beautifully with our Garlic & Herb Lavosh. Notes of blackberry, spice, and dark chocolate.', 'img/Recommended/rec_33.jpg', 31);
@@ -504,13 +511,13 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `carts`
 --
 ALTER TABLE `carts`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=33;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=36;
 
 --
 -- AUTO_INCREMENT for table `cart_items`
 --
 ALTER TABLE `cart_items`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=60;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=71;
 
 --
 -- AUTO_INCREMENT for table `contactus`
@@ -528,13 +535,13 @@ ALTER TABLE `content_blocks`
 -- AUTO_INCREMENT for table `orders`
 --
 ALTER TABLE `orders`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
 --
 -- AUTO_INCREMENT for table `order_items`
 --
 ALTER TABLE `order_items`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
 
 --
 -- AUTO_INCREMENT for table `products`
