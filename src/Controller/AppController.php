@@ -45,8 +45,8 @@ class AppController extends Controller
         $this->loadComponent('Authentication.Authentication');
         $this->loadComponent('Recaptcha.Recaptcha', [
             'enable' => true,     // true/false
-            'sitekey' => '6LfVoPwqAAAAAATJrgqW7ItKb8MwRQSuUeHvfkFL',
-            'secret' => '6LfVoPwqAAAAAMGQ-abowUvgfCWPCH1pSqhhXrEG',
+            'sitekey' => '6LdfoB4rAAAAAH2bloP1oEJJs-lutm1DxyOyCLjj',
+            'secret' => '6LdfoB4rAAAAAGTPNi0ixaJFlt4j7V3-PNeoVkG5',
             'type' => 'image',  // image/audio
             'theme' => 'light', // light/dark
             'lang' => 'en', // default 'en'
