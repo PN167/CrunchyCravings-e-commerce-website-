@@ -34,19 +34,19 @@
     </h2>
     <div id="panelsStayOpen-collapseTwo" class="accordion-collapse collapse">
       <div class="accordion-body">
-        <strong> We make our all of our products fresh each day. We have chefs working from 4am preparing the fresh batch of crackers for the day. They do this by firstly mixing all of the relevant materials, for e.g. the flour, dough and sugar. We let is settle for around an hour, and then it is baked. They are prepared by 8:45am no weekdays and 9:45am on weekends ensuring customers have a fresh batch for the morning. We make a fresh batch every two hours to ensure customers later in the day still recieve fresh crackers
+        <strong> We make our all of our products fresh each day. We have chefs working from 4am preparing the fresh batch of crackers for the day. They do this by firstly mixing all of the relevant materials, for e.g. the flour, dough and sugar. We let is settle for around an hour, and then it is baked. They are prepared by 8:45am no weekdays and 9:45am on weekends ensuring customers have a fresh batch for the morning. We make a fresh batch every two hours to ensure
       </div>
     </div>
   </div>
   <div class="accordion-item">
     <h2 class="accordion-header">
       <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseThree" aria-expanded="false" aria-controls="panelsStayOpen-collapseThree">
-        Accordion Item #3
+        Do you do online payments?
       </button>
     </h2>
     <div id="panelsStayOpen-collapseThree" class="accordion-collapse collapse">
       <div class="accordion-body">
-        <strong>This is the third item’s accordion body.</strong> It is hidden by default, until the collapse plugin adds the appropriate classes that we use to style each element. These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables. It’s also worth noting that just about any HTML can go within the <code>.accordion-body</code>, though the transition does limit overflow.
+        <strong> Yes we do! We have a fully secure online payment system where you can browse, view, select and ultimately pay for the crackers. Once you pay for a product you selected, it will be available for pick up in our selected stores!
       </div>
     </div>
   </div>
