@@ -21,6 +21,10 @@
                     <td><?= h($order->customer_phone) ?></td>
                 </tr>
                 <tr>
+                    <th><?= __('Store Location') ?></th>
+                    <td><?= $order->store_location ? h($order->store_location->name) : 'N/A' ?></td>
+                </tr>
+                <tr>
                     <th><?= __('Order Status') ?></th>
                     <td>
                         <?= $this->Form->create($order, ['url' => ['action' => 'edit', $order->id]]) ?>

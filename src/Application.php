@@ -59,6 +59,9 @@ class Application extends BaseApplication implements AuthenticationServiceProvid
         $this->addPlugin('Bake');
 //        $this->addPlugin('ContentBlocks');
         $this->addPlugin('Migrations');
+        if (file_exists(CONFIG . 'stripe.php')) {
+            Configure::load('stripe', 'default');
+        }
         if (PHP_SAPI !== 'cli') {
             FactoryLocator::add(
                 'Table',
