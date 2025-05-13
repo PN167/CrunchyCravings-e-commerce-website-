@@ -9,6 +9,7 @@
 
     <div class="column column-80">
         <div class="contactus view content fs-2">
+            <h3><?= __('Messages') ?></h3>
             <table>
                 <tr>
                     <th><?= __('Name') ?></th>
@@ -38,7 +39,7 @@
             <fieldset>
                 <?php
                 echo $this->Form->control('is_read', [
-                    'label' => 'Mark as Read',
+                    'label' => 'Mark as Contacted',
                     'type' => 'checkbox',
                     'checked' => $contactus->is_read
                 ]);

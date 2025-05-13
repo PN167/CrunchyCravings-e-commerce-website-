@@ -11,31 +11,31 @@
         <table>
             <thead>
                 <tr>
-                    <th><?= $this->Paginator->sort('id') ?></th>
                     <th><?= $this->Paginator->sort('label_name') ?></th>
-                    <th><?= $this->Paginator->sort('created') ?></th>
-                    <th><?= $this->Paginator->sort('modified') ?></th>
+                    <th><?= $this->Paginator->sort('label_description','Description') ?></th>
                     <th class="actions"><?= __('Actions') ?></th>
                 </tr>
             </thead>
             <tbody>
                 <?php foreach ($productLabels as $productLabel): ?>
                 <tr>
-                    <td><?= $this->Number->format($productLabel->id) ?></td>
                     <td><?= h($productLabel->label_name) ?></td>
-                    <td><?= h($productLabel->created) ?></td>
-                    <td><?= h($productLabel->modified) ?></td>
+                    <td><?= h($productLabel->label_description) ?></td>
                     <td class="actions">
-                        <?= $this->Html->link(__('View'), ['action' => 'view', $productLabel->id]) ?>
-                        <?= $this->Html->link(__('Edit'), ['action' => 'edit', $productLabel->id]) ?>
-                        <?= $this->Form->postLink(
-                            __('Delete'),
-                            ['action' => 'delete', $productLabel->id],
-                            [
-                                'method' => 'delete',
-                                'confirm' => __('Are you sure you want to delete # {0}?', $productLabel->id),
-                            ]
-                        ) ?>
+                        <div class="hr-between-buttons">
+                            <?= $this->Html->link(__('Edit'), ['action' => 'edit', $productLabel->id], [
+                                'class' => 'button button-clear view-details fs-4'
+                            ]) ?>
+                            <?= $this->Form->postLink(
+                                __('Delete'),
+                                ['action' => 'delete', $productLabel->id],
+                                [
+                                    'class' => 'button button-clear delete fs-4',
+                                    'method' => 'delete',
+                                    'confirm' => __('Are you sure you want to delete this label: {0}?', $productLabel->label_name),
+                                ]
+                            ) ?>
+                        </div>
                     </td>
                 </tr>
                 <?php endforeach; ?>

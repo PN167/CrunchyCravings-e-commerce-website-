@@ -39,5 +39,11 @@ class AppView extends View
     {
         $this->loadHelper('Authentication.Identity');
         $this->loadHelper('ContentBlocks.ContentBlock');
+        $request = $this->getRequest();
+
+        if ($request->getParam('plugin') === 'ContentBlocks') {
+            // Set a custom layout for the ContentBlocks plugin
+            $this->setLayout('admin'); // Use your custom admin layout
+        }
     }
 }
