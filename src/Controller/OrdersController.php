@@ -168,7 +168,7 @@ class OrdersController extends AppController
         }
 
         // Initialize Stripe with your API key
-        Stripe::setApiKey('sk_test_51ROAN2RkYMuxkHOMWrdArVLPnWAA1ojZDnsrx2I3O2KIrLkH7IT5QDO7rilDyCaSqQdQYaWRy8iOZW2KOtD3wdfn00WZnnG0BM');
+        Stripe::setApiKey('sk_test_51ROCYl4ZX5OIuwQNE1oDXiFBPmkp4i445vIX3vqU16DH7Mp7mp1MshlakTtygg8zAGpndbEpfmM8PQJJNGRulUH700sb8Y2xMS');
 
         // Format line items for Stripe
         $lineItems = [
@@ -236,7 +236,7 @@ class OrdersController extends AppController
         }
 
         // Initialize Stripe with your API key
-        Stripe::setApiKey('sk_test_51ROAN2RkYMuxkHOMWrdArVLPnWAA1ojZDnsrx2I3O2KIrLkH7IT5QDO7rilDyCaSqQdQYaWRy8iOZW2KOtD3wdfn00WZnnG0BM');
+        Stripe::setApiKey('sk_test_51ROCYl4ZX5OIuwQNE1oDXiFBPmkp4i445vIX3vqU16DH7Mp7mp1MshlakTtygg8zAGpndbEpfmM8PQJJNGRulUH700sb8Y2xMS');
 
         // Verify the payment with Stripe
         try {
