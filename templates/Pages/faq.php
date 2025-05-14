@@ -63,72 +63,72 @@
   <div class="accordion-item">
   <h2 class="accordion-header">
       <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseFive" aria-expanded="false" aria-controls="panelsStayOpen-collapseFive">
-        Are there any Side which CrunchyCraving's Supply?
+        Are there any sides which CrunchyCraving's Supply?
       </button>
     </h2>
     <div id="panelsStayOpen-collapseFive" class="accordion-collapse collapse">
       <div class="accordion-body">
-         While we don't offer sides as a product, for major events such as birthdays, weddings and corporate meetings sides can be organised depending on factors such as the notice which is given, and types of sides you want. Note it is not guaranteed  
+         While we don't offer different snacks as a product, we do offer wine to pair with our crackers. For major events such as birthdays, weddings and corporate meetings sides can be organised depending on factors such as the notice which is given, and types of sides you want. Note it is not guaranteed  
       </div>
     </div>
     <div>
     <div class="accordion-item">
     <h2 class="accordion-header">
       <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseSix" aria-expanded="false" aria-controls="panelsStayOpen-collapseSix">
-        WRITE QUESTION HERE CASSIE PLEASE
+        Do your crackers contain any allergens?
       </button>
     </h2>
     <div id="panelsStayOpen-collapseSix" class="accordion-collapse collapse">
       <div class="accordion-body">
-         WRITE RESPONSE QUESTION HERE CASSIE PLEASE
+         Allergen information is listed on each product page. We’re committed to transparency and clearly label ingredients like gluten, dairy, and nuts where applicable.
       </div>
     </div>
     <div>
     <div class="accordion-item">
     <h2 class="accordion-header">
       <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseSeven" aria-expanded="false" aria-controls="panelsStayOpen-collapseSeven">
-        WRITE QUESTION HERE CASSIE PLEASE
+        Do you offer gift packaging or custom orders?
       </button>
     </h2>
     <div id="panelsStayOpen-collapseSeven" class="accordion-collapse collapse">
       <div class="accordion-body">
-         WRITE RESPONSE HERE CASSIE PLEASE
+        We do! You can add gift packaging at checkout. For larger or custom orders (e.g. events, corporate gifts), please contact us via the wholesale enquiry option.
       </div>
     </div>
     <div>
     <div class="accordion-item">
     <h2 class="accordion-header">
       <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseEight" aria-expanded="false" aria-controls="panelsStayOpen-collapseEight">
-        WRITE QUESTION HERE CASSIE PLEASE
+        Where can I find nutritional information for your products?
       </button>
     </h2>
     <div id="panelsStayOpen-collapseEight" class="accordion-collapse collapse">
       <div class="accordion-body">
-         WRITE RESPONSE HERE CASSIE PLEASE 
+         Nutritional information is included on individual product pages. If you need more details, feel free to reach out — we’re happy to help.
       </div>
     </div>
     <div>
     <div class="accordion-item">
     <h2 class="accordion-header">
       <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseNine" aria-expanded="false" aria-controls="panelsStayOpen-collapseNine">
-        WRITE QUESTION HERE CASSIE PLEASE
+        I submitted an enquiry. When will I hear back?
       </button>
     </h2>
     <div id="panelsStayOpen-collapseNine" class="accordion-collapse collapse">
       <div class="accordion-body">
-         WRITE RESPONSE HERE CASSIE PLEASE
+         Our admin teams aims to respond to all enquiries within 1-4 business days. Please be paitent during holiday peak times.
       </div>
     </div>
     <div>
     <div class="accordion-item">
     <h2 class="accordion-header">
       <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseTen" aria-expanded="false" aria-controls="panelsStayOpen-collapseTen">
-        WRITE THE FINAL QUESTION HERE CASSIE PLEASE
+        How do I know if an item is in stock?
       </button>
     </h2>
     <div id="panelsStayOpen-collapseTen" class="accordion-collapse collapse">
       <div class="accordion-body">
-         WRITE THE FINAL RESPONSE HERE CASSIE PLEASE
+         Our website displays real-time stock updates, so you can see what's available before placing your order. If anything changes, we’ll notify you promptly.
       </div>
     </div>
     <div>
