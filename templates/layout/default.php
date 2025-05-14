@@ -171,10 +171,15 @@ $cakeDescription = $this->ContentBlock->text('website-title'); ?>
                 <p><i class="fa-solid fa-location-dot me-2"></i> <?= $this->ContentBlock->text('address'); ?></p>
                 <p><i class="fa-solid fa-phone me-2"></i> <?= $this->ContentBlock->text('contact-phone'); ?></p>
                 <p><i class="fa-solid fa-envelope me-2"></i> <?= $this->ContentBlock->text('contact-email'); ?></p>
+                <p>
+                    <i class="fa-solid fa-clock me-2"></i>
+                    Mon–Fri: 9:00 AM – 5:00 PM
+                    Sat: 10:00 AM – 4:00 PM
+                </p>
             </div>
             <div class="col-lg-4 text-center">
                 <h3>CrunchyCravings</h3>
-                <p class="fs-5"><?= $this->ContentBlock->text('footer-message'); ?></p>
+                <p><?= $this->ContentBlock->text('footer-message'); ?></p>
             </div>
             <div class="col-lg-4 text-md-end">
                 <div class="fs-3">
