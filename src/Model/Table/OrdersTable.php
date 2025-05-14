@@ -50,6 +50,10 @@ class OrdersTable extends Table
         $this->hasMany('OrderItems', [
             'foreignKey' => 'order_id',
         ]);
+        $this->belongsTo('StoreLocations', [
+            'foreignKey' => 'store_location_id',
+            'joinType' => 'LEFT',  // Use LEFT JOIN to keep orders without a store location
+        ]);
     }
 
     /**
@@ -84,6 +88,10 @@ class OrdersTable extends Table
         $validator
             ->decimal('total_amount')
             ->allowEmptyString('total_amount');
+        $validator
+            ->integer('store_location_id')
+            ->notEmptyString('store_location_id', 'Please select a store location')
+            ->greaterThan('store_location_id', 0, 'Please select a store location');
 
         return $validator;
     }
