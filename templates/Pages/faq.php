@@ -75,60 +75,60 @@
     <div class="accordion-item">
     <h2 class="accordion-header">
       <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseSix" aria-expanded="false" aria-controls="panelsStayOpen-collapseSix">
-        WRITE THE QUESTION HERE CASSIE
+        WRITE QUESTION HERE CASSIE PLEASE
       </button>
     </h2>
     <div id="panelsStayOpen-collapseSix" class="accordion-collapse collapse">
       <div class="accordion-body">
-         WRITE THE RESPONSE TO THE QUESTION HERE CASSIE
+         WRITE RESPONSE QUESTION HERE CASSIE PLEASE
       </div>
     </div>
     <div>
     <div class="accordion-item">
     <h2 class="accordion-header">
       <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseSeven" aria-expanded="false" aria-controls="panelsStayOpen-collapseSeven">
-        WRITE RESPONSE HERE CASSIE
+        WRITE QUESTION HERE CASSIE PLEASE
       </button>
     </h2>
     <div id="panelsStayOpen-collapseSeven" class="accordion-collapse collapse">
       <div class="accordion-body">
-         WRITE QUESTION HERE CASSIE  
+         WRITE RESPONSE HERE CASSIE PLEASE
       </div>
     </div>
     <div>
     <div class="accordion-item">
     <h2 class="accordion-header">
       <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseEight" aria-expanded="false" aria-controls="panelsStayOpen-collapseEight">
-        WRITE RESPONSE HERE CASSIE
+        WRITE QUESTION HERE CASSIE PLEASE
       </button>
     </h2>
     <div id="panelsStayOpen-collapseEight" class="accordion-collapse collapse">
       <div class="accordion-body">
-         WRITE QUESTION HERE CASSIE  
+         WRITE RESPONSE HERE CASSIE PLEASE 
       </div>
     </div>
     <div>
     <div class="accordion-item">
     <h2 class="accordion-header">
       <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseNine" aria-expanded="false" aria-controls="panelsStayOpen-collapseNine">
-        WRITE RESPONSE HERE CASSIE
+        WRITE QUESTION HERE CASSIE PLEASE
       </button>
     </h2>
     <div id="panelsStayOpen-collapseNine" class="accordion-collapse collapse">
       <div class="accordion-body">
-         WRITE QUESTION HERE CASSIE  
+         WRITE RESPONSE HERE CASSIE PLEASE
       </div>
     </div>
     <div>
     <div class="accordion-item">
     <h2 class="accordion-header">
       <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseTen" aria-expanded="false" aria-controls="panelsStayOpen-collapseTen">
-        WRITE RESPONSE HERE CASSIE
+        WRITE THE FINAL QUESTION HERE CASSIE PLEASE
       </button>
     </h2>
     <div id="panelsStayOpen-collapseTen" class="accordion-collapse collapse">
       <div class="accordion-body">
-         WRITE QUESTION HERE CASSIE  
+         WRITE THE FINAL RESPONSE HERE CASSIE PLEASE
       </div>
     </div>
     <div>
