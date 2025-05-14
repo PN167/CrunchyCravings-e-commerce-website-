@@ -17,7 +17,7 @@
 $cakeDescription = $this->ContentBlock->text('website-title'); ?>
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <?= $this->Html->charset() ?>
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -35,24 +35,22 @@ $cakeDescription = $this->ContentBlock->text('website-title'); ?>
     <?= $this->fetch('script') ?>
 
     <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-4Q6Gf2aSP4eDXB8Miphtr37CMZZQ5oXLH2yaXMJ2w8e2ZtHTl7GptT4jmndRuHDT" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js" integrity="sha384-j1CDi7MgGQ12Z7Qab0qlWQ/Qqz24Gc6BM0thvEMVjHnfYGF0rmFCozFSxQBxwHKO" crossorigin="anonymous"></script>
 
     <!-- FontAwesome Icon -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-
-    <!-- Bootstrap Bundle with Popper -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
 </head>
+
 <body>
-<nav class="navbar navbar-expand-lg navbar-light nav-custom-bg py-1">
-    <div class="container px-5">
+<nav class="navbar navbar-expand-lg nav-custom-bg py-1">
+    <div class="container">
         <?= $this->Html->link(
-            '<span class="fw-bolder text-danger-emphasis fs-1">Crunchy</span><span class="fw-bolder text-black fs-1">Cravings</span>',
-            ['controller' => 'Pages', 'action' => 'index'],
-            [
-                'class' => 'navbar-brand',
+            '<span class="fw-bolder text-danger-emphasis fs-2">Crunchy</span><span class="fw-bolder text-black fs-2">Cravings</span>',
+            url: ['controller' => 'Pages', 'action' => 'index'],
+            options: [
                 'escape' => false,
+                'class' => 'navbar-brand',
             ],
         ); ?>
 
@@ -64,33 +62,42 @@ $cakeDescription = $this->ContentBlock->text('website-title'); ?>
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
             <ul class="navbar-nav ms-auto mb-3 mb-lg-0 fw-bolder" style="font-size: medium; padding-top: 10px;">
                 <li class="nav-item">
-                    <a class="nav-link" aria-current="page" href="<?= $this->Url->build(['controller' => 'Products', 'action' => 'displayProducts']) ?>">
+                    <a class="nav-link" aria-current="page"
+                       href="<?= $this->Url->build(['controller' => 'Products', 'action' => 'displayProducts']) ?>">
                         <i class="fa-solid fa-cookie-bite"></i> Products
                     </a>
                 </li>
+
                 <li class="nav-item">
-                    <a class="nav-link" aria-current="page" href="<?= $this->Url->build(['controller' => 'Pages', 'action' => 'aboutUs']) ?>">
+                    <a class="nav-link" aria-current="page"
+                       href="<?= $this->Url->build(['controller' => 'Pages', 'action' => 'aboutUs']) ?>">
                         <i class="fa-solid fa-circle-info"></i> About Us
                     </a>
                 </li>
+
                 <li class="nav-item">
-                    <a class="nav-link" aria-current="page" href="<?= $this->Url->build(['controller' => 'Contactus', 'action' => 'add']) ?>">
+                    <a class="nav-link" aria-current="page"
+                       href="<?= $this->Url->build(['controller' => 'Contactus', 'action' => 'add']) ?>">
                         <i class="fa-solid fa-envelope"></i> Contact Us
                     </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" aria-current="page" href="<?= $this->Url->build(['controller' => 'Pages', 'action' => 'faq']) ?>">
-                        <i class="fa-solid fa-envelope"></i> FAQs
+                    <a class="nav-link" aria-current="page"
+                       href="<?= $this->Url->build(['controller' => 'Pages', 'action' => 'faq']) ?>">
+                        <i class="fa-solid fa-circle-question"></i> FAQs
                     </a>
-</li>
+                </li>
+
                 <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <a class="nav-link dropdown-toggle"
+                       href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                         <i class="fa-solid fa-shopping-cart"></i>
                         <span class="badge bg-danger rounded-pill cart-count">0</span>
                     </a>
-                    <div class="dropdown-menu dropdown-menu-end p-3" style="min-width: 300px; max-height: 400px; overflow-y: auto;">
-                        <h6 class="dropdown-header">Your Cart</h6>
+
+                    <div class="dropdown-menu dropdown-menu-end p-3"
+                         style="min-width: 300px; max-height: 400px; overflow-y: auto;">
                         <div class="cart-items">
                             <!-- Cart items will be loaded dynamically -->
                             <div class="empty-cart-message">Your cart is empty</div>
@@ -101,33 +108,45 @@ $cakeDescription = $this->ContentBlock->text('website-title'); ?>
                             <span class="cart-subtotal">$0.00</span>
                         </div>
                         <div class="d-grid gap-2">
-                            <a href="<?= $this->Url->build(['controller' => 'Orders', 'action' => 'add']) ?>" class="btn btn-sm btn-success checkout-btn">Checkout</a>
+                            <a href="<?= $this->Url->build(['controller' => 'Orders', 'action' => 'add']) ?>"
+                               class="btn btn-sm btn-success">
+                                Checkout
+                            </a>
                         </div>
                     </div>
                 </li>
+
                 <?php if ($this->Identity->isLoggedIn()) : ?>
                 <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                        <i class="fa-solid fa-circle-user"></i>
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fa-solid fa-circle-user"></i> Profile
                     </a>
-                    <ul class="dropdown-menu dropdown-menu-bright mx-4" style="min-width: 120px">
 
-                            <li class="nav-item">
+                    <ul class="dropdown-menu" style="min-width: 150px">
+
+                        <li class="nav-item" style="font-size:small; padding-left: 5px">
                                 <?= $this->Html->link(
                                     '<i class="fa-solid fa-table-columns"></i> Dashboard',
                                     ['controller' => 'Dashboard', 'action' => 'index'],
-                                    ['class' => 'nav-link',
-                                        'style' => 'font-size:small; margin: 0 auto; padding-left: 10px',
-                                    'escape' => false],
+                                    ['class' => 'nav-link', 'escape' => false],
                                 );?>
-                            </li>
-                            <li class="nav-item" style="font-size:small; margin: 0 auto; padding-left: 5px"><?= $this->Html->link('<i class="fa-solid fa-right-from-bracket"></i> Logout', ['controller' => 'Auth', 'action' => 'logout'], ['class' => 'nav-link','escape' => false]);?></li>
+                        </li>
+                        <br>
+                        <li class="nav-item" style="font-size:small; padding-left: 5px">
+                            <?= $this->Html->link(
+                                '<i class="fa-solid fa-right-from-bracket"></i> Logout
+                                    ', ['controller' => 'Auth', 'action' => 'logout'],
+                                    ['class' => 'nav-link','escape' => false]);
+                            ?>
+                        </li>
+
                 <?php else : ?>
-                            <li class="nav-item">
-                                <a class="nav-link" aria-current="page" href="<?= $this->Url->build(['controller' => 'Auth', 'action' => 'Login']) ?>">
-                                    <i class="fa-solid fa-right-to-bracket"></i> Login
-                                </a>
-                            </li>
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page"
+                           href="<?= $this->Url->build(['controller' => 'Auth', 'action' => 'Login']) ?>">
+                            <i class="fa-solid fa-right-to-bracket"></i> Login
+                        </a>
+                    </li>
                 <?php endif ?>
                     </ul>
                 </li>
@@ -145,40 +164,37 @@ $cakeDescription = $this->ContentBlock->text('website-title'); ?>
     </div>
 </main>
 
-<footer class="footer bg-dark text-white py-2 ">
+<footer class="footer">
     <div class="container mt-3">
-        <div class="row align-items-center">
-            <div class="col-md-4 mb-3 mb-md-0">
-
-                <p><i class="fa-solid fa-location-dot me-1"></i> <?= $this->ContentBlock->text('address'); ?></p>
-                <p><i class="fa-solid fa-phone me-1"></i> Phone No: <?= $this->ContentBlock->text('contact-phone'); ?></p>
-                <p><i class="fa-solid fa-envelope me-1"></i> Email: <?= $this->ContentBlock->text('contact-email'); ?></p>
-
-                <p><i class="fa-solid fa-clock me-1"></i> <strong>Operating Hours (for all stores):</strong></p>
-                <ul class="list-unstyled ms-3 mb-0">
-                <li>Mon–Fri: 9:00 AM – 5:00 PM</li>
-                <li>Sat: 10:00 AM – 4:00 PM</li>
-                <li>Sun: Closed</li>
-                </ul>
+        <div class="row justify-content-center">
+            <div class="col-lg-4">
+                <p><i class="fa-solid fa-location-dot me-2"></i> <?= $this->ContentBlock->text('address'); ?></p>
+                <p><i class="fa-solid fa-phone me-2"></i> <?= $this->ContentBlock->text('contact-phone'); ?></p>
+                <p><i class="fa-solid fa-envelope me-2"></i> <?= $this->ContentBlock->text('contact-email'); ?></p>
+                <p>
+                    <i class="fa-solid fa-clock me-2"></i>
+                    Mon–Fri: 9:00 AM – 5:00 PM
+                    Sat: 10:00 AM – 4:00 PM
+                </p>
             </div>
-            <div class="col-md-4 mb-3 mb-md-0 text-center fs-4">
-                <h2>CrunchyCravings</h2>
+            <div class="col-lg-4 text-center">
+                <h3>CrunchyCravings</h3>
                 <p><?= $this->ContentBlock->text('footer-message'); ?></p>
             </div>
-            <div class="col-md-4 text-md-end">
-                <div class="mb-2 fs-3">
+            <div class="col-lg-4 text-md-end">
+                <div class="fs-3">
                     <a href="https://instagram.com" class="social-icon me-2" title="Instagram">
                         <i class="fa-brands fa-instagram"></i>
                     </a>
                     <a href="https://facebook.com" class="social-icon me-2" title="Facebook">
                         <i class="fa-brands fa-facebook"></i>
                     </a>
-                    <a href="https://whatsapp.com" class="social-icon" title="WhatsApp">
+                    <a href="https://whatsapp.com" class="social-icon me-2" title="WhatsApp">
                         <i class="fa-brands fa-whatsapp"></i>
                     </a>
                 </div>
-                <div class="mt-3">
-                    <span>© <?= $this->ContentBlock->text('footer-copyright'); ?></span>
+                <div class="mt-1">
+                    <span> <?= $this->ContentBlock->text('footer-copyright'); ?></span>
                 </div>
             </div>
         </div>

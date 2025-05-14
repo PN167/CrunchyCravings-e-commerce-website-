@@ -69,7 +69,7 @@ $cakeDescription = 'The CrunchyCravings';
             <ul class="navbar-nav ms-auto mb-2 mb-lg-0 small fw-bolder" style="font-size: medium; padding-top: 5px">
                     <li class="nav-item">
                         <?= $this->Html->link(
-                            '<i class="fas fa-tachometer-alt"></i> Dashboard',
+                            '<i class="fa-solid fa-table-columns"></i> Dashboard',
                             ['plugin' => null,'controller' => 'Dashboard', 'action' => 'index'],
                             ['class' => 'nav-link','escape' => false],
                         );?>
@@ -102,11 +102,12 @@ $cakeDescription = 'The CrunchyCravings';
         <?= $this->fetch('content') ?>
     </div>
 </main>
-<footer class="bg-dark text-white py-3" style="font-size: medium">
-    <div class="container d-flex justify-content-between">
-        <span>© 2025 CrunchyCravings - By Team 17</span>
 
+<footer class="footer">
+    <div class="container d-flex align-items-center">
+        <span>© 2025 CrunchyCravings - By Team 17</span>
     </div>
 </footer>
+
 </body>
 </html>

@@ -1,6 +1,7 @@
 /* Base structure */
 html {
     height: 100%;
+    box-sizing: border-box;
 }
 
 body {
@@ -12,6 +13,16 @@ body {
 
 .main {
     flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.main > .container {
+    flex-grow: 1;
+    display: flex; /* Make it a flex container for #carousel-wrapper-container */
+    flex-direction: column;
+    padding: 0 !important; /* Remove padding if carousel should be truly edge-to-edge of main */
+    max-width: 100% !important; /* Make it full width if needed */
 }
 
 /* Navigation */
@@ -20,10 +31,39 @@ body {
 }
 
 .navbar-brand:hover,
-.nav-link:hover,
-.top-nav-links:hover {
-    transform: translateY(-2.5px);
+.navbar-brand:focus {
+    filter: brightness(2.5);
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+    transition: all 1s ease;
 }
+
+.nav-item {
+    text-decoration: none;
+    position: relative;
+    display: inline-block;
+    overflow: visible;
+}
+
+.nav-item::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0;
+    height: 2px;
+    background: #2D2D2D;
+    transition: width 0.5s ease;
+}
+
+.nav-item:hover::after,
+.nav-item:focus::after {
+    width: 100%;
+}
+
+/*.nav-item.dropdown::after {*/
+/*    display: none;*/
+/*}*/
+
 
 /* Buttons */
 .btn {
@@ -97,6 +137,11 @@ body {
 .footer {
     background-color: #2D2D2D;
     color: #FFFFFF;
+    width: 100%;
+    padding-top: 0.3rem;
+    padding-bottom: 0.3rem;
+    box-sizing: border-box; /* Ensures padding doesn't add to the width */
+    flex-shrink: 0;
 }
 
 .footer a {
@@ -114,7 +159,78 @@ body {
     transform: scale(1.2);
 }
 
-/* Carousel controls */
+@media (max-width: 992px) {
+    .footer .container {
+        max-width: 100%;
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    /* center all three columns */
+    .footer .row > div {
+        text-align: center !important;
+        margin-bottom: 1.5rem;
+    }
+    .footer .row > div:last-child {
+        margin-bottom: 0 !important;
+    }
+
+    /* override the md‑end on the last col */
+    .footer .text-md-end {
+        text-align: center !important;
+    }
+
+    /* shrink brand text a bit if you like */
+    .footer h3 {
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .footer p {
+        font-size: 0.85rem;
+        margin-bottom: 0.5rem;
+        line-height: 1.5;
+    }
+
+    .footer .social-icon {
+        font-size: 1.5rem;
+        margin: 0 0.75rem;
+    }
+}
+
+/* Carousel Image*/
+#carousel-wrapper-container {
+    flex-grow: 1; /* Allows this container to fill vertical space in .main */
+    display: flex;
+    flex-direction: column;
+}
+
+#myCarousel { /* The carousel itself */
+    flex-grow: 1; /* Carousel takes all space within its wrapper */
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.carousel-inner {
+    flex-grow: 1; /* Carousel slides area takes all space */
+    display: flex; /* To manage items if needed, though Bootstrap handles this */
+    width: 100%;
+}
+
+.carousel-item {
+    min-height: 100%; /* Crucial: Makes each slide try to fill the height */
+    width: 100%;
+}
+
+.carousel-item img {
+    width: 100%;
+    height: 100%; /* Image fills the height of .carousel-item */
+    object-fit: cover; /* Scales image to fill, maintains aspect ratio, crops excess */
+    display: block; /* Removes any extra space below the image */
+}
+
+/* Carousel Control*/
 .carousel-control-prev,
 .carousel-control-next {
     top: 50%;
@@ -122,6 +238,7 @@ body {
     bottom: auto;
     width: auto;
     padding: 0 15px;
+    z-index: 11;
 }
 
 .carousel-control-prev-icon,
@@ -132,6 +249,18 @@ body {
     width: 30px;
     height: 30px;
 }
+
+.carousel-caption {
+    background-color: rgba(0, 0, 0, 0.5);
+    padding: 15px 20px;
+    border-radius: 10px;
+    /*display: inline-block;*/
+    position: absolute;
+    right: 15%;
+    bottom: 1.25rem;
+    left: 15%;
+}
+
 
 /* Timeline */
 .timeline {
@@ -147,7 +276,7 @@ body {
     top: 0;
     bottom: 0;
     left: 50%;
-    margin-left: -1px;
+    margin-left: 0;
 }
 
 .timeline-item {
@@ -157,6 +286,7 @@ body {
 
 .timeline-item::after {
     content: '';
+    position: relative;
     display: table;
     clear: both;
 }
@@ -179,13 +309,13 @@ body {
 }
 
 .timeline-dot {
-    position: absolute;
+    position: relative;
     width: 15px;
     height: 15px;
     border-radius: 50%;
     background: #ff6b6b;
     left: 50%;
-    top: 25px;
+    /*top: 25px;*/
     margin-left: -7px;
 }
 
@@ -197,19 +327,19 @@ body {
 }
 
 /* Sections */
-.hero-section {
+.intro-section {
     background-color: #f8f7f2;
-    padding: 60px 0;
+    padding: 40px;
 }
 
 .about-section,
 .values-section {
-    padding: 50px 0;
+    padding: 50px;
 }
 
-.values-section {
-    background-color: white;
-}
+/*.values-section {*/
+/*    background-color: white;*/
+/*}*/
 
 /* Responsive styles */
 @media (max-width: 767px) {
@@ -218,7 +348,7 @@ body {
     }
 
     .timeline-content {
-        width: calc(100% - 90px);
+        width: 85%;
         float: right !important;
     }
 
@@ -248,3 +378,4 @@ body {
         font-weight: bold;
     }
 }
+

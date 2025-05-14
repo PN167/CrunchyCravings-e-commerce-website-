@@ -6,18 +6,17 @@
  * @var array $allProducts
  */
 ?>
-<div class="row">
+<div class="row align-items-center justify-content-center mb-5">
     <aside class="column">
         <div class="side-nav">
-            <h4 class="heading"><?= __('Actions') ?></h4>
-            <?= $this->Html->link(__('List Products'), ['action' => 'index'], ['class' => 'side-nav-item']) ?>
+<!--            --><?php //= $this->Html->link(__('List Products'), ['action' => 'index'], ['class' => 'side-nav-item']) ?>
         </div>
     </aside>
-    <div class="column column-80">
+    <div class="column column-60">
         <div class="products form content">
             <?= $this->Form->create($product, ['type' => 'file']) ?>
             <fieldset>
-                <legend><?= __('Add Product') ?></legend>
+<!--                <legend>--><?php //= __('Add Product') ?><!--</legend>-->
                 <?php
                     echo $this->Form->control('name');
                     echo $this->Form->control('description');
@@ -34,7 +33,8 @@
                         'type' => 'select',
                         'multiple' => 'checkbox',
                         'options' => $productLabels,
-                        'label' => __('Select Labels')
+                        'label' => __('Select Labels'),
+                        'style'     => 'margin-right: .75rem; transform: scale(1.2);',
                     ]);
 
                     echo '<h5 class="mt-4">' . __('Recommended Product (Optional)') . '</h5>';
@@ -42,9 +42,9 @@
                         'label' => 'Select Recommended Product',
                         'type' => 'select',
                         'options' => $allProducts,
-                        'empty' => 'None'
+                        'empty' => 'None',
                     ]);
-                ?>
+                    ?>
             </fieldset>
             <?= $this->Form->button(__('Submit')) ?>
             <?= $this->Form->end() ?>
