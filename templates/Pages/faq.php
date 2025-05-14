@@ -50,24 +50,24 @@
       </div>
     </div>
     <h2 class="accordion-header">
-      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseThree" aria-expanded="false" aria-controls="panelsStayOpen-collapseThree">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseFour" aria-expanded="false" aria-controls="panelsStayOpen-collapseFour">
         Who makes the Crackers at CrunchyCravings?
       </button>
     </h2>
-    <div id="panelsStayOpen-collapseThree" class="accordion-collapse collapse">
+    <div id="panelsStayOpen-collapseFour" class="accordion-collapse collapse">
       <div class="accordion-body">
         <strong> We have an experienced team of ten chefs who are all certified, and have had more than twenty years of exeprience in making crackers. They work tirelessly to ensure that crackers of the finest quality are produced at CrunchyCravings. 
       </div>
     </div>
   </div>
   <h2 class="accordion-header">
-      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseThree" aria-expanded="false" aria-controls="panelsStayOpen-collapseThree">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseFive" aria-expanded="false" aria-controls="panelsStayOpen-collapseFive">
         Are there any Side which CrunchyCraving's Supply?
       </button>
     </h2>
-    <div id="panelsStayOpen-collapseThree" class="accordion-collapse collapse">
+    <div id="panelsStayOpen-collapseFive" class="accordion-collapse collapse">
       <div class="accordion-body">
-        <strong> Yes we do! We have a fully secure online payment system where you can browse, view, select and ultimately pay for the crackers. Once you pay for a product you selected, it will be available for pick up in our selected stores! You get the ability to select which 
+        <strong> While we don't offer sides as a product, for major events such as birthdays, weddings and corporate meetings sides can be organised depending on factors such as the notice which is given, and types of sides you want. Note it is not guaranteed  
       </div>
     </div>
 </div>
