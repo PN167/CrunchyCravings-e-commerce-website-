@@ -7,7 +7,7 @@
  */
 ?>
 <?php $this->setlayout('default');?>
-<div class="container py-5 fs-4">
+<div class="container py-5">
     <div class="row">
         <div class="col-md-8">
             <div class="card shadow mb-4">
