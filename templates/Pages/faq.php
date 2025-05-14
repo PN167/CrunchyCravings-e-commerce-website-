@@ -41,7 +41,7 @@
   <div class="accordion-item">
     <h2 class="accordion-header">
       <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseThree" aria-expanded="false" aria-controls="panelsStayOpen-collapseThree">
-        Do you do online payments?
+        Is there an Online Payment System?
       </button>
     </h2>
     <div id="panelsStayOpen-collapseThree" class="accordion-collapse collapse">
@@ -51,12 +51,12 @@
     </div>
     <h2 class="accordion-header">
       <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseThree" aria-expanded="false" aria-controls="panelsStayOpen-collapseThree">
-        Who makes these crackers?
+        Who makes the Crackers at CrunchyCravings?
       </button>
     </h2>
     <div id="panelsStayOpen-collapseThree" class="accordion-collapse collapse">
       <div class="accordion-body">
-        <strong> We have an experienced team of ten chefs who are all certified, and have had more than twenty years of exeprience in making crackers.
+        <strong> We have an experienced team of ten chefs who are all certified, and have had more than twenty years of exeprience in making crackers. They work tirelessly to ensure that crackers of the finest quality are produced at CrunchyCravings. 
       </div>
     </div>
   </div>
