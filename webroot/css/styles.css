@@ -276,7 +276,7 @@ body {
     top: 0;
     bottom: 0;
     left: 50%;
-    margin-left: -1px;
+    margin-left: 0;
 }
 
 .timeline-item {
@@ -286,6 +286,7 @@ body {
 
 .timeline-item::after {
     content: '';
+    position: relative;
     display: table;
     clear: both;
 }
@@ -308,13 +309,13 @@ body {
 }
 
 .timeline-dot {
-    position: absolute;
+    position: relative;
     width: 15px;
     height: 15px;
     border-radius: 50%;
     background: #ff6b6b;
     left: 50%;
-    top: 25px;
+    /*top: 25px;*/
     margin-left: -7px;
 }
 
@@ -326,19 +327,19 @@ body {
 }
 
 /* Sections */
-.hero-section {
+.intro-section {
     background-color: #f8f7f2;
-    padding: 60px 0;
+    padding: 40px;
 }
 
 .about-section,
 .values-section {
-    padding: 50px 0;
+    padding: 50px;
 }
 
-.values-section {
-    background-color: white;
-}
+/*.values-section {*/
+/*    background-color: white;*/
+/*}*/
 
 /* Responsive styles */
 @media (max-width: 767px) {
@@ -347,7 +348,7 @@ body {
     }
 
     .timeline-content {
-        width: calc(100% - 90px);
+        width: 85%;
         float: right !important;
     }
 
@@ -377,3 +378,4 @@ body {
         font-weight: bold;
     }
 }
+
