@@ -15,16 +15,16 @@
                     <h4 class="mb-0"><?= __('Your Order Details') ?></h4>
                 </div>
                 <div class="card-body">
-                    <?php if (empty($cartItems) || count($cartItems) === 0): ?>
+                    <?php if (empty($cartItems) || count($cartItems) === 0) : ?>
                         <div class="alert alert-warning">
                             <p>Your cart is empty. Please add some products before checking out.</p>
                             <?= $this->Html->link(
                                 'Continue Shopping',
                                 ['controller' => 'Products', 'action' => 'displayProducts'],
-                                ['class' => 'btn btn-primary']
+                                ['class' => 'btn btn-primary'],
                             ) ?>
                         </div>
-                    <?php else: ?>
+                    <?php else : ?>
                         <div class="table-responsive">
                             <table class="table">
                                 <thead>
@@ -36,7 +36,7 @@
                                 </tr>
                                 </thead>
                                 <tbody>
-                                <?php foreach ($cartItems as $item): ?>
+                                <?php foreach ($cartItems as $item) : ?>
                                     <tr>
                                         <td>
                                             <div class="d-flex align-items-center">
@@ -72,7 +72,7 @@
             </div>
         </div>
         <div class="col-md-4">
-            <?php if (!empty($cartItems) && count($cartItems) > 0): ?>
+            <?php if (!empty($cartItems) && count($cartItems) > 0) : ?>
                 <div class="card shadow">
                     <div class="card-header bg-success text-white">
                         <h4 class="mb-0"><?= __('Customer Information') ?></h4>
@@ -81,40 +81,40 @@
                         <?= $this->Form->create($order, ['url' => ['action' => 'add'], 'id' => 'checkout-form']) ?>
                         <div class="mb-3">
                             <?= $this->Form->control('customer_name', [
-                                'class' => 'form-control',
+                                'class' => 'form-control fs-3',
                                 'placeholder' => 'Your Name',
                                 'required' => true,
-                                'label' => ['class' => 'form-label']
+                                'label' => ['class' => 'form-label fs-3'],
                             ]) ?>
                         </div>
                         <div class="mb-3">
                             <?= $this->Form->control('customer_email', [
-                                'class' => 'form-control',
+                                'class' => 'form-control fs-3',
                                 'type' => 'email',
                                 'placeholder' => 'Your Email',
                                 'required' => true,
-                                'label' => ['class' => 'form-label']
+                                'label' => ['class' => 'form-label fs-3'],
                             ]) ?>
                         </div>
                         <div class="mb-3">
                             <?= $this->Form->control('customer_phone', [
-                                'class' => 'form-control',
+                                'class' => 'form-control fs-3',
                                 'placeholder' => 'Your Phone Number',
                                 'required' => true,
-                                'label' => ['class' => 'form-label']
+                                'label' => ['class' => 'form-label fs-3'],
                             ]) ?>
                         </div>
 
-                        <div class="mb-3">
+                        <div class="mb-3 fs-4">
                             <label class="form-label">Select Store Location for Pickup</label>
 
                             <div class="custom-dropdown">
-                                <div class="dropdown-header form-control" id="selected-store">
+                                <div class="dropdown-header form-control fs-4" id="selected-store">
                                     -- Select a pickup location --
                                 </div>
 
                                 <div class="dropdown-options border rounded">
-                                    <?php foreach ($storeLocationsDetails as $location): ?>
+                                    <?php foreach ($storeLocationsDetails as $location) : ?>
                                         <div class="dropdown-option p-2 border-bottom" data-store-id="<?= h($location->id) ?>">
                                             <p class="mb-1"><strong><?= h($location->name) ?></strong></p>
                                             <p class="mb-1 small"><i class="fas fa-map-marker-alt"></i> <?= h($location->address) ?></p>
@@ -139,8 +139,8 @@
 
                         <div class="d-grid gap-2">
                             <?= $this->Form->button(__('Proceed to Payment'), [
-                                'class' => 'btn btn-primary btn-lg',
-                                'id' => 'submit-btn'
+                                'class' => 'btn btn-primary btn-lg fs-4',
+                                'id' => 'submit-btn',
                             ]) ?>
                         </div>
                         <?= $this->Form->end() ?>
