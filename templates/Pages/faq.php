@@ -46,7 +46,17 @@
     </h2>
     <div id="panelsStayOpen-collapseThree" class="accordion-collapse collapse">
       <div class="accordion-body">
-        <strong> Yes we do! We have a fully secure online payment system where you can browse, view, select and ultimately pay for the crackers. Once you pay for a product you selected, it will be available for pick up in our selected stores!
+        <strong> Yes we do! We have a fully secure online payment system where you can browse, view, select and ultimately pay for the crackers. Once you pay for a product you selected, it will be available for pick up in our selected stores! You get the ability to select which 
+      </div>
+    </div>
+    <h2 class="accordion-header">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseThree" aria-expanded="false" aria-controls="panelsStayOpen-collapseThree">
+        Who makes these crackers?
+      </button>
+    </h2>
+    <div id="panelsStayOpen-collapseThree" class="accordion-collapse collapse">
+      <div class="accordion-body">
+        <strong> We have an experienced team of ten chefs who are all certified, and have had more than twenty years of exeprience in making crackers.
       </div>
     </div>
   </div>
