@@ -140,7 +140,7 @@
     </h2>
     <div id="panelsStayOpen-collapseEleven" class="accordion-collapse collapse">
       <div class="accordion-body">
-         On weekdays (Monday-Friday) we are open from 9am-5pm. On Saturday's we are open from 10am-4pm, however on Sunday's we are CLOSED. Hours may differ based on public holidays/school holidays and other times throughout the year. Any changes to our normal opening hours will be advertised on our website.
+         On weekdays (Monday-Friday) we are open from 9am-5pm. On Saturday's we are open from 10am-4pm, however on Sunday's we are CLOSED. Hours may differ based on public holidays/school holidays and other times throughout the year. Any changes to our normal opening hours will be advertised on our website. If you have any questions, give us a call or talk to our friendly staff in store! We can't wait to see you soon!
       </div>
     </div>
     <div>
