@@ -54,10 +54,10 @@ $cakeDescription = $this->ContentBlock->text('website-title'); ?>
             ],
         ); ?>
 
-<!--        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"-->
-<!--                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"-->
-<!--                aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span>-->
-<!--        </button>-->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span>
+        </button>
 
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
             <ul class="navbar-nav ms-auto mb-3 mb-lg-0 fw-bolder" style="font-size: medium; padding-top: 10px;">
@@ -167,16 +167,16 @@ $cakeDescription = $this->ContentBlock->text('website-title'); ?>
 <footer class="footer">
     <div class="container mt-3">
         <div class="row justify-content-center">
-            <div class="col-md-4">
+            <div class="col-lg-4">
                 <p><i class="fa-solid fa-location-dot me-2"></i> <?= $this->ContentBlock->text('address'); ?></p>
                 <p><i class="fa-solid fa-phone me-2"></i> <?= $this->ContentBlock->text('contact-phone'); ?></p>
                 <p><i class="fa-solid fa-envelope me-2"></i> <?= $this->ContentBlock->text('contact-email'); ?></p>
             </div>
-            <div class="col-md-4 text-center">
+            <div class="col-lg-4 text-center">
                 <h3>CrunchyCravings</h3>
                 <p class="fs-5"><?= $this->ContentBlock->text('footer-message'); ?></p>
             </div>
-            <div class="col-md-4 text-md-end">
+            <div class="col-lg-4 text-md-end">
                 <div class="fs-3">
                     <a href="https://instagram.com" class="social-icon me-2" title="Instagram">
                         <i class="fa-brands fa-instagram"></i>
