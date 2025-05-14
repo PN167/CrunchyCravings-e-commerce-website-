@@ -60,7 +60,7 @@
                                 <tbody>
                                 <?php foreach ($pendingOrders as $order) : ?>
                                     <tr>
-                                        <td><?= h($order->id) ?></td>
+                                        <td><?= h($order->order_reference) ?></td>
                                         <td><?= h($order->customer_name) ?></td>
                                         <td><?= h($order->created->format('M d, Y H:i')) ?></td>
                                         <td>$<?= $this->Number->format($order->total_amount) ?></td>
