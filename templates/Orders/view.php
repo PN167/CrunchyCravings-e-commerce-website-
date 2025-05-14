@@ -6,7 +6,23 @@
 ?>
     <div class="column column-80">
         <div class="orders view content">
-            <h3>Order #<?= h($order->id) ?></h3>
+            <?php
+            $backIcon = '<i class="fa-solid fa-arrow-left"></i>';
+            $backLink = $this->Html->link(
+                $backIcon,
+                ['action' => 'index'],
+                [
+                    'escapeTitle' => false,
+                    'class' => 'text-decoration-none me-2 fs-3',
+                    'title' => __('Back'),
+                ],
+            );
+            ?>
+
+            <h3 class="d-flex align-items-center fs-2">
+                <?= $backLink ?>
+                Order #<?= h($order->order_reference) ?>
+            </h3>
             <table>
                 <tr>
                     <th><?= __('Customer Name') ?></th>
@@ -63,7 +79,7 @@
                             <th><?= __('Price') ?></th>
                             <th><?= __('Quantity') ?></th>
                             <th><?= __('Subtotal') ?></th>
-                            <th class="actions"><?= __('Actions') ?></th>
+
                         </tr>
                         <?php foreach ($order->order_items as $orderItem) : ?>
                         <tr>
@@ -72,18 +88,7 @@
                             <td>$<?= h($orderItem->price) ?></td>
                             <td><?= h($orderItem->quantity) ?></td>
                             <td>$<?= h($orderItem->subtotal) ?></td>
-                            <td class="actions">
-                                <?= $this->Html->link(__('View'), ['controller' => 'OrderItems', 'action' => 'view', $orderItem->id]) ?>
-                                <?= $this->Html->link(__('Edit'), ['controller' => 'OrderItems', 'action' => 'edit', $orderItem->id]) ?>
-                                <?= $this->Form->postLink(
-                                    __('Delete'),
-                                    ['controller' => 'OrderItems', 'action' => 'delete', $orderItem->id],
-                                    [
-                                        'method' => 'delete',
-                                        'confirm' => __('Are you sure you want to delete # {0}?', $orderItem->id),
-                                    ]
-                                ) ?>
-                            </td>
+
                         </tr>
                         <?php endforeach; ?>
                     </table>

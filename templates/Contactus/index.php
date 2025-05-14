@@ -16,7 +16,7 @@
                 'label' => 'Search Messages',
                 'placeholder' => 'Search by name, email or message content...',
                 'value' => $this->request->getQuery('search'),
-                'class' => 'form-control'
+                'class' => 'form-control fs-4'
             ]) ?>
         </div>
         <div class="filter-options">
@@ -27,7 +27,7 @@
                 '0' => 'Unread'
             ], [
                 'value' => $this->request->getQuery('read_status'),
-                'class' => 'form-control'
+                'class' => 'form-control fs-4'
             ]) ?>
 
             <?= $this->Form->select('contact_reason', [
@@ -40,11 +40,11 @@
                 'Other' => 'Other'
             ], [
                 'value' => $this->request->getQuery('contact_reason'),
-                'class' => 'form-control'
+                'class' => 'form-control fs-4'
             ]) ?>
 
-            <?= $this->Form->button(__('Apply Filter'), ['class' => 'button']) ?>
-            <?= $this->Html->link(__('Reset'), ['action' => 'index'], ['class' => 'button button-clear']) ?>
+            <?= $this->Form->button(__('Apply Filter'), ['class' => 'button fs-4']) ?>
+            <?= $this->Html->link(__('Reset'), ['action' => 'index'], ['class' => 'button button-clear fs-4']) ?>
         </div>
         <?= $this->Form->end() ?>
     </div>
@@ -57,7 +57,7 @@
                 <th><?= $this->Paginator->sort('email', 'Email') ?></th>
                 <th><?= $this->Paginator->sort('contact_reason', 'About') ?></th>
                 <th><?= $this->Paginator->sort('created', 'Date Created') ?></th>
-                <th><?= $this->Paginator->sort('is_read', 'Read Status') ?></th>
+                <th><?= $this->Paginator->sort('is_read', 'Contacted?') ?></th>
                 <th class="actions"><?= __('Actions') ?></th>
             </tr>
             </thead>

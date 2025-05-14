@@ -5,7 +5,7 @@
  */
 ?>
 <div class="products index content">
-    <?= $this->Html->link(__('New Product'), ['action' => 'add'], ['class' => 'button float-right']) ?>
+    <?= $this->Html->link(__('New Product'), ['action' => 'add'], ['class' => 'button float-right fs-4']) ?>
     <h3><?= __('Products') ?></h3>
 
     <!-- Search and Filter Section -->
@@ -16,7 +16,7 @@
                 'label' => 'Search Products',
                 'placeholder' => 'Search by name or description...',
                 'value' => $this->request->getQuery('search'),
-                'class' => 'form-control'
+                'class' => 'form-control fs-4'
             ]) ?>
         </div>
         <div class="filter-options">
@@ -29,11 +29,11 @@
                 'out_of_stock' => 'Out of Stock'
             ], [
                 'value' => $this->request->getQuery('stock_status'),
-                'class' => 'form-control'
+                'class' => 'form-control fs-4'
             ]) ?>
 
-            <?= $this->Form->button(__('Apply Filter'), ['class' => 'button']) ?>
-            <?= $this->Html->link(__('Reset'), ['action' => 'index'], ['class' => 'button button-clear']) ?>
+            <?= $this->Form->button(__('Apply Filter'), ['class' => 'button fs-4']) ?>
+            <?= $this->Html->link(__('Reset'), ['action' => 'index'], ['class' => 'button button-clear fs-4']) ?>
         </div>
         <?= $this->Form->end() ?>
     </div>

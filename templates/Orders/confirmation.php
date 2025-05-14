@@ -6,7 +6,7 @@
 // Make sure no whitespace or PHP tags before the docblock
 ?>
 <?php $this->setlayout('default');?>
-<div class="container py-5">
+<div class="container py-5 fs-4">
     <div class="row">
         <div class="col-md-12">
             <div class="card shadow">

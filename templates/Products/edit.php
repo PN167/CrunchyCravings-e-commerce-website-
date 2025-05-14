@@ -9,7 +9,23 @@
 
 <div class="column column-80">
     <div class="products form content">
-        <h3><?= __('Edit Product') ?></h3>
+        <?php
+        $backIcon = '<i class="fa-solid fa-arrow-left"></i>';
+        $backLink = $this->Html->link(
+            $backIcon,
+            ['action' => 'index'],
+            [
+                'escapeTitle' => false,
+                'class' => 'text-decoration-none me-2 fs-3',
+                'title' => __('Back'),
+            ],
+        );
+        ?>
+
+        <h3 class="d-flex align-items-center fs-2">
+            <?= $backLink ?>
+            <span><?= __('Edit Product') ?></span>
+        </h3>
         <?= $this->Form->create($product, ['type' => 'file']) ?>
         <fieldset>
             <?= $this->Form->control('name'); ?>

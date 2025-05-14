@@ -7,7 +7,7 @@
  */
 ?>
 <?php $this->setlayout('default');?>
-<div class="container py-5">
+<div class="container py-5 fs-4">
     <div class="row">
         <div class="col-md-8">
             <div class="card shadow mb-4">
@@ -211,9 +211,39 @@
         const hiddenInput = document.getElementById('store-location-id');
         const errorDiv = document.getElementById('store-location-error');
         const submitBtn = document.getElementById('submit-btn');
+        const phoneInput = document.getElementById('customer-phone');
 
-        // Set initial custom validity message
+        // Create a div for phone validation error messages
+        const phoneErrorDiv = document.createElement('div');
+        phoneErrorDiv.id = 'phone-error';
+        phoneErrorDiv.className = 'invalid-feedback';
+        phoneErrorDiv.textContent = 'Invalid Phone Number';
+        phoneInput.parentNode.appendChild(phoneErrorDiv);
+
+        // Set initial custom validity message for store location
         hiddenInput.setCustomValidity('Please select a store location');
+
+        // Phone number validation function
+        function validatePhone() {
+            const phoneNumber = phoneInput.value.trim();
+            const isValid = /^04\d{8}$/.test(phoneNumber);
+
+            if (!isValid) {
+                phoneInput.classList.add('is-invalid');
+                phoneErrorDiv.style.display = 'block';
+                phoneInput.setCustomValidity('Invalid Phone Number');
+                return false;
+            } else {
+                phoneInput.classList.remove('is-invalid');
+                phoneErrorDiv.style.display = 'none';
+                phoneInput.setCustomValidity('');
+                return true;
+            }
+        }
+
+        // Add input event listener to phone field
+        phoneInput.addEventListener('input', validatePhone);
+        phoneInput.addEventListener('blur', validatePhone);
 
         // Toggle dropdown when header is clicked
         header.addEventListener('click', function() {
@@ -273,6 +303,17 @@
             } else {
                 // Clear any validation message
                 hiddenInput.setCustomValidity('');
+            }
+
+            // Validate phone number
+            if (!validatePhone()) {
+                event.preventDefault();
+                isValid = false;
+
+                // If this is the first error, scroll to it
+                if (hiddenInput.value && hiddenInput.value !== '0' && hiddenInput.value !== '') {
+                    phoneInput.scrollIntoView({behavior: 'smooth'});
+                }
             }
 
             return isValid;

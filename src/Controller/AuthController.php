@@ -197,7 +197,7 @@ class AuthController extends AppController
         // if user passes authentication, grant access to the system
         if ($result && $result->isValid()) {
             // set a fallback location in case user logged in without triggering 'unauthenticatedRedirect'
-            $fallbackLocation = ['controller' => 'Contactus', 'action' => 'index'];
+            $fallbackLocation = ['controller' => 'Dashboard', 'action' => 'index'];
 
             // and redirect user to the location they're trying to access
             return $this->redirect($this->Authentication->getLoginRedirect() ?? $fallbackLocation);

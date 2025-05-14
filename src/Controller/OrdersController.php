@@ -41,6 +41,7 @@ class OrdersController extends AppController
                     'Orders.customer_name LIKE' => '%' . $search . '%',
                     'Orders.customer_email LIKE' => '%' . $search . '%',
                     'Orders.customer_phone LIKE' => '%' . $search . '%',
+                    'Orders.order_reference LIKE' => '%' . $search . '%',
                 ]
             ]);
         }
@@ -51,12 +52,27 @@ class OrdersController extends AppController
             $query->where(['Orders.order_status' => $orderStatus]);
         }
 
+        // Filter by store location
+        $storeLocationId = $this->request->getQuery('store_location_id');
+        if (!empty($storeLocationId)) {
+            // Convert to integer to ensure proper database comparison
+            $storeLocationId = (int)$storeLocationId;
+            $query->where(['Orders.store_location_id' => $storeLocationId]);
+        }
+
         // Paginate the results
         $orders = $this->paginate($query);
 
+        // Get all store locations for the filter dropdown
+        $StoreLocationsTable = TableRegistry::getTableLocator()->get('StoreLocations');
+        $storeLocations = $StoreLocationsTable->find('list', keyField: 'id', valueField: 'name')
+            ->where(['active' => true])
+            ->toArray();
+
         // Pass variables to the view
-        $this->set(compact('orders'));
+        $this->set(compact('orders', 'storeLocations'));
     }
+
 
     /**
      * View method

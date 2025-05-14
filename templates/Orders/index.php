@@ -2,6 +2,7 @@
 /**
  * @var \App\View\AppView $this
  * @var iterable<\App\Model\Entity\Order> $orders
+ * @var array $storeLocations
  */
 ?>
 <head>
@@ -37,24 +38,42 @@
                 'label' => 'Search Orders',
                 'placeholder' => 'Search by customer name or email...',
                 'value' => $this->request->getQuery('search'),
-                'class' => 'form-control'
+                'class' => 'form-control fs-4'
             ]) ?>
         </div>
         <div class="filter-options">
             <span class="filter-label"><?= __('Filter by:') ?></span>
 
             <?= $this->Form->select('order_status', [
-                '' => 'All Orders',
+                '' => 'All Statuses',
                 'pending' => 'Pending',
                 'confirmed' => 'Confirmed',
                 'cancelled' => 'Cancelled'
             ], [
                 'value' => $this->request->getQuery('order_status'),
-                'class' => 'form-control'
+                'class' => 'form-control fs-4'
             ]) ?>
 
-            <?= $this->Form->button(__('Apply Filter'), ['class' => 'button']) ?>
-            <?= $this->Html->link(__('Reset'), ['action' => 'index'], ['class' => 'button button-clear']) ?>
+            <?php
+            // Ensure store location IDs are explicitly converted to strings for proper comparison
+            $storeLocationOptions = ['' => 'All Locations'];
+            foreach ($storeLocations as $id => $name) {
+                // Force ID to be a string to ensure proper matching in dropdown
+                $storeLocationOptions[(string)$id] = $name;
+            }
+            ?>
+
+            <?= $this->Form->select('store_location_id',
+                $storeLocationOptions,
+                [
+                    'value' => (string)$this->request->getQuery('store_location_id'), // Force to string
+                    'class' => 'form-control fs-4',
+                    'id' => 'store-location-filter'
+                ]
+            ) ?>
+
+            <?= $this->Form->button(__('Apply Filter'), ['class' => 'button fs-4']) ?>
+            <?= $this->Html->link(__('Reset'), ['action' => 'index'], ['class' => 'button button-clear fs-4']) ?>
         </div>
         <?= $this->Form->end() ?>
     </div>
@@ -69,7 +88,6 @@
                 <th><?= $this->Paginator->sort('customer_phone') ?></th>
                 <th><?= $this->Paginator->sort('store_location') ?></th>
                 <th><?= $this->Paginator->sort('total_amount') ?></th>
-                <th><?= $this->Paginator->sort('created') ?></th>
                 <th><?= $this->Paginator->sort('order_status') ?></th>
                 <th class="actions"><?= __('Actions') ?></th>
             </tr>
@@ -83,7 +101,6 @@
                     <td><?= h($order->customer_phone) ?></td>
                     <td><?= h($order->store_location->name) ?></td>
                     <td>$<?= $order->total_amount === null ? '' : $this->Number->format($order->total_amount) ?></td>
-                    <td><?= h($order->created) ?></td>
                     <td>
                         <?php
                         $statusClass = 'status-' . $order->order_status;
@@ -122,3 +139,18 @@
         <p><?= $this->Paginator->counter(__('Page {{page}} of {{pages}}, showing {{current}} record(s) out of {{count}} total')) ?></p>
     </div>
 </div>
+
+<style>
+    /* Additional styling for filter options */
+    .filter-options {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+
+    .filter-options select {
+        min-width: 150px;
+    }
+</style>

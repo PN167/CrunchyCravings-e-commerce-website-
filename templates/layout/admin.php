@@ -85,7 +85,7 @@ $cakeDescription = 'The CrunchyCravings';
     <div class="top-nav-title">
 <!--        <a>Test</a>-->
     </div>
-    <div class="top-nav-links" >
+    <div class="top-nav-links fs-3" >
 
         <?= $this->Html->link(__('Messages'), ['plugin' => null,'controller' => 'Contactus', 'action' => 'index']) ?>
         <?= $this->Html->link(__('Products'), ['plugin' => null, 'controller' =>'Products', 'action' => 'index']) ?>

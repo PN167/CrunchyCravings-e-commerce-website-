@@ -96,7 +96,7 @@ $cakeDescription = $this->ContentBlock->text('website-title'); ?>
                         <span class="badge bg-danger rounded-pill cart-count">0</span>
                     </a>
 
-                    <div class="dropdown-menu dropdown-menu-end p-3"
+                    <div class="dropdown-menu dropdown-menu-end p-3 fs-5"
                          style="min-width: 300px; max-height: 400px; overflow-y: auto;">
                         <div class="cart-items">
                             <!-- Cart items will be loaded dynamically -->
@@ -109,7 +109,7 @@ $cakeDescription = $this->ContentBlock->text('website-title'); ?>
                         </div>
                         <div class="d-grid gap-2">
                             <a href="<?= $this->Url->build(['controller' => 'Orders', 'action' => 'add']) ?>"
-                               class="btn btn-sm btn-success">
+                               class="btn btn-sm btn-success fs-5">
                                 Checkout
                             </a>
                         </div>
@@ -183,10 +183,10 @@ $cakeDescription = $this->ContentBlock->text('website-title'); ?>
             </div>
             <div class="col-lg-4 text-md-end">
                 <div class="fs-3">
-                    <a href="https://instagram.com" class="social-icon me-2" title="Instagram">
+                    <a href="<?= $this->ContentBlock->text('social-instagram'); ?>" class="social-icon me-2" title="Instagram">
                         <i class="fa-brands fa-instagram"></i>
                     </a>
-                    <a href="https://facebook.com" class="social-icon me-2" title="Facebook">
+                    <a href="<?= $this->ContentBlock->text('social-facebook'); ?>" class="social-icon me-2" title="Facebook">
                         <i class="fa-brands fa-facebook"></i>
                     </a>
                     <a href="https://whatsapp.com" class="social-icon me-2" title="WhatsApp">
@@ -253,11 +253,11 @@ $cakeDescription = $this->ContentBlock->text('website-title'); ?>
                         <span>$${(item.price * item.quantity).toFixed(2)}</span>
                     </div>
                     <div class="d-flex align-items-center mt-1">
-                        <button class="btn btn-sm btn-outline-secondary decrease-quantity" data-id="${item.id}">-</button>
-                        <span class="mx-2 item-quantity-${item.id}">${item.quantity}</span>
-                        <button class="btn btn-sm btn-outline-secondary increase-quantity" data-id="${item.id}">+</button>
-                        <button class="btn btn-sm btn-link text-danger ms-auto remove-item" data-id="${item.id}">
-                            <i class="fa-solid fa-trash-can"></i>
+                        <button class="btn btn-sm btn-outline-secondary decrease-quantity fs-5" data-id="${item.id}">-</button>
+                        <span class="mx-2 item-quantity-${item.id} me-3 ms-3">${item.quantity}</span>
+                        <button class="btn btn-sm btn-outline-secondary increase-quantity fs-5" data-id="${item.id}">+</button>
+                        <button class="btn btn-sm btn-outline-secondary text-danger ms-auto remove-item" data-id="${item.id}">
+                            <i class="fa-solid fa-trash-can fs-5"></i>
                         </button>
                     </div>
                 </div>
