@@ -10,7 +10,7 @@
 <div class="container py-5">
     <div class="row">
         <div class="col-md-8">
-            <div class="card shadow mb-4">
+            <div class="card shadow mb-4 fs-4">
                 <div class="card-header bg-primary text-white">
                     <h4 class="mb-0"><?= __('Your Order Details') ?></h4>
                 </div>
@@ -40,13 +40,13 @@
                                     <tr>
                                         <td>
                                             <div class="d-flex align-items-center">
-                                                <div class="me-2" style="width: 40px; height: 40px;">
+                                                <div class="me-2" style="width: 60px; height: 60px;">
                                                     <?php
                                                     $imageUrl = $item->product->image_url ?
                                                         $this->Url->build('/') . $item->product->image_url :
                                                         $this->Url->build('/img/no-image.jpg');
                                                     ?>
-                                                    <img src="<?= $imageUrl ?>" alt="<?= h($item->product->name) ?>" class="img-fluid rounded">
+                                                    <img src="<?= $imageUrl ?>" alt="<?= h($item->product->name) ?>" class="img-fluid rounded" style="max-height: 80%; max-width: 80%">
                                                 </div>
                                                 <div>
                                                     <strong><?= h($item->product->name) ?></strong>
