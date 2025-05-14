@@ -121,8 +121,8 @@ $this->setLayout('default')
                     <div class="text-end mt-2">
                         <small class="text-muted">
                             <?= $product->stock_quantity <= 5 ?
-                                '<span class="text-danger">Only ' . $product->stock_quantity . ' left in stock!</span>' :
-                                $product->stock_quantity . ' in stock' ?>
+                                '<span class="text-danger fs-3">Low on stock!</span>' : ''
+                                ?>
                         </small>
                     </div>
                 <?php endif; ?>
