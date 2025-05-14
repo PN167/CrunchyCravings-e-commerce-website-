@@ -132,6 +132,18 @@
       </div>
     </div>
     <div>
+    <div class="accordion-item">
+    <h2 class="accordion-header">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseEleven" aria-expanded="false" aria-controls="panelsStayOpen-collapseEleven">
+        What are the opening hours of CrunchyCravings?
+      </button>
+    </h2>
+    <div id="panelsStayOpen-collapseEleven" class="accordion-collapse collapse">
+      <div class="accordion-body">
+         On weekdays (Monday-Friday) we are open from 9am-5pm. On Saturday's we are open from 10am-4pm, however on Sunday's we are CLOSED. Hours may differ based on public holidays and school holidays.
+      </div>
+    </div>
+    <div>
 </div>
 </div>
 
