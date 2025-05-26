@@ -25,7 +25,7 @@
 <!--    --><?php //= __d('cake', 'The requested address {0} was not found on this server.', "<strong>'{$url}'</strong>") ?>
 <!--</p>-->
 <div style="display: flex; justify-content: center; align-items: center; height: 70vh; text-align: center; flex-direction: column;">
-    <h1 style="font-size: xxx-large; color: red">404-400 - Page Not Found</h1>
+    <h1 style="font-size: xxx-large; color: red">404 - Page Not Found</h1>
     <p style="font-size: large">Sorry, the page you are looking for could not be found.</p>
 </div>
 
